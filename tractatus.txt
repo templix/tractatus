@@ -64774,6 +64774,41 @@ Ejemplo de configuración típica
        U_BOOT_SYNC_DTBS="true" # recomendado si /boot está separado
 
 
+u-boot-qemu
+Paquete que trae imágenes precompiladas de U-Boot para arrancar dentro de QEMU. Sirve para probar el cargador de arranque, practicar su consola o arrancar sistemas ARM, ARM64 o RISC-V sin tener una placa física. Das U-Boot es un cargador de arranque multiplataforma para sistemas embebidos, utilizado como cargador de arranque predeterminado por varios fabricantes de placas.
+$ qemu-system-aarch64 -machine virt -cpu cortex-a57 -m 1G -nographic -bios /usr/lib/u-boot/qemu_arm64/u-boot.bin (llegar a la consola de U-Boot)
+$ qemu-system-arm -machine virt -cpu cortex-a15 -m 512M -nographic -bios /usr/lib/u-boot/qemu_arm/u-boot.bin (ARM 32 bits)
+$ qemu-system-riscv64 -machine virt -m 1G -nographic -kernel /usr/lib/u-boot/qemu-riscv64_smode/uboot.elf (RISC-V 64. Aquí QEMU usa su OpenSBI integrado y U-Boot se carga como "kernel")
+$ qemu-system-aarch64 -machine virt -cpu cortex-a57 -m 2G -nographic -bios /usr/lib/u-boot/qemu_arm64/u-boot.bin -drive if=none,file=debian-arm64.qcow2,format=qcow2,id=hd0 -device virtio-blk-device,drive=hd0  -netdev user,id=net0 -device virtio-net-device,netdev=net0 (Con una imagen cloud de Debian, U-Boot detecta el disco y arranca por EFI/GRUB automáticamente)
+Dentro de la consola de U-Boot si se interrumpe el autoarranque pulsando una tecla, se queda en el prompt "=>". Algunos comandos útiles:
+help --> lista de comandos
+version --> versión de U-Boot
+bdinfo --> info de la "placa" y la memoria
+printenv --> variables de entorno
+setenv bootdelay 5 --> cambiar una variable
+virtio info --> dispositivos virtio detectados
+ls virtio 0:1 / --> listar archivos de la partición 1
+load virtio 0:1 ${kernel_addr_r} Image --> cargar un kernel en RAM
+booti ${kernel_addr_r} - ${fdtcontroladdr} -->arrancar un kernel ARM64
+boot --> ejecutar la secuencia de arranque por defecto
+dhcp --> pedir IP por red
+Para salir de QEMU en modo -nographic pulsar Ctrl+A y luego X.
+
+
+u-boot-utils
+Herramientas complementarias para el cargador de arranque Das U-Boot un cargador de arranque de código abierto muy utilizado en sistemas embebidos, placas de desarrollo y arquitecturas ARM, PowerPC, MIPS, entre otras. Este paquete incluye programas para generar y listar imágenes de U-Boot en diversos formatos: mkimage, dumpimage, mksunxiboot y mkenvimage.
+$ mkimage -n "Mi_UBoot_Custom" -T script -d build/u-boot/u-boot.bin uboot_custom.img (Nombre que aparecerá al listar la imagen, tipo, ruta al binario y archivo de salida)
+$ dumpimage uboot_custom.img (extraer información de una imagen de U-Boot ya existente sin cargarla en la memoria)
+$ mksunxi -o uboot_sunxi.img uboot_sunxi.bin (añadir cabeceras y metadatos específicos para la arquitectura ARM Cortex-A7/A15)
+$ mkenvimage -o env_image.img env_image.source (sustituiría las variables dentro del archivo fuente env_image.source por los valores de tu entorno antes de pasarlo a mkimage)
+
+
+u-config
+Herramienta diseñada para proporcionar una interfaz simplificada similar a pkg-config y pkgconf, pero con un enfoque en ser más ligero y portátil pero conserva las funcionalidades esenciales a nivel de usuario.
+$ u-config --cflags glib-2.0 (devolverá los flags necesarios para compilar código que usa glib-2.0)
+$ u-config --libs gtk+-3.0 (muestra las rutas de las bibliotecas y los nombres de los binarios a enlazar, incluyendo sus dependencias internas)
+
+
 ubuntu-packaging-guide-html
 Conjunto de artículos en español fáciles y sencillos, que ayudan a entender el empaquetado y desarrollo de Ubuntu.
 $ firefox file:///usr/share/doc/ubuntu-packaging-guide-html-es/index.html
