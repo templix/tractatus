@@ -64752,6 +64752,28 @@ $ tzwatch (Mostrará hora local de cada una de las zonas elegidas)
 	Sun Oct  6 10:09:39 CST 2013   America/Guatemala
 
 
+u-boot-efi-dtb
+Crea automáticamente y mantiene actualizado un directorio dtb/ en la partición del sistema EFI [ESP], utilizando los device tree blobs [DTB] provenientes de los paquetes linux-image instalados. Cuando U-Boot se ejecuta en modo UEFI y usa el mecanismo distroboot, puede cargar el DTB correcto para la placa desde esa ubicación en la ESP. Así se garantiza que el DTB que se pasa al kernel esté actualizado, aunque la versión de U-Boot sea antigua, muy habitual en firmwares de fabricante o versiones embebidas. No es un comando interactivo que se ejecute manualmente de forma habitual; se activa automáticamente con las actualizaciones de kernel. Este paquete es completamente independiente de GRUB: No modifica su configuración, ni sus archivos, ni sus entradas EFI ni el proceso de arranque.
+# DEB_MAINT_PARAMS="configure" /etc/kernel/postinst.d/u-boot-efi-dtb (forzar la ejecución manual del hook)
+$ find /boot/efi -name "*.dtb" | head (verificar el resultado)
+
+
+u-boot-menu
+Crea automáticamente un menú de arranque al estilo «extlinux» para U-Boot. Se generan entradas en el menú de arranque de forma automática para cada paquete del kernel en el momento de su instalación. Cuando /boot se encuentra en una partición independiente, el paquete «flash-kernel» puede ayudar a garantizar que los archivos del árbol de dispositivos [dtb] estén disponibles para U-Boot. No modifica ni interfiere con grub. Son herramientas completamente independientes. Se pueden tener ambas instaladas en el mismo sistema sin que se pisen, aunque normalmente solo se usa una, dependiendo de si se arranca con U-Boot o con GRUB.
+# u-boot-update (después de modificar la configuración [/etc/default/u-boot o /etc/u-boot-menu/conf.d/], regenerar el menú)
+$ cat /boot/extlinux/extlinux.conf (ver el menú generado)
+Ejemplo de configuración típica
+# nano /etc/default/u-boot
+       U_BOOT_UPDATE="true"
+       U_BOOT_ALTERNATIVES="default recovery"
+       U_BOOT_DEFAULT="l0"
+       U_BOOT_ENTRIES="all"
+       U_BOOT_TIMEOUT="50" # 5 segundos
+       U_BOOT_MENU_LABEL="Debian GNU/Linux"
+       U_BOOT_PARAMETERS="ro quiet splash"
+       U_BOOT_SYNC_DTBS="true" # recomendado si /boot está separado
+
+
 ubuntu-packaging-guide-html
 Conjunto de artículos en español fáciles y sencillos, que ayudan a entender el empaquetado y desarrollo de Ubuntu.
 $ firefox file:///usr/share/doc/ubuntu-packaging-guide-html-es/index.html
