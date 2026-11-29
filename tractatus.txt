@@ -45635,6 +45635,10 @@ Herramienta que forma parte de PolicyKit y permite que un usuario autorizado pue
 $ pkexec --user otro_usuario synaptic
 
 
+pkg-config
+pkgconf [ver] es una implementación del sistema pkg-config, que ayuda a configurar las opciones del compilador y el enlazador para los entornos de desarrollo. pkgconf reemplaza a pkg-config, ofreciendo funcionalidades adicionales y manteniendo la compatibilidad. Este paquete solo proporciona un enlace de dependencia al paquete pkgconf para facilitar las actualizaciones. Puede eliminarse sin problemas.
+
+
 pkg-haskell-tools
 Conjunto de utilidades para empaquetadores de Haskell en Debian. Este paquete proporciona diversas herramientas prácticas [subcomandos] utilizadas por el Grupo Debian Haskell para la construcción de paquetes debian. Los subcomandos son: cabal-debian, dch, debian2dsc, init, make-all, mass-change, tag, upgrade, upload, what-to-build y what-to-upgrade. La forma de uso para todos los subcomandos es "dht subcommand [args..]".
 $ dht cabal-debian (genera plantillas Debian desde un .cabal. En un directorio con .cabal, genera debian/)
@@ -45674,6 +45678,19 @@ $ dht debian2dsc (crea .dsc para upload)
 $ dht tag (cCrea tag git)
 # dht upload (necesita configuración adicional)
 Nota.- La mayoría de comandos deben ejecutarse en un directorio que contenga el archivo .cabal y el directorio debian/, excepto init y cabal-debian que lo crean.
+
+
+pkgconf
+Herramienta diseñada para ayudar a los compiladores como GCC o Clang y a los enlazadores a encontrar las rutas correctas de los archivos de cabecera [.h] y las bibliotecas compiladas [.so, .a] necesarias para construir un programa. pkgconf es una reimplementación moderna, más rápida y con menos dependencias que el pkg-config original, manteniendo una compatibilidad total con él. Incluye los ejecutables pkg-config, x86_64-linux-gnu-pkg-config y x86_64-linux-gnu-pkgconf. Cuando se instala un paquete de desarrollo, por ejemplo, libssl-dev o libgtk-3-dev, este incluye un archivo de metadatos terminado en .pc ubicado normalmente en /usr/lib/x86_64-linux-gnu/pkgconfig/ o /usr/share/pkgconfig/, pkgconf lee ese archivo .pc y devuelve exactamente los parámetros [flags] que debe pasarle al compilador, resolviendo automáticamente las dependencias de otras bibliotecas. x86_64-linux-gnu-pkgconf	es un wrapper específico para la arquitectura x86_64. Asegura que se busquen únicamente bibliotecas de 64 bits en  /usr/lib/x86_64-linux-gnu/pkgconfig, evitando mezclarlas por error con bibliotecas de 32 bits o ARM [aarch64] si se hace compilación cruzada. x86_64-linux-gnu-pkg-config es exactamente lo mismo que el anterior, pero con el nombre clásico para mantener la compatibilidad con sistemas de construcción que buscan el prefijo de arquitectura junto al nombre tradicional.
+$ pkgconf --libs gtk+-3.0 (muestra las rutas de las bibliotecas y los nombres de los binarios a enlazar, incluyendo sus dependencias internas)
+$ pkgconf --cflags glib-2.0 (muestra dónde están los archivos de cabecera [.h] y qué macros del preprocesador son necesarias para una biblioteca)
+$ gcc mi_programa.c -o mi_programa $(pkgconf --cflags --libs sdl2) (compilar incrustando pkgconf directamente dentro del comando gcc)
+$ x86_64-linux-gnu-pkgconf --cflags --libs openssl (en un entorno donde conviven bibliotecas de varias arquitecturas, por ejemplo, compilando para 64 bits desde un entorno mixto)
+$ pkgconf --exists libcurl && echo "Instalada" (verificar si una biblioteca está instalada y su versión: devuelve código de salida 0 si existe, 1 si no)
+$ pkgconf --modversion libcurl (ver la versión instalada)
+$ pkgconf --exists "libcurl >= 8.0.0" && echo "Versión compatible" (comprobar una versión mínima requerida)
+$ pkgconf --list-all (muestra todos los paquetes .pc que pkgconf es capaz de encontrar en las rutas predeterminadas)
+$ pkgconf --print-requires gtk+-3.0 (ver qué bibliotecas dependen de otra)
 
 
 pkgdiff
@@ -64730,7 +64747,6 @@ tzwatch
 Muestra las zonas horarias especificadas por el usuario y las guarda en el archivo ~/.tzlist.
 $ tzwatch -c (Lanzar tantas veces como de zonas horarias se quiere disponer de información y seguir las instrucciones: Add Zone, Americas, 26 [Guatemala], mostrará la información y preguntará si es correcta, 1 [yes] y Done [salir])
 $ tzwatch (Mostrará hora local de cada una de las zonas elegidas)
-	[~]$ tzwatch
 	Mon Oct  7 02:39:39 CST 2013   Australia/Adelaide
 	Sun Oct  6 18:09:39 CEST 2013   Europe/Madrid
 	Sun Oct  6 10:09:39 CST 2013   America/Guatemala
