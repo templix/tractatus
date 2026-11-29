@@ -64809,6 +64809,34 @@ $ u-config --cflags glib-2.0 (devolverá los flags necesarios para compilar cód
 $ u-config --libs gtk+-3.0 (muestra las rutas de las bibliotecas y los nombres de los binarios a enlazar, incluyendo sus dependencias internas)
 
 
+u2o
+es un programa de conversión rápido, desarrollado en Python, que se utiliza para transformar Biblias en formato USFM [Unified Standard Format Markup,] a OSIS XML, el esquema XML estándar para textos bíblicos, usado por el proyecto SWORD, Xiphos, BibleTime, And Bible, etc. Actualmente, es compatible con la versión 3.0 de la especificación USFM, la cual emplean los traductores bíblicos al traducir las Escrituras.
+$ u2o Bible.KJV KJV/*.usfm (conversión básica. Produce Bible.KJV.osis)
+$ u2o RVR1960 -v -l es -o rvr1960.xml TextoRVR/*.usfm (modo verboso, idioma español y nombre de salida personalizado)
+$ u2o MiBiblia -s none 40-MAT.usfm 01-GEN.usfm (sin reordenar libros. La salida pondrá Mateo antes que Génesis)
+$ u2o BibliaVieja -e cp1252 -l es fuentes/*.usfm (forzar codificación para un USFM antiguo en Windows-1252 sin marcador \ide)
+$ u2o JuanSolo -x 43-JHN.usfm (convertir un solo libro, el evangelio de Juan, saltándote la validación)
+
+
+u3-tool
+Herramienta para controlar dispositivos flash USB que cumplen con las especificaciones U3. Con una unidad flash U3 se puede realizar las siguientes acciones: Reemplazar la imagen del CD, cambiar el tamaño del CD virtual o eliminarlo por completo, activar y desactivar la seguridad, desbloquear y cambiar la contraseña del dispositivo U3 protegido y obtener diversa información del dispositivo. Hoy en día, el estándar U3 está prácticamente obsoleto. Desmontar la USB antes de ejecutar el comando.
+# u3-tool -i /dev/sdb (saber si el USB es U3, ver su capacidad, versión de firmware y estado de seguridad. Si da error no es una unidad U3)
+# u3-tool -r /dev/sdb (eliminar la partición CD-ROM para convertirla en una memoria USB estándar luego desconectar y reconectar la USB y crear una nueva tabla de particiones)
+# u3-tool -s 10240 /dev/sdb (cambiar el tamaño de la partición CD virtual)
+# u3-tool -l imagen.iso /dev/sdb (quitar el software original de U3 y reemplazarlo por una imagen ISO)
+# u3-tool -u /dev/sdb (para descloquear el dispositivo. Pedirá contraseña)
+# u3-tool -p /dev/sdb (cambiar la contraseña)
+
+
+u8loc
+Detectar una configuración regional compatible con UTF-8 para ejecutar programas.
+$ u8loc -q LC_ALL (muestra el nombre de la configuración regional compatible con UTF-8)
+$ u8loc -r -- cal -3  (ejecuta un programa en un entorno compatible con UTF-8, un clendario de 3 meses)
+$ u8loc -q list (enumera los parámetros disponibles para la opción -q)
+$ u8loc --features (enumera las características)
+$ u8loc -q preferred (muestra la opción del sistema)
+
+
 ubuntu-packaging-guide-html
 Conjunto de artículos en español fáciles y sencillos, que ayudan a entender el empaquetado y desarrollo de Ubuntu.
 $ firefox file:///usr/share/doc/ubuntu-packaging-guide-html-es/index.html
