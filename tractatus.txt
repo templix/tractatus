@@ -64894,6 +64894,26 @@ $ ubuntu-support-status --show-supported (Muestra una lista detallada de los paq
 $ ubuntu-support-status --show-all (Muestra una lista detallada de todos los paquetes, tanto los soportados como los que no)
 
 
+ubertoooth
+Plataforma de desarrollo inalámbrico de 2,4 GHz para experimentación con Bluetooth. Se trata de un dispositivo de captura de paquetes que puede interceptar, analizar y manipular comunicaciones de Bluetooth Classic [BR] y Bluetooth Low Energy (BLE). Incluye las heramientas ubertooth-afh, ubertooth-btle, ubertooth-debug, ubertooth-dfu, ubertooth-ducky, ubertooth-dump, ubertooth-ego, ubertooth-follow, ubertooth-rx, ubertooth-scan, ubertooth-specan, ubertooth-specan-ui y ubertooth-util.
+$ ubertooth-util -l (listar las interfaces conectadas de Ubertooth para verificar que el dispositivo esté bien configurado)
+$ ubertooth-btle -c 37 -w output.pcap (escuchar y grabar tráfico de BLE en el canal 37. 37, 38 y 39 son los canales por defecto para BLE y guardarlo en un .pcap)
+$ wireshark output.pcap (analizar con wireshark [ver])
+$ ubertooth-scan(buscar dispositivos BLE y mostrar sus direcciones MAC y otros detalles relevantes)
+
+
+ucd-generate
+Herramienta para sustituir la colección de scripts Python que se usaban para generar las tablas Unicode de crates como regex. Lee la base de datos de caracteres Unicode [UCD], los ficheros oficiales que publica unicode.org, y genera código fuente Rust con tablas de propiedades Unicode, listas para incrustar en un crate. Puede emitir las tablas en tres formatos. Primero precisa descargar la UCD:
+$ mkdir /tmp/ucd-15.0.0 && cd /tmp/ucd-15.0.0
+$ curl -LO https://www.unicode.org/Public/zipped/15.0.0/UCD.zip
+$ unzip UCD.zip
+$ ucd-generate property-bool /tmp/ucd-15.0.0 --include Hyphen,Dash,Quotation_Mark --chars (Generar tablas booleanas de propiedades como rangos de char en Rust para Hyphen, Dash y Quotation_Mark)
+$ ucd-generate general-category /tmp/ucd-15.0.0 --fst-dir /tmp/salida (tablas de la categoría general: Lu, Ll, Nd...)
+$ ucd-generate names /tmp/ucd-15.0.0 (nombres de caracteres como FST)
+$ ucd-generate --help (ver todos los subcomandos disponibles)
+Nota.- Es una herramienta de desarrollo, no algo que se use en tiempo de ejecución: se ejecuta el comando una vez, se guarda el archivo generado en el proyecto y se compila. No precisa volver a ejecutarse salvo para actualizar la versión de Unicode.
+
+
 ucf
 La política de Debian exige que los cambios de los usuarios en los archivos de configuración se preserven durante las actualizaciones de paquetes. La manera de lograr este comportamiento es que en este caso dpkg los maneje especialmente durante las actualizaciones, avisando al usuario según sea necesario. Contiene las aplicaciones: lcf, ucfq y ucfr
 # ucf archivo_user.conf /etc/archivo.conf (gestionar el archivo de configuración en /etc/archivo.conf, preservando los cambios que el usuario ha realizado en archivo_user.conf)
@@ -64906,6 +64926,18 @@ uchardet
 Detecta la codificación de un texto.
 $ uchardet texto.txt
        UTF-8
+
+
+ucto
+[UniCode TOkenizer]. Herramienta que permite realizar la tokenización de archivos de texto codificados en UTF-8, es decir, separar palabras de los signos de puntuación, dividir oraciones, generar n-gramas, etc. y ofrece otras tareas básicas de preprocesamiento que preparan el texto para procesos posteriores, como la indexación, el etiquetado gramatical [part-of-speech tagging] o la traducción automática.
+$ ucto -L spa entrada.txt salida.txt (en español. Sin archivo de salida, lo imprime en la terminal)
+$ ucto -L spa -l entrada.txt salida.txt (convertirlo todo a minúsculas)
+$ ucto -L spa -n entrada.txt (mostrar un token por línea)
+$ echo "El 25% cuesta 15,50€." | ucto -L spa -n -v (muestra el token junto con la regla o clase que ucto ha detectado: palabra, puntuación, número, abreviatura, etc.)
+$ ucto -L spa --filter=yes entrada.txt salida.txt (desactivar el filtrado de caracteres especiales)
+$ cat entrada.txt | ucto -L spa -n -l --filter=yes | sort | uniq -c | sort -nr | head -n 10 (uso en una tuberia)
+$ ucto -L spa -u entrada.txt salida.txt (convierte todas las letras en mayúsculas)
+$ ucto -L spa -m -X entrada.txt (desactiva la detección de oraciones y no añade <utl> y genera la salida en formato XML FoLiA)
 
 
 udev
