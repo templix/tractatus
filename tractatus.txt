@@ -64846,6 +64846,41 @@ Herramienta de monitorización de eventos para el controlador inalámbrico Marve
 $ uapevent (si muestra error no existe ningún controlador inalambrico Marvell uAPP)
 
 
+uaputl
+Herramienta diseñada para configurar y administrar puntos de acceso Wi-Fi [AP] basados en chips inalámbricos de Marvell, como los populares SD8688, SD8787, etc., muy comunes en dispositivos embebidos como SheevaPlug, DreamPlug o antiguas placas ARM. A diferencia de tarjetas Wi-Fi modernas que se gestionan mediante estándares de Linux como hostapd o iw, los antiguos controladores propietarios de Marvell (uap8xxx) delegaban toda la gestión del punto de acceso directamente al firmware del chip, usando uaputl como puente de comunicación. Los archivos de configuración de uanytun van dentro del directorio /etc/uanytun/, organizados en subcarpetas por cada túnel que se quiera crear. uanytun espera una carpeta por cada instancia o túnel:
+$ sudo mkdir -p /etc/uanytun/mi_tunel
+$ sudo cp -r /usr/share/uanytun/examples/config/client1/* /etc/uanytun/mi_tunel
+$ $ tree /etc/uanytun/
+       /etc/uanytun/
+       ├── mi_tunel
+       │   ├── config
+       │   └── post-up.sh
+       └── README
+Editar los archivos dentro de /etc/uanytun/mi_tunel/config y post-up.sh si se necesita enrutamiento específico, con los datos del usuario y asegúrar de que post-up.sh tenga permisos de ejecución [chmod +x].
+$ echo "mi_tunel" | sudo tee -a /etc/uanytun/autostart (activar el arranque automático)
+$ sudo systemctl restart uanytun (iniciar el servicio)
+Nota.- Si alguna vez se lanza de forma manual desde la terminal sin usar el servicio del sistema, uanytun no lee los archivos de configuración por defecto, sino que recibe todos los parámetros directamente por línea de comandos; los archivos en /etc/uanytun/ son leídos por el script de inicio /etc/init.d/uanytun para construir esos comandos.
+$ uaputl -i uap0 bss_stop (detener el servicio BSS [Basic Service Set] antes de cualquier cambio en la configuración de red)
+$ uaputl -i uap0 bss_start (ponerlo en marcha)
+$ uaputl -i uap0 sys_reset (reiniciar el hardware/firmware del uAP)
+$ uaputl sys_cfg_protocol --help (ver los protocolos disponibles)
+$ uaputl sys_cfg_protocol 32 (definir el protocolo de seguridad: 32 = WPA2)
+$ uaputl sys_cfg_cipher --help (ver cifrados disponibles)
+$ uaputl sys_cfg_cipher 8 8 (definir el cifrado unicast y multicast: 8 = AES/CCMP)
+$ uaputl sys_cfg_wpa_passphrase "ClaveSuperSecreta123" (establecer la contraseña entre 8 y 63 caracteres)
+$ uaputl sta_list (listar los clientes conectados actualmente son sus direcciones MAC y estado)
+$ uaputl sta_deauth 00:11:22:33:44:55 (desconectar [expulsar] a un cliente específico por su MAC)
+$ uaputl sys_cfg_max_sta_num 10 (permitir máximo 10 clientes simultáneos)
+$ uaputl sys_info (ver información del sistema y versión del firmware del chip)
+$ uaputl uap_stats (ver estadísticas de paquetes transmitidos, recibidos y errores)
+$ uaputl sys_config (ver toda la configuración activa)
+$ uaputl sys_cfg_ssid (consultar el SSID actual)
+$ uaputl sys_cfg_ssid "MiRedMarvell" (establecer un nuevo SSID)
+$ uaputl sys_cfg_channel 6 (configurar el canal de radio, de 1 al 11/13 en 2.4 GHz en el canal 6)
+$ uaputl sys_cfg_bcast_ssid_ctl 1 (ocultar o mostrar el SSID [Broadcast]. 1 = visible, broadcast activado, 0 = red oculta)
+$ uaputl sys_cfg_radio_ctl 1 (encender o apagar la radio. 1 = encendida, 0 = apagada)
+
+
 ubuntu-packaging-guide-html
 Conjunto de artículos en español fáciles y sencillos, que ayudan a entender el empaquetado y desarrollo de Ubuntu.
 $ firefox file:///usr/share/doc/ubuntu-packaging-guide-html-es/index.html
