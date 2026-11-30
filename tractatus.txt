@@ -64902,6 +64902,58 @@ $ wireshark output.pcap (analizar con wireshark [ver])
 $ ubertooth-scan(buscar dispositivos BLE y mostrar sus direcciones MAC y otros detalles relevantes)
 
 
+ucarp
+Permite que dos o más hosts compartan una o varias direcciones IP virtuales y realicen conmutación automática [failover] cuando el host maestro falla. Es una implementación portátil en espacio de usuario del Protocolo de Redundancia de Direcciones Comunes (CARP, la alternativa de OpenBSD a VRRP), seguro y libre de patentes. Se usa habitualmente para alta disponibilidad de servicios: servidores web, bases de datos, firewalls, etc. sin que los clientes tengan que cambiar la IP a la que se conectan. Precisa los scripts up/down:
+# nano /etc/vip-up.sh
+#!/bin/sh
+# $1 = interfaz, $2 = IP virtual
+ip addr add "$2"/24 dev "$1"
+# nano /etc/vip-down.sh
+#!/bin/sh
+ip addr del "$2"/24 dev "$1"
+# chmod +x /etc/vip-up.sh /etc/vip-down.sh (hacerlos ejecutables)
+Host 1 (IP real 10.1.1.10):
+$ ucarp -i eth0 -s 10.1.1.10 -v 10 -p PASS -a 10.1.1.252 --upscript=/etc/vip-up.sh --downscript=/etc/vip-down.sh -P
+Host 2 (IP real 10.1.1.11):
+$ ucarp -i eth0 -s 10.1.1.11 -v 10 -p PASS -a 10.1.1.252 --upscript=/etc/vip-up.sh --downscript=/etc/vip-down.sh
+  	-i, --interface=IFACE --> Interfaz de red.
+	-v, --vhid=ID --> Identificador del grupo virtual (1-255)
+	-p, --pass=PASSWORD --> Contraseña compartida, máx. 20 caracteres
+	-a, --addr=IP --> IP virtual compartida
+	-P, --preempt --> Modo preemptivo: intenta convertirse en maestro lo antes posible
+Otros casos:
+$ ucarp -b 5 -k 50 -s 192.168.1.20 -v 27 -p PASS -a 10.1.12.7 -u /etc/vip-up.sh -d /etc/vip-down.sh -z
+  	-b, --advbase=SEG --> Intervalo de anuncios por defecto 1 segundo)
+	-k, --advskew=SKEW --> Desplazamiento de anuncio (0-255). Valores más bajos = más prioritario
+	-s, --srcip=IP --> IP real (permanente) del host
+	-u, --upscript=SCRIPT --> Script que se ejecuta al convertirse en MASTER
+	-d, --downscript=SCRIPT --> Script que se ejecuta al pasar a BACKUP
+	-z, --shutdown --> Ejecutar el downscript al salir
+$ ucarp -i eth0 -s 10.1.1.11 -v 10 -o ~/PASS -a 10.1.1.252 --upscript=/etc/vip-up.sh --downscript=/etc/vip-down.sh -u script
+  	-o, --passfile=FILE --> Archivo que contiene la contraseña
+	-u, --upscript=SCRIPT --> Script que se ejecuta al convertirse en MASTER
+	-d, --downscript=SCRIPT --> Script que se ejecuta al pasar a BACKUP
+	-n, --neutral --> No ejecutar downscript al arrancar si es backup
+	-B, --daemonize --> Ejecutar en segundo plano
+	-M, --nomcast --> Usar broadcast en lugar de multicast
+	-S, --ignoreifstate --> Ignorar estado de la interfaz (útil con cable cruzado)
+	-r, --deadratio=RATIO --> Ratio para considerar muerto al maestro
+Integración con /etc/network/interfaces
+# nano /etc/network/interfaces
+iface eth0 inet static
+    address 10.0.0.2
+    netmask 255.255.255.0
+    ucarp-vid 3
+    ucarp-vip 10.0.0.1
+    ucarp-password 16charsatmost
+    ucarp-advskew 0
+    ucarp-advbase 1
+    ucarp-master yes
+iface eth0:ucarp inet static
+    address 10.0.0.1
+    netmask 255.255.255.255
+
+
 ucd-generate
 Herramienta para sustituir la colección de scripts Python que se usaban para generar las tablas Unicode de crates como regex. Lee la base de datos de caracteres Unicode [UCD], los ficheros oficiales que publica unicode.org, y genera código fuente Rust con tablas de propiedades Unicode, listas para incrustar en un crate. Puede emitir las tablas en tres formatos. Primero precisa descargar la UCD:
 $ mkdir /tmp/ucd-15.0.0 && cd /tmp/ucd-15.0.0
