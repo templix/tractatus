@@ -64902,6 +64902,53 @@ $ wireshark output.pcap (analizar con wireshark [ver])
 $ ubertooth-scan(buscar dispositivos BLE y mostrar sus direcciones MAC y otros detalles relevantes)
 
 
+uanytun
+Implementación reducida de SATP (Secure Anycast Tunneling Protocol - Protocolo de Tunelización Segura Anycast). diseñada principalmente para funcionar como cliente en plataformas con recursos limitados. Proporciona una solución VPN similar a OpenVPN o IPsec en modo túnel, pero no admite múltiples conexiones ni sincronización. Es como una aplicación peer-to-peer, sin distinción entre cliente y servidor. Ambas partes utilizan los mismos comandos, solo necesitan especificar diferentes "--role" [left/right] y direcciones IP complementarias para establecer el túnel.
+# systemctl status uanytun.service (comprobar estado del servicio)
+Host A (rol left):
+$ uanytun -r hostb.example.com -t tun -n 192.168.123.1/30 -c aes-ctr-256 -k aes-ctr-256 -E linux_es_un_sistema_genial -e left
+Host B (rol right):
+$ uanytun -r hosta.example.com -t tun -n 192.168.123.2/30 -c aes-ctr-256 -k aes-ctr-256 -E linux_es_un_sistema_genial -e right
+	-r --> Especifica la dirección del par remoto.
+	-t tun --> Crea un túnel IP, si se usa tap sería un túnel Ethernet.
+	-n --> Configura la IP local y la longitud de prefijo del túnel; ambas partes deben estar en la misma subred.
+	-c / -k --> Algoritmo de cifrado y algoritmo de derivación de claves.
+	-E --> Frase de contraseña utilizada para generar la clave maestra y la sal.
+	-e --> Rol; ambas partes deben usar roles diferentes (left/right o alice/bob).
+$ uanytun -r anycast.anytun.org -d anytun0 -t tun -n 192.0.2.2/30 -a null -c null -w 0 -e client (conexión unidireccional desde nodo unicast hacia nodo anycast)
+Nota.- El extremo anycast debe ser implementado por anytun; uanytun no puede servir como extremo anycast porque no admite sincronización ni conexiones múltiples.
+        -d --> Especifica el nombre de la interfaz de túnel, por defecto tunN o tapN
+	-a --> Establece el algoritmo de autenticación de mensajes. null, sin autenticación de mensajes y sha1 es el valor prederterminado HMAC-SHA1.
+	-w --> Tamaño de ventana de protección contra repetición; 0 desactiva esta función, por defecto está desactivada.
+	-p --> Puerto UDP local, por defecto 4444
+	-o --> Puerto UDP del par remoto
+El archivo acepta los mismos parámetros que la línea de comandos (sin los guiones iniciales --):
+Un ejemplo de archivo de configuración:
+# nano /etc/uanytun/client1/config
+# Interfaz remota y puerto
+remote-host 203.0.113.10
+remote-port 4444
+# Interfaz local y puerto
+interface 0.0.0.0
+port 4444
+# Dispositivo virtual (tun para capa 3 / IP, tap para capa 2 / Ethernet)
+dev tun0
+type tun
+# Cifrado y autenticación (deben coincidir con el servidor)
+cipher aes-ctr-128
+auth-algo sha1
+key 0123456789abcdef0123456789abcdef
+salt 0123456789abcdef0123456789ab
+# Script para asignar IP y rutas al levantar el túnel
+post-up-script /etc/uanytun/client1/post-up.sh
+Ejemplo de post-up.sh.
+# nano /etc/uanytun/client/post-up.sh
+#!/bin/sh
+ip addr add 10.10.10.2/24 dev $1
+ip link set $1 up
+# chmod +x /etc/uanytun/client/post-up.sh
+
+
 ucarp
 Permite que dos o más hosts compartan una o varias direcciones IP virtuales y realicen conmutación automática [failover] cuando el host maestro falla. Es una implementación portátil en espacio de usuario del Protocolo de Redundancia de Direcciones Comunes (CARP, la alternativa de OpenBSD a VRRP), seguro y libre de patentes. Se usa habitualmente para alta disponibilidad de servicios: servidores web, bases de datos, firewalls, etc. sin que los clientes tengan que cambiar la IP a la que se conectan. Precisa los scripts up/down:
 # nano /etc/vip-up.sh
@@ -65045,6 +65092,18 @@ Monta y desmonta dispositivos extraíbles y recursos compartidos de red sin requ
 $ udevil mount /dev/sda1
 $ udevil unmount /dev/sda1
 $ udevil info /dev/sda
+
+
+udfclient
+Implementación del sistema de archivos UDF, tal como lo define el grupo OSTA. Incluye los ejecutables cd_disect, cd_sessions, mmc_format, newfs_udf, udfclient y udfdump.
+# cd_disect /dev/sda (muestra información del usb)
+# cd_sessions /dev/sda (muestra las sesiones presentes en el disco)
+# mmc_format /dev/sda (formatea un disco óptico)
+# newfs_udf /dev/sda (crea un sistema de archivos UDF en un archivo o en un disco formateado)
+# udfdump /dev/sda (extrae información de un sistema de archivos UDF)
+# udfclient ls /mnt/udf (listará los archivos y directorios en el sistema de archivos UDF)
+# udfclient get /mnt/udf/archivo.ext ~/Downloads/ (descargar un archivo y guardarlo en local)
+# udfclient put Documentos/archivo.ext /mnt/udf/ (subir un archivo)
 
 
 udiskie
