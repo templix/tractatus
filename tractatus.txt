@@ -65165,6 +65165,53 @@ $ udisksctl dump (mostrar toda la información de todos los dispositivos con det
 $ udisksctl info -b /dev/sda (mostrar información sobre un dispositivo)
 
 
+udns-utils
+Incluye dos utilidades relacionadas con DNS: dnsget: una herramienta sencilla de consulta DNS, similar a «host» o «dig» y rblcheck: una herramienta de comprobación de DNSBL (RBL).
+$ dnsget google.es (mostrará la dirección IP asociada con el dominio
+$ dnsget -t MX google.es (mostrar los registros de intercambio de correo)
+$ dnsget -t NS google.es (mostrará los servidores de nombres asociados a google.es)
+$ rblcheck -s zen.spamhaus.org 8.8.8.8 (comprobar si la IP 8.8.8.8  esta en la lista negra en Spamhaus)
+$ rblcheck -v -t -s bl.spamcop.net -s b.barracudacentral.org 8.8.8.8 (consultar en varias listas negras una IP)
+Con un archivo con las listas negras:
+$ nano listas_negras.txt
+       bl.spamcop.net
+       b.barracudacentral.org
+       dnsbl.sorbs.net
+Luego el comando se lanza con "S" mayúscula:
+$ rblcheck -v -t -S listas_negras.txt 8.8.8.8
+$ printf "bl.spamcop.net\nb.barracudacentral.org\ndnsbl.sorbs.net\n" > ~/.rblcheckrc (colocar las listas negras en el archivo especificado)
+$ rblcheck -v -t 8.8.8.8 (forma de lanzarlo para verificar una IP con el archivo ~/.rblcheckrc activo)
+
+
+udo
+[Universal Document Output]. Utilidad potente y polivalente para crear documentación o cualquier otro tipo de archivo de texto en uno o varios formatos. Los documentos de UDO pueden convertirse a ASCII, HTML, LaTeX, nroff, PostScript, RTF y muchos otros formatos. Funciona como un compilador de documentación, se escribe el texto una sola vez usando un lenguaje de marcado ligero [archivos .u o .udo] y se exporta a más de 25 formatos distintos.
+$ udo --html -l -y -o manual.html manual.u (generar página web evitando crear el archivo de registro de errores [.ulh] y el de partición de palabras [.uhh]. -l desactiva el log y -y desactiva el archivo de guiones/silabación)
+$ udo --man -o mi_comando.1 manual.u (crear una página man de Linux. Luego puede previsualizarse ejecutando man ./mi_comando.1.)
+$ udo --rtf -o ! manual.u (abrir en LibreOffice Writer manteniendo el formato. Creará automáticamente manual.rtf junto con su registro manual.ulr)
+$ udo --check manual.u (comprobar un documento y solo comprobar que las etiquetas estén bien cerradas antes de compilar)
+$ udo --tex -q -W -o ! manual.u (con un Makefile o script automatizado y solo que avise si ocurre un error crítico. -q oculta la salida informativa, -W suprime las advertencias leves y ! que la salida conserve el nombre original)
+$ udo manual.u (convierte el archivo de origen `file.u' a ASCII [predeterminado] y envía la salida a la salida estándar, y los mensajes de error a la salida de error estándar)
+$ udo --tex -o output.tex man manual.u (convierte el archivo de origen a LaTeX y el resultado en el archivo output.tex.Advertencias, mensajes de error e información adicional se registran en output.ult)
+$ udo -s -y -l -o ! manual.u (convierte el archivo de origen file.u al formato ST-Guide y guarda el resultado en file.stg)
+$ iconv -f UTF-8 -t ISO-8859-1 manual.u > manual_iso.u && udo --html -l -y -o manual.html manual_iso.u (para que compile usando ISO-8859-1)
+Un ejemplo de archivo .u:
+$ nano manual.u
+       !docinfo [title] Guía rápida
+       !docinfo [author] Tu Nombre
+       !begin_document
+       !maketitle
+       !tableofcontents
+       !node Introducción
+       Este es un párrafo normal. Puedes poner texto en (!B)negrita(!b) o (!I)cursiva(!i).
+       !subnode Instalación
+       !begin_itemize
+       !item Descarga el paquete.
+       !item Ejecuta el instalador.
+       !end_itemize
+       !end_document
+Nota.- Las versiones anteriores de la 7 de udo no tiene la opción de codificación utf8 por lo que el ejemplo que se cita se verán caracteres raros en el navegador. Puede descargarse la versión 7.2 de https://www.udo-open-source.org/download/binaries.php.
+
+
 uefi
 [Unified Extensible Firmware Interface]. Es el primer programa que se ejecuta cuando iniciamos el PC y tiene 3 objetivos: verificar el hardware conectado a la placa, activar los componentes y vincularlos al sistema operativo.
 # ls /sys/firmware/efi (si existe esta ruta el pc está basado en UEFI)
