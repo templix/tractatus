@@ -65106,6 +65106,42 @@ Implementación del sistema de archivos UDF, tal como lo define el grupo OSTA. I
 # udfclient put Documentos/archivo.ext /mnt/udf/ (subir un archivo)
 
 
+udftools
+Herramientas orientado a la creación y gestión de sistemas de archivos UDF [Universal Disk Format]. UDF es el formato estándar principalmente usado en DVD, y también en CD-ROM, discos duros, Blu-ray y otros medios ópticos o de almacenamiento. Permite lectura/escritura más flexible que ISO 9660, especialmente con técnicas como packet writing [escritura por paquetes], que hace que un CD/DVD regrabable se comporte de forma similar a un disco duro o USB. Incluye los ejecutables mkudffs, udflabel, udfinfo, wrudf, cdrwtool, pktsetup, mkfs.udf y pktcdvd-check.
+# mkudffs -m hd -b 512 -l musica /dev/sdX (formatear un disco duro o USB como UDF tipo "hd". Otros tipos dvd, dvdram, dvdrw, dvdr, cdrw, cdr, cd, bdr, etc, tamaño del bloque 512, otros: 1024, 2048, 4096...; por defecto detecta el del dispositivo y etiqueta del volumen)
+# mkudffs --media-type=hd imagen.udf (formatear imagen de archivo)
+# mkudffs -r 0x0150 --spartable=2 --media-type=cdrw /dev/pktcdvd/0 (CD-RW con packet writing, revisión 1.50, otos valores 2.01, 2.50, etc.; por defecto 2.01 en la mayoría de casos y 2 tablas de sparing)
+# mkudffs --udfrev=0x0150 --spartable=2 --media-type=dvdrw /dev/pktcdvd/0 (lo mismo con un DVD-RW)
+# udflabel /dev/sr0 (mostrar etiqueta actual)
+# udflabel docs/imagen.udf (lo mismo)
+# udflabel /dev/sdX "MiDiscoUDF" (cambiar etiqueta)
+# udfinfo /dev/sr0 (muestra información detallada: versión UDF, espacio libre, identificadores, UUID, etc.)
+# wrudf /dev/sr0 (abre de forma interactiva y en su interior funcionan comandos como cp, rm, mkdir, rmdir, ls, lsc, lsh, cd, cdc, cdh, quit/exit.,.)
+# cdrwtool -i /dev/sr0 (muestra información de pistas del disco)
+# pktsetup 0 /dev/sr0 (asocia un dispositivo de bloque óptico con un dispositivo virtual de packet writing creando /dev/pktcdvdN)
+# pktsetup pktcdvd0 /dev/sr0 (lo mismo)
+# pktsetup -s (listar)
+# pktsetup -d 0 (desasociar)
+# pktsetup -d pktcdvd0 (lo mismo)
+Nota.- El packet writing clásico depende del driver pktcdvd, que ha sido eliminado del kernel Linux en versiones recientes por estar obsoleto. Alternativas actuales suelen pasar por herramientas como dvd+rw-tools como growisofs, dvd+rw-format o formatos más modernos.
+
+
+udhcpc
+Proporciona la implementación del cliente DHCP junto con el servidor udhcpd para BusyBox con los scripts y enlaces necesarios para usarlos en el sistema. BusyBox es un conjunto de utilidades Unix/Linux empaquetadas en un único binario muy pequeño, normalmente de unos pocos cientos de KB. Se diseñó originalmente para sistemas embebidos con recursos limitados como routers, dispositivos IoT, firmwares, imágenes mínimas de Linux, contenedores Docker ligeros, etc. En lugar de tener programas separados como ls, cp, ping, etc., BusyBox incluye versiones reducidas de estos comandos [applets]. Se invocan mediante enlaces simbólicos al binario principal de BusyBox lo que ahorra mucho espacio en disco y memoria. Es un cliente DHCP muy ligero y compatible con RFC. Negocia una dirección IP con un servidor DHCP y, cuando obtiene o pierde el lease, ejecuta un script por defecto /usr/share/udhcpc/default.script que se encarga de configurar la interfaz: ifconfig/ip, rutas, DNS, etc.. El propio udhcpc no configura la red; solo gestiona el protocolo DHCP y llama al script.
+$ udhcpc -i eth0 (uso básico)
+$ udhcpc -i eth0 -v -p /var/run/udhcpc.eth0.pid -s /etc/udhcpc/default.script (especificar interfaz, modo verbose, PID y script personalizado)
+$ udhcpc -i eth0 -q (solicitar lease y salir)
+$ udhcpc -i wlan0 -b -t 3 -A 60 -p /var/run/udhcpc.wlan0.pid (background más reintentos)
+$ udhcpc -i eth0 -R (liberar IP al terminar)
+
+
+udhcpd
+Servidor de udhcpc [ver] orientado a sistemas embebidos. El archivo de configuración en /etc/udhcpd
+# ifconfig eth0 192.168.0.1 netmask 255.255.255.0 up (asignar IP estática a la interfaz del servidor)
+# udhcpd /etc/udhcpd.conf & (arrancar el servidor en background)
+# udhcpd (lo mismo)
+
+
 udiskie
 Herramienta  para montar automaticamente unidades en Archlinux. Debe arrancarse el servicio antes de ejecutarse el gestor de ventanas en el archivo .xinitrc. Un ejemplo:
 # nano .xinitrc
