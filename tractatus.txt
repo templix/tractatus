@@ -65268,6 +65268,18 @@ uefi
 # [ -d /sys/firmware/efi ] && echo UEFI || echo BIOS (otra forma de saberlo)
 
 
+ufiformat
+Utilidad para formatear disquetes en disqueteras USB compatibles con el estándar UFI [Universal Floppy Interface] usado en muchos pendrives/disqueteras USB antiguos. Permite formatear disquetes en cualquiera de los formatos admitidos por la unidad y también puede utilizarse para determinar qué formato tiene un disquete en ese momento.
+$ ufiformat -i /dev/sdb (ver el formato actual del disquete insertado)
+$ ufiformat -f 1440 /dev/sdb (formatear al formato estándar de 1.44 MB)
+$ ufiformat -f 720 /dev/sdb (formatear a 720 KB [disquete DD])
+$ ufiformat -f 1200 /dev/sdb (formatear a 1.2 MB, formato de disquetera de 5¼ o unidades que lo soporten)
+$ ufiformat -f 1440 -t quick /dev/sdb (formatear sin escribir todos los bytes, sólo la geometría)
+$ ufiformat -f 1440 -v /dev/sdb (formatear con verificación completa, más lento pero más seguro)
+Después de formatear con ufiformat, conviene crear el sistema de archivos si la unidad no lo hace ya, muchas unidades UFI formatean con FAT12 directamente
+$ sudo mkfs -t vfat /dev/sdb
+
+
 ufw
 Cortafuegos
 # ufw enable (activar el cortafuegos. “disable” para desactivarlo)
