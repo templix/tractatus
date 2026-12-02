@@ -65212,6 +65212,54 @@ $ nano manual.u
 Nota.- Las versiones anteriores de la 7 de udo no tiene la opción de codificación utf8 por lo que el ejemplo que se cita se verán caracteres raros en el navegador. Puede descargarse la versión 7.2 de https://www.udo-open-source.org/download/binaries.php.
 
 
+udptunnel
+Encapsular paquetes UDP a través de una conexión TCP. udptunnel es un programa pequeño que permite encapsular paquetes UDP de forma bidireccional a través de una conexión TCP. Su objetivo principal es permitir que algo que usa UDP como audio/vídeo RTP, DNS, etc. atraviesen un cortafuegos que solo admite conexiones TCP salientes. UDPTunnel funciona sin cifrado ni autenticación, todo viaja en claro. UDP sobre TCP es mala idea para tiempo real, si se pierde un segmento, TCP retransmite y bloquea todo lo que va detrás [head-of-line blocking], así que sube la latencia y el jitter. Para audio/vídeo en vivo se nota. Es un programa muy sencillo y antiguo: un único flujo por túnel y sin muchas florituras. Alternativas modernas socat mucho más flexible y puede encadenar UDP, TCP, SSL, etc y ssh -L o ssh -w con túneles cifrados
+1.-
+Ejemplo para probarlo todo en local con netcat
+Cuatro terminales [-s modo servidor y -c modo cliente]:
+Terminal 1: servidor del túnel.
+$ udptunnel -v -s 5000 127.0.0.1/9000 (los paquetes que lleguen saldrán hacia 127.0.0.1:9000)
+Terminal 2: "servicio UDP" simple
+$ nc -u -l 9000 (escucha en el 9000)
+Terminal 3: cliente del túnel.
+$ udptunnel -c 127.0.0.1/5000 127.0.0.1/8000 (escucha UDP en el 8000 y lo manda por TCP al 5000)
+Terminal 4
+$ echo "hola túnel" | nc -u 127.0.0.1 8000 (enviar un paquete UDP al extremo cliente. El texto debería aparecer en la terminal 2)
+2.-
+Ejemplo para atravesar un cortafuegos real
+Con un servidor fuera, vps.ejemplo.com, y se quiere usar un servicio UDP que corre allí, por ejemplo un DNS en el puerto 53:
+$ udptunnel -s 443 127.0.0.1/53 (en el servidor VPS)
+$ udptunnel -c vps.ejemplo.com/443 127.0.0.1/5353 (en la máquina local, detrás del cortafuegos)
+$ dig @127.0.0.1 -p 5353 debian.org (usarlo. Elegir el puerto 443 es el truco habitual para que el cortafuegos crea que es tráfico HTTPS saliente)
+3.-
+Ejemplo de videoconferencia [RTP]
+$ udptunnel -s 8080 -r 127.0.0.1/5004 (en el servidor remoto)
+$ udptunnel -c servidor.ejemplo.com/8080 -r 127.0.0.1/5004 (en el cliente local. -r es el modo RTP y gestiona también el puerto 5005 del tunel [RTCP])
+Si importa la seguridad puede meterse el TCP dentro de SSH:
+$ ssh -N -L 5000:127.0.0.1:5000 usuario@vps.ejemplo.com
+$  udptunnel -c 127.0.0.1/5000 127.0.0.1/5353
+
+
+udunits-bin
+es una utilidad para el manejo de unidades de magnitudes físicas en diversas aplicaciones científicas y técnicas. Permite la conversión entre representaciones de unidades en formato de texto y binario, la manipulación aritmética de unidades y la conversión de valores numéricos entre unidades compatibles. /usr/share/xml/udunits/udunits2.xml
+$ udunits2 -U -H m -W yd (con codificación UTF-8, de metros a yardas)
+$ udunits2 -U -H 3km -W yd (3 kilómetros a yardas)
+$ udunits2 -H 2kilometer -W mile (convertir 2 kilometros a millas)
+$ udunits2 -H 50mile -W km (convertir 50 millas a kilómetros)
+$ udunits2 -H 100joules -W calories (convertir 100 julios a calorias)
+$ udunits2 -H 32fahrenheit -W Celsius (convertir 32 grados Fahrenheit a Celsius)
+$ udunits2 -H 150kelvin -W Celsius (pasar 150 Kelvin a Celsius)
+$ udunits2 -H 100meters -W feet (convertir 100 metros a pies)
+$ udunits2 -H 500feet -W m (convertir 500 pies a metros)
+$ udunits2 -H 600meters^2 -W feet^2 (convertir 600 metros cuadrados a pies cuadrados)
+$ udunits2 -H "600 meters^2" -W "feet^2" (Lo mismo entre comillas cuando hay espacios entre la cantidad, 600 y la unidad, meters)
+$ udunits2 -H 3meters^3 -W feet^3 (convertir 3 metros cúbicos a pies cúbicos)
+$ udunits2 -H km -W "" (muestra cuantos metros entran en un kilómetro)
+$ udunits2 -H 5kg*m/s^2 -W newton (muestra los newton)
+$ udunits2 -H 100l -W hl (convertir 100 litros a hectólitros)
+$ udunits2 -H 100l -W dl (convertir 100 litros a decílitros)
+
+
 uefi
 [Unified Extensible Firmware Interface]. Es el primer programa que se ejecuta cuando iniciamos el PC y tiene 3 objetivos: verificar el hardware conectado a la placa, activar los componentes y vincularlos al sistema operativo.
 # ls /sys/firmware/efi (si existe esta ruta el pc está basado en UEFI)
