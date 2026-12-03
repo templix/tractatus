@@ -65260,12 +65260,42 @@ $ udunits2 -H 100l -W hl (convertir 100 litros a hectólitros)
 $ udunits2 -H 100l -W dl (convertir 100 litros a decílitros)
 
 
+ueberzug
+Utilidad que dibuja imágenes en terminales mediante el uso de ventanas secundarias X11.
+$ ueberzug layer (espera la entrada que tiene que seguir un formato determinado)
+Muestra de formato:
+{"action": "add", "identifier": "gnu", "path": "/home/USER/Imatges/gnu.png", "x": 0, "y": 0, "width": 100, "height": 100}
+{"action":"add","identifier":"gnu","path":"Imatges/gnu.png","x":0,"y":0,"width":50,"height":25,"scaler":"contain"}
+action: --> añadir [add]
+identifier: --> nombre de la imagen
+path: --> ruta a la imagen
+x: --> columna
+y: --> linea
+width / height --> medidas
+scaler: --> "contain" reduce la imagen hasta caber en el área sin deformarla; otras opciones son fit_contain, cover, forced_cover, crop y distort.
+
+
 uefi
 [Unified Extensible Firmware Interface]. Es el primer programa que se ejecuta cuando iniciamos el PC y tiene 3 objetivos: verificar el hardware conectado a la placa, activar los componentes y vincularlos al sistema operativo.
 # ls /sys/firmware/efi (si existe esta ruta el pc está basado en UEFI)
 # efibootmgr (comprobar si el pc está basado en BIOS o UEFI. En este caso en BIOS. Ver comando efibootmgr)
         EFI variables are not supported on this system.
 # [ -d /sys/firmware/efi ] && echo UEFI || echo BIOS (otra forma de saberlo)
+
+
+uefitool-cli
+Herramienta multiplataforma desarrollado en C++/Qt, diseñada para analizar, extraer y modificar imágenes de firmware UEFI. Permite el análisis de imágenes de BIOS completas a partir del descriptor flash o de cualquier archivo binario que contenga volúmenes UEFI. Incluye los ejecutables uefiextract y uefifind.
+# uefiextract firmware.bin (genera un informe y extrae los elementos hoja en la carpeta .dump)
+# uefiextract firmware.bin all (extraer absolutamente todo)
+# uefiextract firmware.bin unpack (extraer todo en un solo directorio)
+# uefiextract firmware.bin report (solo generar el informe sin extraer)
+# uefiextract firmware.bin dump (solo generar el dump sin informe)
+# uefiextract firmware.bin 12345678-1234-1234-1234-123456789ABC (extraer archivos concretos por GUID)
+# uefifind firmware.bin body list "4D 5A 90 00" (buscar un patrón hexadecimal en el cuerpo de los archivos y listar resultados)
+# uefifind firmware.bin header count "84679C1E-0E42-D511-8BFA-00AA003FC822" (contar cuántas veces aparece un GUID)
+# uefifind firmware.bin all list "patron_hex" (buscar en todo cabecera y cuerpo)
+# uefifind firmware.bin file patrones.txt(usar un archivo con varios patrones)
+Nota.- Modificar el firmware de la placa base es una operación muy arriesgada. Un error puede dejar el equipo inutilizable.
 
 
 ufiformat
