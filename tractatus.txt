@@ -15084,16 +15084,19 @@ $ echo "Hola, esto es una prueba" | eflite (enviar un texto a eflite, que lo pro
 
 
 egctl
-Programa para controlar el estado de las regletas programables EnerGenie contra sobretensiones con interfaz LAN. Utiliza el protocolo de intercambio de datos nativo EG-PMS-LAN versión 2.0 o 2.1, en lugar de HTTP. Actualmente, se admiten los siguientes dispositivos: EG-PMS-LAN, EG-PM2-LAN, EG-PMS2-LAN y EG-PMS-WLAN
-Un archivo de configuración para dos dispositivos EG-PMS-LAN podría ser:
+Programa para controlar el estado del protector contra sobretensiones programable EnerGenie con interfaz LAN. Utiliza el protocolo de intercambio de datos nativo de EG-PMS-LAN, no HTTP. Actualmente, se admiten los siguientes dispositivos: EG-PMS-LAN, EG-PM2-LAN, EG-PMS2-LAN y EG-PMS-WLAN. Crear el archivo de configuración cuyo formato es una tabla separada por espacios o tabulaciones: "Nombre Protocolo[pms20 o pms21] IP Puerto Contraseña":
 $ nano ~/.egtab
-Con las lineas:
-      eg1 pms20 192.168.0.10  5000 password
-      eg2 pms20 192.168.10.10 5001 password2
-Indica nombre del dispositivo, protocolo [pms20 o pms21], dirección IP del dispositivo en la red, puerto de comunicación y contraseña para acceder al dispositivo.
-$ egctl eg1 (consultar el estado actual del dispositivo eg1)
-$ egctl eg1 on left left off (cambiar el estado del dispositivo de corriente eg1: encender la primera toma, mantener el estado de la segunda y tercera, y apagar la cuarta del dispositivo eg1)
-Nota.- valores posibles son: on [encender], off [apagar], toggle [cambiar al estado opuesto] y left [mantener el estado actual]
+       # Dispositivos EnerGenie
+       oficina     pms20   192.168.1.50   5000   miPasswordSeguro1
+       servidor    pms21   192.168.1.51   5000   miPasswordSeguro2
+Nota.- pms20 es para el modelo EG-PMS-LAN y pms21 para el EG-PMS2-LAN.
+$ egctl oficina (si se pasa solo el nombre, devolverá el estado de los 4 enchufes)
+El comando requiere el nombre que consta en el archivo de configuración, y opcionalmente, el estado de los 4 enchufes: S1, S2, S3, S4 que tiene la regleta. Los valores posibles son: on [encender], off [apagar], toggle [cambiar al estado opuesto] y left [mantener el estado actual]
+$ egctl oficina on on on on (enciende los 4 enchufes)
+$ egctl oficina off off off off (apaga los 4 enchufes)
+$ egctl oficina on left off left (enciende el 1, deja el 2 como está, apaga el 3 y deja el 4 como está)
+$ egctl oficina left toggle left left (apagar/encender el enchufe 2 dependiendo de su estado actual)
+Nota.- Esta herramienta está diseñada estrictamente para los protocolos pms20 y pms21 locales.
 
 
 eget
@@ -65308,6 +65311,13 @@ $ ufiformat -f 1440 -t quick /dev/sdb (formatear sin escribir todos los bytes, s
 $ ufiformat -f 1440 -v /dev/sdb (formatear con verificación completa, más lento pero más seguro)
 Después de formatear con ufiformat, conviene crear el sistema de archivos si la unidad no lo hace ya, muchas unidades UFI formatean con FAT12 directamente
 $ sudo mkfs -t vfat /dev/sdb
+
+
+ufo2otf
+es una utilidad de línea de comandos que toma fuentes en formato UFO y genera archivos OTF y fuentes web.
+$ ufo2otf OpenBodoni.ufo (creará un archivo llamado OpenBodoni.otf)
+$ ufo2otf OpenBodoni-Regular.ufo OpenBodoni-Italic.ufo OpenBodoni-Bold.ufo (creará OpenBodoni-Regular.otf, OpenBodoni-Italic.otf y OpenBodoni-Bold.otf.
+$ ufo2otf --webfonts OpenBodoni.ufo (genera webfonts  y las guarda enn ./webfonts)
 
 
 ufw
