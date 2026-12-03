@@ -65378,7 +65378,6 @@ $ ugrep -i -% 'amount \d+(\.\d+)?' myfile.txt (listar líneas que contienen "amo
 $ ugrep -wi -e amount --and '\d+(\.\d+)?' myfile.txt (lo mismo pero utilizando las opciones -e y --and)
 $ ugrep -o '\w+' myfile.txt (listar todas las palabras Unicode en un archivo)
 $ ugrep -o '[\x{1F600}-\x{1F60F}]' myfile.txt (listar los emojis de caras riendo: puntos de código Unicode de U+1F600 a U+1F60F)
-$ ugrep -q '[^[:ascii:]]' myfile.txt && echo "contiene Unicode" (comprobar si un archivo contiene caracteres que no sean ASCII es decir, caracteres Unicode)
 $ ugrep -C1 -R -n -k -tc++ FIXME (mostrar número de línea y columna de "FIXME" en archivos C++ mediante una búsqueda recursiva, incluyendo una línea de contexto antes y después de cada coincidencia)
 $ ugrep -o -C20 -R -n -k -tjs FIXME (muestra número de línea y columna de "FIXME" en archivos JavaScript mediante búsqueda recursiva, presentando coincidencias con un contexto de 10 caracteres antes y después)
 $ ugrep -n 'BEGIN.*\n(.*\n)*?.*END' myfile.txt (localiza bloques de texto situados entre líneas que coinciden con BEGIN y END, empleando el cuantificador no codicioso (lazy) "*?". para hacer coincidir solo lo necesario, utilizando el patrón "\n" para los saltos de línea:
@@ -65423,6 +65422,16 @@ $ echo $'linux es g\b_e\b_n\b_i\b_a\b_l\b_ ' | ul (Cada letra a subrayar ha de i
 ulauncher
 Lanzador de aplicaciones. Su uso normal es asociar el comando a una combinación de teclas.
 $ ulauncher
+
+
+ulid-cli
+Interfaz para generar e inspeccionar ULIDs, que son identificadores universalmente únicos y ordenables lexicográficamente. Cada cadena de 26 caracteres se divide internamente en dos partes fundamentales, que suman 128 bits en total: los primeros 10 caracteres son la marca de tiempo [Timestamp de 48 bits] y representa los milisegundos exactos transcurridos desde el 1 de enero de 1970 [época Unix] y los siguientes 16 caracteres que son la parte aleatoria, Payload o Randomness de 80 bits.
+$ ulid -m -n 3 (genera 3 identificadores iguales que solo se diferencian con el último número)
+$ ulid -n 3 (general 3 identificadores con el Timestanp igual [01M8YK5CH] y los siguientes 16 caracteres aleatorios)
+01M8YK5CH26S44RSRQ14ZTPN5Z
+01M8YK5CH23JH21QZKA21EQT63
+01M8YK5CH2Z0PDS975CDDWBB4N
+$ ulid 01M8YK5CH26S44RSRQ14ZTPN5Z 01M8YK5CH23JH21QZKA21EQT63 01M8YK5CH2Z0PDS975CDDWBB4N (ver el Timestamp y la parte aleatoria de cada identificador)
 
 
 ulimit
