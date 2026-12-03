@@ -65314,10 +65314,31 @@ $ sudo mkfs -t vfat /dev/sdb
 
 
 ufo2otf
-es una utilidad de línea de comandos que toma fuentes en formato UFO y genera archivos OTF y fuentes web.
+Utilidad que toma fuentes en formato UFO y genera archivos OTF y fuentes web.
 $ ufo2otf OpenBodoni.ufo (creará un archivo llamado OpenBodoni.otf)
 $ ufo2otf OpenBodoni-Regular.ufo OpenBodoni-Italic.ufo OpenBodoni-Bold.ufo (creará OpenBodoni-Regular.otf, OpenBodoni-Italic.otf y OpenBodoni-Bold.otf.
-$ ufo2otf --webfonts OpenBodoni.ufo (genera webfonts  y las guarda enn ./webfonts)
+$ ufo2otf --webfonts OpenBodoni.ufo (genera webfonts y las guarda en ./webfonts)
+
+
+uftp
+[UDP-based File Transfer Protocol]. Utilidad para la transferencia de archivos multicast cifrada diseñada para enviar de forma segura, fiable y eficiente archivos grandes a un gran número de receptores simultáneamente.
+$ uftpd (el cliente normalmente se ejecuta como demonio escuchando anuncios multicast en 230.4.4.1:1044 y garda en /tmp)
+$ uftpd -D /var/recibidos -T /tmp/recibiendo (guardar archivos en un directorio concreto y usar directorio temporal)
+$ uftpd -d -D /home/usuario/recibidos (ejecutar en primer plano)
+$ uftp archivo_grande.iso (envío simple sin cifrado, 1 Mbps por defecto del servidor)
+$ uftp -R 50000 archivo.iso (enviar a 50 Mbps)
+$ uftp -C tfmcc archivo.iso (velocidad adaptativa)
+$ uftp archivo1.iso archivo2.tar.gz ~/dir/docs (varios archivos o directorios)
+$ uftp -D ~/envios_remotos/ archivo1 archivo2 (guardar en un subdirectorio concreto en los clientes)
+$ uftp -Y aes256-gcm archivo_secreto.tar (cifrado con AES-256-GCM)
+$ uftp -M 224.1.2.3 -P 224.4.5.6 archivo.iso (especificar direcciones multicast)
+$ uftp -H 0x11112222,0x33334444 archivo.iso (enviar solo a clientes específicos)
+$ uftp -H @lista_clientes.txt archivo.iso (desde un archivo)
+$ uftp -b 8800 -R 100000 archivo.iso (usar frames jumbo, redes de alta capacidad)
+$ uftp -z archivo.iso (modo sincronización: no reenvía archivos ya existentes y actualizados)
+Si el multicast está permitido en la red [routers y switches], en Linux suele ser necesario aumentar los buffers UDP:
+# sysctl -w net.core.rmem_max=26214400
+# sysctl -w net.core.wmem_max=26214400
 
 
 ufw
@@ -65345,6 +65366,43 @@ Cortafuegos
 # ufw app list (lista de las aplicaciones con reglas)
 # ufw app info WWW (información sobre una regla del listado anterior)
 # ufw reset (resetear completamente el cortafuegos)
+
+
+ugrep
+Grep más rápido con una interfaz de consulta interactiva y ultrarrápida para sistemas de archivos, archivos de texto y binarios, código fuente, archivos archivados, ficheros comprimidos, documentos y más
+$ ugrep -wi palabra file.txt (mostrar lineas con "palabra" del archivo file.txt ignorando mayúsculas y minúsculas)
+$ ugrep -Z2 -wi palabra myfile.txt (mostrar líneas que coinciden aproximadamente con la "palabra", ignorando mayúsculas y minúsculas y permitiendo 2 errores ortográficos [fuzzy search])
+$ ugrep -cwi palabra myfile.txt (contar número de líneas que contienen "palabra" ignorando mayúsculas y minúsculas)
+$ ugrep -cowi patricia myfile.txt (contar número de apariciones de "palabra", ignorando mayúsculas y minúsculas)
+$ ugrep -i -% 'amount \d+(\.\d+)?' myfile.txt (listar líneas que contienen "amount" y un número decimal, ignorando mayúsculas y minúsculas. El espacio actúa como un operador AND)
+$ ugrep -wi -e amount --and '\d+(\.\d+)?' myfile.txt (lo mismo pero utilizando las opciones -e y --and)
+$ ugrep -o '\w+' myfile.txt (listar todas las palabras Unicode en un archivo)
+$ ugrep -o '[\x{1F600}-\x{1F60F}]' myfile.txt (listar los emojis de caras riendo: puntos de código Unicode de U+1F600 a U+1F60F)
+$ ugrep -q '[^[:ascii:]]' myfile.txt && echo "contiene Unicode" (comprobar si un archivo contiene caracteres que no sean ASCII es decir, caracteres Unicode)
+$ ugrep -C1 -R -n -k -tc++ FIXME (mostrar número de línea y columna de "FIXME" en archivos C++ mediante una búsqueda recursiva, incluyendo una línea de contexto antes y después de cada coincidencia)
+$ ugrep -o -C20 -R -n -k -tjs FIXME (muestra número de línea y columna de "FIXME" en archivos JavaScript mediante búsqueda recursiva, presentando coincidencias con un contexto de 10 caracteres antes y después)
+$ ugrep -n 'BEGIN.*\n(.*\n)*?.*END' myfile.txt (localiza bloques de texto situados entre líneas que coinciden con BEGIN y END, empleando el cuantificador no codicioso (lazy) "*?". para hacer coincidir solo lo necesario, utilizando el patrón "\n" para los saltos de línea:
+$ ugrep -n -e '//.*' -e '/\*(.*\n)*?.*\*+\/' myfile.cpp (del mismo modo, listar los comentarios de C/C++ en un archivo junto con sus números de línea)
+$ ugrep -n -f c++/comments myfile.cpp (lo mismo, pero utilizando el patrón predefinido c++/comments)
+$ ugrep -e FIXME -N '"(\\.|\\\r?\n|[^\\\n"])*"' myfile.cpp (listar líneas que requieren corrección en un archivo fuente de C/C++ buscando la palabra FIXME, pero omitiendo cualquier FIXME que aparezca dentro de cadenas entrecomilladas)
+$ ugrep -e FIXME -f cpp/zap_strings myfile.cpp (lo mismo, pero utilizando el patrón predefinido cpp/zap_strings)
+$ ugrep -n -e FIXME -e TODO myfile.cpp (buscar líneas que contengan FIXME o TODO, mostrando los números de línea)
+$ ugrep -n -e FIXME --and urgent myfile.cpp (buscar líneas que contengan FIXME y que también incluyan urgent)
+$ ugrep -n -% 'FIXME urgent' myfile.cpp (lo mismo, pero utilizando un patrón de consulta booleana, un espacio equivale a AND)
+$ ugrep -n -e FIXME --andnot later myfile.cpp (buscar líneas que contengan FIXME pero que no incluyan later)
+$ ugrep -n -% 'FIXME -later' myfile.cpp (lo mismo, pero utilizando un patrón de consulta booleana, un espacio equivale a AND, y "-" equivale a NOT)
+$ ugrep -e FIXME --andnot later --format='%,%n' myfile.cpp (obtener una lista de los números de línea que contienen FIXME pero no later)
+$ ugrep -l -%% 'FIXME LICENSE' (listar de forma recursiva todos los archivos que contengan tanto FIXME como LICENSE en cualquier parte del archivo, no necesariamente en la misma línea)
+$ ugrep -z -tc++ -n FIXME project.tgz (buscar líneas que contengan FIXME en archivos C/C++ almacenados en un archivo comprimido [tarball])
+$ ugrep -n FIXME -tc++ -g^bak/,^old/ (buscar de forma recursiva líneas que contengan FIXME en archivos C/C++, excluyendo los directorios bak y old)
+$ ugrep -z -w --filter='pdf:pdftotext % -' copyright (buscar de forma recursiva la palabra copyright en archivos cpio, jar, pax, tar, zip, 7z, archivos comprimidos, archivos normales y documentos PDF, utilizando un filtro para PDF)
+$ ugrep -X --pager '' a.out (mostrar el volcado hexadecimal [hexdump] de un archivo completo utilizando un paginador)
+$ ugrep -l '' --ignore-files (listar todos los archivos que no estén ignorados por ningún archivo .gitignore)
+$ ugrep -3 -l -tRpm '' rpm/ (listar todos los archivos que contengan una firma RPM, situados en el directorio rpm y buscando recursivamente hasta dos niveles de profundidad adicionales [3 niveles en total])
+$ tail -f /var/log/system.log | ugrep -u -i -w bug (monitorizar el registro del sistema [system log] en busca de informes de errores [bug reports] y separar las coincidencias múltiples encontradas en una misma línea, presentándolas en líneas independientes)
+$ ugrep -Q -l -% -Z2 --sort=best (búsqueda aproximada [fuzzy search] interactiva con consultas booleanas)
+$ ugrep --encoding=MACROMAN '\w+' mac.txt (mostrar todas las palabras en un archivo codificado en MacRoman que utiliza saltos de línea CR)
+$ ugrep --help fuzzy (opciones de visualización relacionadas con la búsqueda aproximada)
 
 
 uidmap
