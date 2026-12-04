@@ -65470,6 +65470,18 @@ $ newgidmap 1234 0 100000 65536 (el GID 0 dentro del namespace del proceso con P
 $ newgidmap 1234 0 100000 1000 1000 200000 1000 (que dentro del proceso 1234 el GID 0 en el namespace se mapeará a 100000 en el host, con 1000 GIDs yque el GID 1000 en el namespace se mapeará a 200000 en el host con 1000 GIDs)
 
 
+uif
+[Universal Internet Firewall]. Generador de reglas de cortafuegos avanzado escrito en Perl. Su objetivo es simplificar y optimizar la creación de reglas de filtrado de paquetes para iptables o nftables, usando un archivo de configuración legible por humanos en lugar de escribir las reglas a mano.
+# systemctl status uif.service  (comprobar el estado del servicio)
+# uif (aplicar la configuración de /etc/uif/uif.conf)
+# uif -6 (ver reglas IPv6)
+# uif -p (imprimir las reglas generadas sin aplicarlas)
+# uif -p -l (imprimir con números de línea)
+# uif -d (borrar todas las reglas del firewall)
+# uif -T 60 (probar las reglas solo durante 60 segundos luego restaura las anteriores)
+# uif -t (validar la configuración sin aplicar nada)
+
+
 ul
 Subrayado de palabras en la terminal.
 $ echo $'linux es g\b_e\b_n\b_i\b_a\b_l\b_ ' | ul (Cada letra a subrayar ha de ir seguida de \b_)
