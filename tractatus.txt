@@ -65556,6 +65556,65 @@ Y en el parámetro maxlogins modificamos el número que deseemos:
 	*    -       maxlogins 3
 
 
+ulogd
+[Userspace LOGging Daemon]. Demonio avanzado de registro que recoge los eventos que Netfilter le envía desde el kernel y que puede actuar como sustituto de syslog para registrar infracciones de sus reglas mediante los objetivos NFLOG o ULOG de iptables, recopilar estadísticas de uso por conexión utilizando NFCT o recopilar estadísticas por regla utilizando NFACCT. Los datos pueden enviarse a archivos de registro en texto plano, diversos formatos de bases de datos SQL, archivos XML, archivos pcap, syslog y muchos otros formatos. La gran ventaja frente al clásico LOG de iptables es que el trabajo de formatear y escribir el registro se hace fuera del kernel, lo que descarga al sistema y permite enviar los datos a casi cualquier destino: texto, SQL, XML, pcap, syslog... ulogd no hace nada por sí mismo, combina plugins de entrada, de filtro y de salida. Los paquetes extra ulogd2 ulogd2-pcap ulogd2-sqlite3 ulogd2-mysql ulogd2-pgsql habilitan los plugins de salida pcap, SQLite, MySQL, PostgreSQL. En el archivo de configuración sección plugins han de decomentarse los que procedan.
+1.-
+Registrar paquetes descartados con NFLOG sucesor moderno de ULOG. Enviar al grupo 0 y descartar y registrar los intentos de SSH desde fuera de la red 10.0.0.0/24
+# iptables -A INPUT -p tcp --dport 22 ! -s 10.0.0.0/24 -j NFLOG --nflog-group 0 --nflog-prefix "SSH-BLOQUEO"
+# iptables -A INPUT -p tcp --dport 22 ! -s 10.0.0.0/24 -j DROP
+Desde otro host o máquina probar:
+# ssh usuario@<ip-servidor>
+Resultado en /var/log/ulogd_syslogemu.log.
+2.-
+Salida a fichero pcap para análisis con Wireshark/tshark.
+Descomentar las lineas:
+# nano /etc/ulogd.conf
+plugin="/usr/lib/x86_64-linux-gnu/ulogd/ulogd_output_PCAP.so"
+stack=log2:NFLOG,base1:BASE,pcap1:PCAP
+file="/var/log/ulogd.pcap"
+sync=1
+# systemctl restart ulogd (reiniciar el servicio si se ha modificado el archivo de configuración)
+# iptables -A INPUT -p tcp --dport 80 -j NFLOG --nflog-group 1 --nflog-prefix "HTTP-IN"
+Nota.- El grupo del objetivo NFLOG debe coincidir con el "group=" de la sección del archivo de configuación o definir una sección nueva por grupo.
+Para visualizar:
+$ tshark -r /var/log/ulogd.pcap
+$ wireshark /var/log/ulogd.pcap
+3.-
+Registro a base de datos SQLite
+Descomentar las lineas:
+# nano /etc/ulogd.conf
+plugin="/usr/lib/x86_64-linux-gnu/ulogd/ulogd_output_SQLITE3.so"
+stack=log3:NFLOG,base1:BASE,ifi1:HWHDR,ip2str1:IP2STR,sqlite3:SQLITE3
+[sqlite3]
+table="ulog"
+db="/var/log/ulogd.sqlite"
+buffer=128
+# systemctl restart ulogd (reiniciar el servicio si se ha modificado el archivo de configuración)
+Generar tráfico
+# iptables -A INPUT -p tcp --dport 22 -j NFLOG --nflog-group 0
+Consultar
+# sqlite3 /var/log/ulogd.sqlite "SELECT * FROM ulog LIMIT 5;"
+4.-
+Estadísticas por conexión con NFCT (conntrack)
+NFCT recibe eventos del subsistema de seguimiento de conexiones [conntrack] y permite saber cuántos bytes/paquetes intercambió cada flujo. Descomentar las lineas:
+# nano /etc/ulogd.conf
+plugin="/usr/lib/x86_64-linux-gnu/ulogd/ulogd_in_nfct.so"
+plugin="/usr/lib/x86_64-linux-gnu/ulogd/ulogd_filter_PRINTFLOW.so"
+plugin="/usr/lib/x86_64-linux-gnu/ulogd/ulogd_output_NACCT.so"
+stack=ct1:NFCT,ip2str1:IP2STR,print1:PRINTFLOW,nacct1:NACCT
+[nacct1]
+file="/var/log/ulogd_nacct.log"
+sync=1
+# systemctl restart ulogd (reiniciar el servicio)
+Para que se generen eventos, el módulo conntrack debe estar activo
+$ modprobe nf_conntrack
+echo 1 > /proc/sys/net/netfilter/nf_conntrack_acct (activar contadores por flujo)
+Probar y ver
+ping 8.8.8.8
+tail -f /var/log/ulogd_nacct.log
+$ ulogd -i -c /etc/ulogd.conf (información de la configuración)
+
+
 um
 Crear páginas man.
 # brew install um
