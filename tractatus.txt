@@ -65404,6 +65404,62 @@ $ ugrep --encoding=MACROMAN '\w+' mac.txt (mostrar todas las palabras en un arch
 $ ugrep --help fuzzy (opciones de visualización relacionadas con la búsqueda aproximada)
 
 
+uhubctl
+Utilidad para controlar la alimentación de cada puerto en concentradores USB inteligentes. Se define como "concentrador inteligente" aquel que permite gestionar la alimentación de forma individual para cada puerto. No todos los concentradores USB soportan el control de energía. Algunos modelos populares que tienen esta capacidad son los de las marcas Sabrent y algunos modelos de Anker.
+# uhubctl (listar todos los concentradores USB, sus puertos disponibles y el estado de cada uno: encendido o apagado)
+# uhubctl -l 1-1 -p 2 -a off (apagar el puerto 2 del concentrador ID 1-1)
+# uhubctl -l 1-1 -a on (encender todos los puertos de un concentrador)
+# uhubctl -l 1-1 -a off (apagar todos los puertos de un concentrador)
+
+
+ui-auto
+Conjunto de herramientas de shell que ayudan a gestionar el desarrollo de proyectos de software. Casi todos los comandos se han de ejecutar desde la raíz del código fuente.  Las herramientas son ui-auto-buildflags, ui-auto-env, ui-auto-release, ui-auto-release-multi, ui-auto-rsign, ui-auto-shell, ui-auto-sp2ui, ui-auto-ubs, ui-auto-update, ui-auto-uvc y ui-auto-version.
+$ ui-auto-release -P (ver la configuración de proyecto con documentación)
+$ ui-auto-release -n (simular un release sin tocar nada)
+$ ui-auto-release -s (versión autogenerada, sin commits ni tags)
+$ ui-auto-release -S '~rc1' (snapshot con sufijo manual, p. ej. un release candidate)
+$ ui-auto-release -d (release más paquete Debian posterior)
+$ ui-auto-release -c (trabajar sobre un checkout limpio en vez de tu directorio de trabajo)
+$ ui-auto-release -A (release no interactivo, aceptando todos los valores por defecto)
+$ ui-auto-release -I (ver la documentación de todos los pasos)
+$ ui-auto-release -Q '-upload +notify' (quitar el paso de subida y añadir notificación)
+$ ui-auto-release-multi -n -s dontcare (para varios proyectos a la vez la primera vez genera el directorio de configuración)
+$ ui-auto-release-multi -n -s mysuite (comprueba qué ficheros lee y qué ejecuta)
+$ ui-auto-release-multi -s mysuite (cuando convenza, lánzarlo de verdad)
+$ ui-auto-env -I miproyecto (ver cómo está configurado un proyecto en ~/.ui-auto.conf)
+$ eval "$(ui-auto-env -d miproyecto)" (aplicar el entorno del proyecto y sus dependencias a la shell actual)
+$ eval "$(ui-auto-env -D -p miproyecto)" (solo las dependencias, y además hacer cd al proyecto)
+$ ui-auto-env -E 'PATH CFLAGS' miproyecto (exportar solo algunas variables)
+$ ui-auto-shell miproyecto (abrir una subshell ya con el entorno puesto)
+Nota.- ui-auto-shell es básicamente ui-auto-env -d metido en una shell nueva. Lo bueno es que al salir con exit se vuelve al entorno limpio.
+$ ui-auto-update -t miproyecto (actualizar el proyecto y pasar el target check)
+$ ui-auto-update -a miproyecto (limpiar y actualizar el working dir del VC)
+$ ui-auto-update -A miproyecto (lo mismo, incluyendo las dependencias)
+$ ui-auto-update -a -T miproyecto ( con tests más completos [distcheck])
+$ ui-auto-uvc -s (solo imprime qué VCS detecta)
+$ ui-auto-uvc version (cadena de versión apta para snapshots)
+$ ui-auto-uvc check_sync (chequea si hay cambios sin commitear o sin sincronizar)
+$ ui-auto-uvc update (actualizar el directorio de trabajo)
+$ ui-auto-uvc -m "Mensaje" (commit fichero.c)
+$ ui-auto-uvc tag v1.2.3 (etiquetar)
+$ ui-auto-uvc changelog (genera ChangeLog desde el log del VCS)
+$ ui-auto-uvc news v1.2.2 (NEWS: primera línea de cada commit desde ese punto)
+$ ui-auto-uvc push_all (git: empuja cambios y tags y no hace nada en otros VCS)
+$ ui-auto-uvc -S git checkout ssh://git.myhost.org/my/git/path/proyecto.git/rama /tmp/proyecto (checkout desde una ruta VC para fijar el VCS)
+$ ui-auto-ubs -s (qué sistema de build detecta)
+$ ui-auto-ubs strap (preparar el sistema de build)
+$ ui-auto-ubs strap c (preparar limpiando antes)
+$ ui-auto-ubs configure '--with-foo --disable-bar'
+$ ui-auto-ubs build
+$ ui-auto-ubs check (tests)
+$ ui-auto-ubs dist (tarball de distribución)
+$ ui-auto-ubs distcheck (dist más comprobaciones)
+$ ui-auto-ubs parse (nombre y versión del paquete)
+$ ui-auto-ubs patch 1.2.4 (parchear la versión)
+$ ui-auto-sp2ui (desde el interior del proyecto y es interactivo)
+$ ui-auto-buildflags hard (todos los warnings)
+
+
 uidmap
 Estos programas ayudan a los usuarios sin privilegios a crear espacios de usuario [uid] y de grupo [gid] en contenedores o en configuraciones que requieren el aislamiento de permisos . Incluye los comandos getsubuids, newgidmap y newuidmap
 $ getsubuids user (lista de UID subordinados asignados al usuario del tipo "username:100000:65536" [que tiene asignado el rango de UID desde 100000 y puede usar hasta 65536 UIDs])
