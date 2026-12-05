@@ -65729,17 +65729,27 @@ Oculta el cursor del ratón en X tras un periodo de inactividad y basta con move
 $ unclutter -idle 3 (lo oculta despues de 3 segundos de inactividad, por defecto 5)
 
 
+unclustter-startup
+Este paquete contiene la integración de unclutter y unclutter-xfixes, respectivamente, en /etc/X11/Xsession.d/, de modo que al instalar el paquete puedan iniciarse automáticamente para todos los usuarios del sistema.
+
+
 undbx
 Herramienta para exportar los correos de Outlook en formato DBX al formato EML para posteriormente importar en Thunderbird
 $ undbx carpeta-origen carpeta-exportacion (Primero se define la carpeta origen donde se encuentran los ficheros DBX y a continuación se especifica el directorio de salida)
 
 
 undertime
-Muestra una tabla simple de 24 horas con horarios coincidentes en diferentes zonas horarias o ciudades.
-$ undertime -l (listado de las zonas posibles)
-$ undertime -t Europe/Madrid (horas en una zona)
+Genera una tabla de 24 horas que muestra la correspondencia horaria entre distintas zonas horarias o ciudades, destacando las horas de vigilia.
+$ undertime (muestra varias zonas)
+$ undertime --no-default-zone (lo mismo)
+$ undertime -l (mostrar zonas horarias válidas)
+$ undertime -t Europe/Madrid (fecha objetivo para la reunión; admite fechas arbitrarias)
+$ undertime -t Europe/Madrid "in two weeks" (lo mismo con el argumento para "dentro de dos semanas")
+$ undertime -s 15 -e 20 --no-overlap (muestra la tabla resaltando inicio de jornada a las 15, final a las 20 horas y no mostrar la columna etiquetada como "n", que aparece de forma predeterminada)
+$ undertime --timezones Europe/Madrid Asia/Hong_Kong (mostrar solo las tablas de las dos zonas especificadas)
+$ undertime -s 8 -e 18 2014-03-15 (para el dia especificado)
 $ undertime --timezones Europe/Madrid Europe/Moscow (en dos zonas especificadas)
-$ undertime --no-default-zone (muestra varias zonas)
+$ undertime -t Europe/Madrid Pacific/Auckland 2027-2-15 (dos zonas y una fecha concreta)
 
 
 unexpand
