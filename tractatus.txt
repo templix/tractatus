@@ -65639,6 +65639,21 @@ Ejemplo:
 # umask 0002 (Modifica los permisos a 0775 para directorios y 664 para archivos)
 
 
+umockdev
+Permite simular dispositivos de hardware con el fin de crear pruebas unitarias para bibliotecas y programas que interactúan con dispositivos de hardware en Linux. Este paquete proporciona herramientas para registrar las propiedades y el comportamiento de dispositivos específicos, así como para ejecutar un programa o un conjunto de pruebas en un entorno controlado, con los dispositivos previamente registrados cargados. Actualmente, esto abarca sysfs, uevents, soporte básico para dispositivos en /dev, y el registro o la simulación de ioctls de usbdevfs (para dispositivos PtP/MTP). Gracias a esto, es posible simular hardware específico en entornos virtuales, sin necesidad de privilegios especiales y sin afectar al resto del sistema. Incluye las herramientas umockdev-record, umockdev-run y umockdev-wrapper.
+1.-
+Simular una Batería, dispositivo Sysfs/Udev
+Probar un script que avisa cuando la batería está baja, pero se está en un ordenador de escritorio sin batería.
+$ umockdev-record /sys/class/power_supply/BAT0 > bat0.umockdev (grabar las propiedades de la batería BAT0 y generar un archivo de texto con las propiedades de udev y los valores de sysfs)
+$ umockdev-run -d bat0.umockdev -- upower --dump ( ejecutar upower o un script, usando el dispositivo falso grabado)
+El comando upower o el script creerá que está leyendo la batería real, pero estará leyendo el archivo bat0.umockdev.
+2.-
+Simular un Puerto Serie/Módem de sensores, módems GSM o impresoras 3D que usan /dev/ttyUSB0.
+$ umockdev-record --ioctl /dev/ttyUSB0 -o modem.ioctl --script /dev/ttyUSB0 -o modem.script /dev/ttyUSB0 > modem.umockdev (grabar el nodo, las respuestas ioctl y el script de lectura/escritura)
+Durante la grabación, se debe interactuar con el dispositivo real para que umockdev registre los bytes exactos que entran y salen.
+$ umockdev-run -d modem.umockdev -i modem.ioctl -s modem.script -- python3 mi_script_de_test.py (ejecutar las pruebas)
+
+
 umount
 Desmontar particiones
 $ umount -a (Desmonta todas las especificadas en /etc/mtab)
