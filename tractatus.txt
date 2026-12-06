@@ -65824,6 +65824,23 @@ Deshará el efecto de unicode_start. Pone el teclado en modo ASCII y borra el mo
 $ unicode_stop
 
 
+unifdef
+La utilidad unifdef procesa de forma selectiva las directivas condicionales de cpp. Elimina de un archivo tanto las directivas como cualquier texto adicional que, según dichas directivas, deba ser suprimido, dejando el resto del archivo intacto. Funcionamiento de la aplicación con un archivo muy simple:
+$ nano prueba.c
+       #ifdef DEBUG
+       printf("depuración\n");
+       #else
+       printf("normal\n");
+       #endif
+       #ifdef WIN32
+       win_init();
+       #endif
+$ unifdef -DDEBUG prueba.c
+$ unifdef -DDEBUG -UWIN32 -o limpio.c prueba.c (guardar resultado en un archivo)
+$ unifdef -l -UDEBUG prueba.c (antener los números de línea para depurar o comparar)
+$ unifdef -UDEBUG prueba.c | diff prueba.c - (ver qué cambiaría antes de aplicarlo)
+$ unifdef -c -UDEBUG prueba.c (ver lo que se eliminaría)
+
 
 unimatrix
 Lluvia de código y simbolos que aparecen en el película matrix escrito en python. Descarga: <https://github.com/will8211/unimatrix#install>
@@ -65962,6 +65979,15 @@ $ unpaper --precut --overwrite --layout double paginalibro%d.pnm paginalibro_pro
 unrar
 Descomprimir archivos rar.
 $ unrar x archivo.rar
+
+
+unscd
+Demonio que gestiona las consultas de passwd, group y host para los programas en ejecución, almacenando los resultados en una caché para futuras consultas.
+# systemctl status unscd.service (comprobar que está activo)
+# unscd -d (no ejecutar como demonio; registrar en stderr. Con -dd: mayor nivel de detalle)
+# unscd -i (invalidar la caché)
+# unscd -K (apagar el servidor)
+# unscd -t 3 (atender 3 peticiones en paralelo)
 
 
 unshadow
