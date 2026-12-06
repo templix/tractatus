@@ -65784,6 +65784,23 @@ Elimina todo el formato HTML que encuentra e un fichero e imprime el texto limpi
 $ unhtml index.html > /home/usuario/index.txt (Si no se facilita el archivo de destino, lo muestra en pantalla)
 
 
+uni2ascii
+Convertidor de UTF-8 a ASCII [uni2ascii] de 7 bits y viceversa [ascii2uni], incluyendo referencias numéricas a caracteres HTML, varios tipos de secuencias de escape y notación hexadecimal. Estos equivalentes en ASCII resultan útiles al incluir texto Unicode en el código fuente de programas, durante la depuración o al introducir texto en aplicaciones web que admiten el conjunto de caracteres Unicode pero no son compatibles con datos de 8 bits.
+$ uni2ascii -A (enumera las conversiones realizadas por la opción -e)
+$ uni2ascii -E (numera las expansiones realizadas por la opción -x)
+$ uni2ascii -L (muestra especificaciones de formato de lista)
+$ uni2ascii < entrada
+$ echo "Canción de año nuevo" | uni2ascii -a H (convertir a entidades HTML hexadecimales)
+$ echo "Canción de año nuevo" | uni2ascii -a U (convertir a notación estándar unicode)
+$ echo "Pingüino, camión, façade" | uni2ascii -q -d (eliminar tildes o sustituir símbolos por letras normales)
+$ echo "Canción de año nuevo" | uni2ascii -q -l -a J (convertir a formato JSON/Java en minúsculas [-l] y sin mensajes extra [-q])
+$ echo "Canción de año nuevo" | uni2ascii -d (eliminar tildes, diéresis y signos diacríticos)
+$ echo "Encyclopædia © 2026 — «Hola»" | uni2ascii -q -B (expande ligaduras [æ], símbolos [©], etc.)
+$ uni2ascii -q -a D < entrada_utf8.txt > salida_html.txt (pasar un archivo como argumento y redirigir la salida a otro nuevo)
+$ printf "Hola\u00A0mundo" | uni2ascii -q -s -a U (depurar caracteres invisibles o espacios raros)
+$ echo 'Espa&#x00F1;a' | ascii2uni -q -a H
+
+
 unicode
 Es un estándar de codificación de 4 caracteres que engloba todos los caracteres de uso común y en la actualidad, cuenta con alrededor de 150.000 caracteres provenientes de diversos alfabetos [chino, cuneiforme ,rúnico...], sistemas ideográficos y colecciones de símbolos [matemáticas, tecnología, música, iconografía...]. Además de los caracteres alfabéticos, Unicode también incluye una variedad de caracteres, como  fichas de juegos como el dominó, flechas, iconos, etc. Una tabla completa en https://symbl.cc/es/unicode/table/
 $ unicode --list (listado de codificaciones)
@@ -65805,6 +65822,7 @@ Nota.- El parámetro "font" es una fuente que está cargada. Debe tener un mapa 
 unicode_stop
 Deshará el efecto de unicode_start. Pone el teclado en modo ASCII y borra el modo UTF-8 de la consola.
 $ unicode_stop
+
 
 
 unimatrix
