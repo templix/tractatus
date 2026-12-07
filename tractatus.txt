@@ -66014,10 +66014,11 @@ $ unset VAR (Eliminar una variable)
 
 
 unsort
-Reordena las lineas de un archivo de forma semialeatoria.
-$ unsort -p archivo.txt
-$ unsort -M archivo1.txt archivo2.txt (Uniendo en la salida los dos archivos)
-$ unsort -n archivo1.txt archivo2.txt (Mezcla las lineas de forma aleatoria sin alterar el orden)
+Reordena las líneas de un archivo de forma semialeatoria sin tener en cuenta su contenido real.
+$ unsort -r archivo.txt (utilizando el algoritmo de aleatorización basado en Mersenne Twister)
+$ unsort -p archivo.txt (utiliza el algoritmo heurístico de «mezcla», que permuta las líneas para que queden distribuidas de forma más o menos uniforme en la salida. Opción predeterminada)
+$ unsort -M archivo1.txt archivo2.txt (uniendo en la salida los dos archivos)
+$ unsort -n archivo1.txt archivo2.txt (mezcla las lineas de forma aleatoria sin alterar el orden)
 
 
 until
@@ -66244,6 +66245,11 @@ Mantener un sistema Debian actualizado pero sin elementos acumulados como las bi
 update-usbids
 [usbutils]. Si al ejecutar lsusb nos muestra un mensaje "unknown device" es preciso actualizar la lista del archivo /usr/share/misc/usb.ids. Descarga la última versión del archivo del sitio web y la instala. Esta utilidad requiere wget o lynx.
 # update-usbids
+
+
+upgrade-system
+Ofrece una forma práctica de mantener un sistema Debian actualizado libre de residuos acumulados y bibliotecas obsoletas. Resulta especialmente útil en sistemas que combinan paquetes de distintas versiones [stable/testing/unstable] y en equipos de escritorio donde se instalan o eliminan paquetes con frecuencia. Por defecto, está configurado para eliminar por completo [purge] todos los paquetes que no figuren como dependencia de otro paquete. No es necesario descomentar las líneas del archivo de configuración [/etc/upgrade-system.conf] ya que el comando ya está utilizando exactamente esos valores por defecto, solo si se desea una limpeza más convervadora, descomentar la linea "UPGRADEOPTS" y quitar el "--purge".
+# upgrade-system
 
 
 upower
