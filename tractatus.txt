@@ -66140,6 +66140,21 @@ Obtiene la versión actual de las listas OUI e IAB de IEEE Standards Association
 # update-ieee-data -f (Forzar la actualización, incluso si el archivo tiene más de 5 días)
 
 
+update-inetd
+Proporciona un programa utilizado por otros paquetes para actualizar automáticamente /etc/inetd.conf, el archivo de configuración compartido por todas las implementaciones de Internet [openbsd-inetd, inetutils-inetd, rlinetd...]. xinetd no es compatible con este paquete y lo normal en la actualidad es usar systemd, sockets activados, etc ya que update-inetd se considera obsoleta.
+# update-inetd --add "discard stream tcp nowait root internal" (añadir un servicio)
+# update-inetd --disable discard (desactivarlo sin borrarlo. La línea en el archivo de configuraciòn quedaría: #<off># discard stream tcp nowait root internal)
+# update-inetd --enable discard (volver a activarlo)
+# update-inetd --printenable discard (comprobar su estado)
+# update-inetd --remove discard (eliminarlo definitivamente)
+# update-inetd --multi --add "daytime stream tcp nowait root internal\ndaytime dgram udp wait root internal" (añadir varias entradas)
+# update-inetd --comment-chars '#' --disable login,shell,exec,telnet (Se ha instalado SSH, shell remota con cifrado seguro y se desea deshabilitar sus equivalentes sin cifrado)
+Nota.- El uso de un único carácter "#" como carácter de comentario impide que update-inetd vuelva a habilitar los servicios durante las actualizaciones de los paquetes.
+# update-inetd --comment-chars '#' --disable time,daytime (que otros ordenadores no puedan leer el reloj del ordenador)
+# update-inetd --enable time,daytime (activar nuevamente la vista del reloj)
+# update-inetd --comment-chars '#' --pattern tcp --disable time,daytime (desactivar versiones TCP, manteniendo habilitados los servicios UDP equivalentes)
+
+
 update-info-dir
 Actualiza o crea el directorio del archivo de índice de la documentación disponible en /usr/share/info/ [el predeterminado] o en el DIRECTORIO dado. La información del archivo de índice es el directorio que generalmente presentan los navegadores de información al inicio.
 # update-info-dir /usr/share/info/
