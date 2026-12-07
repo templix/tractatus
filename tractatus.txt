@@ -11023,6 +11023,7 @@ Convierte un entorno chroot en una imagen de arranque. Esto significa que se pue
 deborphan
 Visualizar paquetes huerfanos
 $ deborphan --guess-all   (Los muestra todos)
+# deborphan --libdevel --guess-all --no-guess-debug (ver qué considera "huérfano" antes de actuar)
 # apt-get remove $(deborphan --guess-all)     (borra todos los mostrados)
 # deborphan        (para ver las librerias huérfanas)
 # dpkg -l $(deborphan)    (lo mismo que el anterior con más detalles)
@@ -66261,6 +66262,10 @@ upower
 Nota.- /org no es un directorio físico, se tiene que llamar desde upower.
 $ upower -i /org/freedesktop/UPower/devices/battery_BAT0 (la capacidad)
 $ upower -v (Chequeo de la bateria)
+
+
+upower-tests
+Proporciona una interfaz para enumerar las fuentes de energía del sistema y controlar la gestión de energía a nivel de todo el sistema. Cualquier aplicación puede acceder al servicio `org.freedesktop.UPower` a través del bus de mensajes del sistema. Algunas operaciones como la suspensión del sistema, están restringidas mediante PolicyKit. Es un programa que no comprueba si el PC tiene batería, sino un paquete que contiene infraestructura para probar el propio UPower [ver].
 
 
 uptime
