@@ -22946,6 +22946,14 @@ Atajos escritorio
 	Alt+Ctrl+Shift+teclas de cursor (Mueve la ventana activa a otra área de trabajo)
 
 
+gnome-desktop-testing
+Herramienta que sirve para mantener un sistema Debian actualizado y, al mismo tiempo, libre de residuos acumulados y bibliotecas obsoletas. Incluye los ejecutables ginsttest-runner y gnome-desktop-testing-runner
+# ginsttest-runner json-glib-1.0/ (ejecutar las pruebas de la biblioteca json-glib)
+# ginsttest-runner --parallel=0 --report-directory=artifacts --tap dbus/ glib/ json-glib-1.0/ (ejecutar las pruebas de las bibliotecas dbus, glib y json-glib, con hasta un proceso por CPU, generando una salida legible y almacenando los resultados de las pruebas fallidas en un directorio)
+# ginsttest-runner -l (no ejecutar ninguna prueba. En su lugar, enumerar en la salida estándar lo que se habría ejecutado, un elemento por línea, con el formato NOMBRE RUTA)
+# ginsttest-runner --log-directory=logs --parallel=0 --report-directory=salida --status=yes --tap --timeout=60 (ejecutar todas las pruebas y su salida en el directorio logs, usando todas las CPUs, escibiendo las salida del comando en el directorio "salida", mostrando un mensaje cada pocos segundos, en un formato legible y si una prueba tarda más de 60 segundos que la suspenda, por defecto 5 minutos [300''])
+
+
 gnome-keyring
 Demonio para gestionar de manera segura las credenciales de acceso del usuario, como los nombre de usuario y las contraseñas. Usando algunos escritorios la consola puede mostrar el error:
 WARNING: gnome-keyring:: couldn't connect to: /home/USER/.cache/keyring-s1KHzb/pkcs11: El fichero o directorio no existe
@@ -66280,6 +66288,21 @@ Daemon de registro del tiempo de actividad del sistema con especial seguimiento 
 # uprecords (ver la tabla de registros)
 
 
+upx-ucl
+Compresor avanzado de archivos ejecutables que reduce el tamaño de programas y archivos entre un 50% y un 70%.
+$ upx-ucl script.sh (comprime el archivo)
+$ upx-ucl script.sh -o script_comprimido (lo guarda con el nombre especificado)
+$ upx-ucl script.sh -qq -o script_comprimido (lo mismo pero en modo silencioso
+$ upx-ucl -l script_comprimido (muestra información de archivo_comprimido: comprimido y descomprimido y tasa de compresión)
+$ upx-ucl -t script_comprimido (verifica la integridad de los datos comprimidos)
+$ upx-ucl -d script_comprimido -o script_descomprimido (lo descompime y lo guarda con el nombre especificado)
+$ upx-ucl -k -d script_comprimido -o script_descomprimido (conservando los archivos de copia de seguridad)
+
+
+ure
+[Uno Runtime Environment]. Entorno de ejecución UNO de LibreOffice empaquetado como un producto independiente para desarrolladores que ouede utilizarse para crear cualquier tipo de aplicación. Aunque no es una herramienta para el usuarionormal, los ejecutables son /usr/lib/libreoffice/program/uno y /usr/lib/libreoffice/program/uno.bin.
+
+
 urlcrazy
 [ruby 1.8)]. http://www.morningstarsecurity.com/research/urlcrazy . Herramienta que genera posibles URLs de un dominio que podrian ser usados para ataques de phising, malversing o fraudes varios.
 $ ./urlcrazy (Muestra las opciones)
@@ -66287,6 +66310,17 @@ $ ./urlcrazy -o paypal.txt paypal.com (Redirigiendo el resultado a un archivo)
 Otras opciones:
 -p (Mostrar URL parecidas más populares según google)
 -r (No resolviendo los nombre de dominio)
+
+
+urlextractor
+Recopilación de información y reconocimiento de sitios web de una URL especificada y la muestra en la salida estándar obteniendo datos como dDirección IP e información de alojamiento, ciudad y país, servidores DNS, rango de red y nombre del proveedor de servicios de Internet, prueba de equilibrador de carga, consulta Whois para obtener direcciones de correo electrónico de contacto en caso de abuso, archivo robots.txt, búsqueda de contraseñas y nombres de usuario, marcos o frames provenientes de otros sitios web, verifica el PageRank de Google, la clasificación de Alexa y la posible presencia en listas negras...
+$ urlextractor URL
+Al ejecutarse, comprueba si existe el directorio $HOME/.urlextractor; si no existe, se crea y en su interior se copia un archivo de configuración predeterminado desde el directorio de ejemplos del paquete /usr/share/doc/urlextractor/examples/config, el cual contiene la configuración necesaria para que urlextractor funcione y tambien se crea el archivo log.csv que almacena los sitios analizados para futuras consultas.
+
+
+urlscan
+Extrae y explora las URL contenidas en mensajes de correo electrónico o txt y, a continuación, muestra una lista de ellas en la terminal actual. Es una alternativa a urlview [ver] pero su funcionamiento es casi identico.
+$ urlscan texto
 
 
 urlview
@@ -66299,8 +66333,8 @@ Comprueba si una página web ha sufrido cambios desde la última vez que se lanz
 $ mkdir .urlwatch
 $ nano .urlwatch/urls.txt
 	http://www.tuxapuntes.com
-	http://crontux.homelinux.com/wiki
-	http://systemadmin.es
+	http://feeds.weblogssl.com/genbeta
+	https://www.silicon.es/feed/atom
 $ urlwatch (Lanzar la aplicación)
 
 
