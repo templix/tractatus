@@ -66338,14 +66338,22 @@ $ nano .urlwatch/urls.txt
 $ urlwatch (Lanzar la aplicación)
 
 
+uruk
+Wrapper muy pequeño y simple para iptables/ip6tables diseñado para configurar reglas de cortafuegos de forma declarativa mediante el archivo de configuración /etc/uruk/rc, sin interfaz gráfica ni asistente interactivo. Solo se define grupos de direcciones IP de origen permitidas y los servicios/puertos a los que pueden acceder y no tiene configuración por defecto.
+# cp /usr/share/doc/uruk/examples/rc /etc/uruk/rc (crear el archivo de configuración y modificar la interfaz por la del sistema y lo que proceda)
+# urukctl force-reload (aplica las reglas)
+# urukctl status (comprobar si el servicio está activo)
+# systemctl status uruk.service (otra forma de comprobarlo)
+
+
 usb-devices
 [usbutils]. Script de shell que puede mostrar detalles de los buses USB en el sistema y los dispositivos conectados a ellos. El script está destinado principalmente para ser utilizado si el archivo /usb/devices no está disponible. A diferencia del archivo usb/devices este script solo muestra las interfaces activas (las marcadas con un "*" en el archivo usb/devices).
 $ usb-devices
 
 
-usb_modeswitch
-Configuración del modem Huawei. Editar:
-# gedit /etc/usb_modeswitch.conf
+usb-modeswitch
+Herramienta de cambio de modo para controlar dispositivos USB de tipo conmutador. El comando realiza la transición del dispositivo de usb-storage a usbserial. Muchos módems USB 3G/4G: Huawei, ZTE, Sierra, etc. y algunos otros dispositivos tienen un "doble modo". Al conectarlos se presentan como un pendrive o CD-ROM virtual [usb-storage] que contiene los drivers para Windows. Es cómodo para los usuarios de Windows, pero en Linux el módem no funciona hasta que le mandas un mensaje especial para que "cambie de personalidad". usb_modeswitch envía un comando SCSI de expulsión o un mensaje USB propietario y el dispositivo se desconecta y se reconecta con otro ID de USB, ya como módem. Incluye las herramientas usb_modeswitch y usb_modeswitch_dispatcher. Editar:
+# nano /etc/usb_modeswitch.conf
 	EnableLogging=0
 Y pegar el siguiente contenido:
 	# Huawei E1752
@@ -66371,6 +66379,27 @@ Verificar que el número de TargetProduc coincida con la salida de:
 Arrancarlo con alguno de los siguientes comandos:
 # usb_modeswitch -v 12d1 -p 1417 -d 1
 # usb_modeswitch -c /etc/usb_modeswitch.conf
+# usb_modeswitch_dispatcher --switch-systemd 1-2 (normalmente no se llama, lo hace udev a través del servicio usb_modeswitch@.service)
+# journalctl -b | grep -i modeswitch (ver el proceso)
+# usb_modeswitch -c /usr/share/usb_modeswitch/12d1:1446 (el proceso manual)
+# usb_modeswitch -v 12d1 -p 1446 \ (indicando los parámetros a mano)
+# usb_modeswitch -v 12d1 -p 1446 -K (expulsión estándar)
+# usb_modeswitch -v 12d1 -p 1446 -J (Huawei, modo alternativo)
+# usb_modeswitch -v 1199 -p 0fff -S (Sierra Wireless)
+# usb_modeswitch -v 12d1 -p 1446 -K -R (rResetear el dispositivo USB tras el cambio)
+# usb_modeswitch -W -v 12d1 -p 1446 -K (con salida detallada)
+# lsusb (verificar que funcionó. El ID debería haber cambiado de 12d1:1446 a 12d1:1001)
+# dmesg | tail -30 (busca "GSM modem" o "usbserial")
+# ls /dev/ttyUSB* (deberían aparecer nodos tipo ttyUSB0, ttyUSB1...)
+Nota.- ModemManager también sabe cambiar de modo muchos dispositivos y a veces se pisa con usb_modeswitch. Si algo va raro, probar a pararlo [sudo systemctl stop ModemManager]. Para desactivar el cambio automático, por ejemplo, si solo se quiere acceder al almacenamiento, existe la opción "DisableSwitching=1" en /etc/usb_modeswitch.conf.
+
+
+usbauth
+Cortafuegos frente a ataques BadUSB. Un archivo de configuración, /etc/usbauth.conf, define cómo deben aceptarse o denegarse las interfaces USB.
+
+
+usbauth-notifier
+Notificador para el cortafuegos usbauth, destinado a proteger frente a ataques BadUSB. Todo usuario que desee utilizar este notificador debe ser añadido al grupo usbauth.
 
 
 usbguard
@@ -66501,7 +66530,7 @@ usermod
 modifica propiedades de los usuarios [directorio base, el shell, grupos a los que pertenece, expiración, bloqueo/desbloqueo de la cuenta]
 # usermod -G grupo1,grupo2 usuario (añade usuario a grupos)
 # usermod -a -G video usuario  (incluye usuario al grupo video. )
-# usermod -e 2009-12-10 user  (la cuenta de user expira el 20-12-09)vsftpd
+# usermod -e 2009-12-10 user  (la cuenta de user expira el 20-12-09)
 # usermod -L usuario  (Bloquea a usuario)
 # usermod -U usuario  (Desbloquea a usuario)
 # usermod -u 999 usuario (baja el ID del usuario, normalmente 1000, para ocultarlo de la pantalla de login [gdm])
