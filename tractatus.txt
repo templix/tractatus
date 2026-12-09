@@ -66477,6 +66477,19 @@ Se ejecuta sin argumentos desde la raíz del árbol de fuentes donde se ve el di
 $ uscan
 
 
+usepackage
+Programa de gestión de entornos. Se basa en el principio de paquetes que se utilizan. Cuando se utiliza un paquete, la información necesaria para invocarlo se incorpora al entorno del shell.
+cargar la función use en la shell, según su tipo en .bashrc, .zshrc ...:
+source /usr/share/usepackage/use.bsh (Bash/Zsh/sh)
+source /usr/share/usepackage/use.csh (Csh/Tcsh)
+. /usr/share/usepackage/use.ksh (Ksh)
+$ usepackage system (rutas al path estándar del sistema)
+$ usepackage sysadm (path de los comandos de administración del sistema)
+$ usepackage site (path de los comandos instalados a nivel de sitio)
+$ usepackage -l (listar comandos disponibles [none, dot, system, site y sysadm])
+$ use -v system (modo detallado)
+
+
 user-dirs.dirs
 [archivo $HOME/.config/user-dirs.dirs] Archivo donde se especifican los directorios que saldran por defecto en el $HOME:
 XDG_DESKTOP_DIR=”$HOME/Escritorio”
@@ -66524,6 +66537,16 @@ Borrar usuarios
 # userdel usuario (Elimina al usuario pero no su directorio personal)
 # userdel -r usuario (lo borra junto a su directorio $HOME)
 # userdel -f usuario (Borra al usuario y su directorio personal incluso aunque esté logeado en el sistema)
+
+
+userinfo
+Utilidad diseñada para mostrar la mayor cantidad de información posible sobre un usuario local. Permite obtener datos como la información del archivo de contraseñas, los permisos del directorio personal, detalles sobre el correo electrónico, información de inicio de sesión reciente y más.
+$ ui -d root (información por defecto de un usuario)
+$ ui -v -d USER USER (información de varios usuarios y en modo verboso)
+$ ui -t "%d-%m-%Y %H:%M" -O login.so -- USER (cargar solo el módulo de login, con otro formato de fecha)
+$ ui -F '\t' -d alice (separar campos con tabulador)
+$ ui -d -L -f /etc/hostname (propietario de un archivo (siguiendo enlaces simbólicos)
+$ cut -d: -f1 /etc/passwd | ui -d - (usuarios desde la entrada estándar)
 
 
 usermod
