@@ -66515,6 +66515,13 @@ XDG_PICTURES_DIR=”$HOME/Imágenes”
 XDG_VIDEOS_DIR=”$HOME/Vídeos”
 
 
+user-mode-linux
+[UML] Adaptación del núcleo Linux a su propia interfaz de llamadas al sistema. Proporciona una especie de máquina virtual que ejecuta Linux como un proceso de usuario bajo otro núcleo Linux. Esto resulta útil para el desarrollo del núcleo, entornos aislados («sandboxes»), «jaulas» (jails), experimentación y muchas otras aplicaciones. Este paquete contiene el núcleo propiamente dicho, en forma de programa ejecutable, así como los módulos del núcleo asociados.
+$ linux umid=prueba01 mem=256M root=/dev/root rootfstype=hostfs rootflags=/tmp/entorno-uml rw con0=fd:0,fd:1 init=/bin/sh (arranque rápido con un directorio del anfitrión hostfs y init=/bin/sh. umid asigna un identificador para la consola de administración [uml_mconsole prueba01], "mem" fija la memoria asignada y "con0=fd:0,fd:1" mantiene la consola principal en la entrada y salida estándar)
+$ linux umid=debian-lab mem=512M ubd0=debian-rootfs.ext4 root=/dev/ubda rw con0=fd:0,fd:1 con=pts (arranque de un sistema invitado desde una imagen de disco [ubd0]. ubd0 asocia el archivo de imagen al dispositivo de bloque virtual de UML, y con=pts redirige consolas adicionales a pseudo-terminales del anfitrión)
+$ uml_mconsole debian-lab halt (apagado desde otra terminal del anfitrión)
+
+
 user-setup
 Normalmente cuando se instala una distro, durante la instalación se crea un primer usuario. Si por alguna de las cosas poco probables, no se ha creado, con este paquete puede hacerse.
 $ user-setup
@@ -66543,6 +66550,46 @@ Algunos parámetros:
 	EXPIRE=
 	SHELL=/bin/sh
 	SKEL=/etc/skel
+
+
+userbindmount
+Montajes de tipo «bind» de archivos y crea espacios de nombres de usuario en los que se permiten dichos montajes, operando como usuario sin privilegios.
+1.-
+Monta el archivo /tmp/resolv.conf en lugar de /etc/resolv.conf con el propósito de redefinir los servidores de nombres para la resolución de nombres.
+$ cat /etc/resolv.conf
+nameserver 127.0.0.1
+$ echo "nameserver 9.9.9.9" > /tmp/resolv.conf
+$ userbindmount -v /tmp/resolv.conf /etc/resolv.conf -- bash
+creating a user_namespace
+mounting /tmp/resolv.conf on /etc/resolv.conf
+starting bash
+$ cat /etc/resolv.conf
+nameserver 9.9.9.9
+$ exit
+2.-
+Crear un espacio de nombres donde se permite realizar un montaje de tipo «bind-mount» y, a continuación, monta /tmp/resolv.conf en /etc/resolv.conf.
+$ userbindmount -s -- bash )comando alternativos: "userbindmount -sn" o "userbindmount -s --"
+$ cat /etc/resolv.conf
+nameserver 127.0.0.1
+$ echo "nameserver 9.9.9.9" > /tmp/resolv.conf
+$ busybox mount --bind /tmp/resolv.conf /etc/resolv.conf
+$ cat /etc/resolv.conf
+nameserver 9.9.9.9
+$ exit
+3.-
+Realizar varios montajes de tipo bind-mount dentro de un espacio de nombres de usuario iniciado con la opción -s.
+$ userbindmount -sn
+$ echo "nameserver 9.9.9.9" | userbindmount - /etc/resolv.conf
+$ cat /etc/resolv.conf
+nameserver 9.9.9.9
+$ exit
+$
+4.-
+Definir el contenido de un archivo montado directamente desde la línea de comandos:
+$ userbindmount $'"nameserver 9.9.9.9\n"' /etc/resolv.conf -- bash
+$ cat /etc/resolv.conf
+nameserver 9.9.9.9
+$ exit
 
 
 userdel
