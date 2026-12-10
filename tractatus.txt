@@ -62091,6 +62091,10 @@ Pasar archivos infotex a html.
 $ texi2html archivo.texi
 
 
+texlive-latex-extra
+Colección extensa de paquetes complementarios para LaTeX: authorindex, dvilualatex-dev, exceltex, hyperxmp-add-bytecount, l3build, latex-dev, latex-wordcount, latexminted, lualatex-dev, makedtx, makeglossaries, makeglossaries-lite, pagelayoutapi, pdfannotextractor, pdflatex-dev, perltex, pygmentex, splitindex, svn-multi, textestvis, vpe, webquiz e yplan.
+
+
 tfortune
 Al igual que fortune, tfortune es una utilidad que imprime un epigrama aleatorio en inglés.
 $ tfortuna print
@@ -66454,6 +66458,15 @@ FILESYSTEMS="vfat ext2 ext3 ext4 hfsplus"
 MOUNTOPTIONS="sync,noexec,nodev,noatime,users,umask=000"
 
 
+usbrip
+Herramienta de análisis forense de dispositivos USB para sistemas Linux. Está diseñada para asistir en la investigación de actividades relacionadas con dispositivos USB, tales como memorias USB y otros dispositivos de almacenamiento USB. Algunas de las principales funcionalidades y características de este paquete son que permite extraer metadatos de los dispositivos USB conectados, incluyendo la identificación del fabricante, el modelo y el número de serie, registra y muestra el historial de todas las conexiones previas de dispositivos USB, permite analizar el firmware de los dispositivos USB para detectar modificaciones no autorizadas o posibles amenazas a la seguridad y ofrece visualizaciones claras de los datos extraídos, facilitando el análisis y la interpretación de la información.
+$ usbrip events history -et -c conn vid pid disconn serial -d '2026-10-25' '2026-04-15' --pid 1337 -f /var/log/syslog.1 /var/log/syslog.2.gz (muestra el historial de eventos de los dispositivos USB externos que fueron desconectados [e] en formato de tabla [t], incluyendo las columnas «Connected», «VID», «PID», «Disconnected» y «Serial Number» [c], los resultados por fecha [d] y PID, utilizando los registros mencionados)
+$ usbrip events history -ql -n 100 (historial de eventos de todos los dispositivos USB, suprimiendo la salida [q], presentado como una lista [l] que incluye las 100 entradas más recientes [n])
+$ usbrip ids search --vid 0781 --pid 5580 (Busca detalles sobre un dispositivo USB específico mediante su VID (--vid VID) y su PID (--pid PID))
+$ usbrip ids download (Descarga la versión más reciente de la base de datos usb.ids)
+$ usbrip banner (muestra el banner de la aplicación)
+
+
 usbtop
 Muestra un ancho de banda instantáneo estimado en dispositivos y buses USB.
 Cargar módulo:
@@ -66602,6 +66615,17 @@ $ userv root dyndns --set alice.example.com --ip 203.0.113.42 (actualizar el reg
 $ userv root dyndns --delete alice.example.com (elimina el registro asociado con alice.example.com)
 $ userv root dyndns --set alice.example.com --ip 203.0.113.42 --ttl 600 (actualiza el registro con un TTL de 600 segundos)
 $ userv root dyndns --check-permissions (verificar si se tiene permisos)
+
+
+utf8gen
+Lee caracteres hexadecimales [ascii], interpretados como puntos de código Unicode [escritos sin U+] y genera una salida con un formato UTF-8
+$ echo BB | utf8gen -c (muestra los bytes en octal y el caracter)
+$ echo 20ac | utf8gen -n -c (solo el caracter sin el código)
+$ echo 263a | utf8gen -e "U+%04X: " -c (código de entrada junto al resultado)
+$ echo 1f600 | utf8gen -u '\\x%02X' (cambiar el formato de los bytes)
+$ printf '48\n6f\n6c\n61\n' | utf8gen -n -c (varias lineas)
+$ echo "e1 a con tilde" | utf8gen -c -r " %s" (una etiqueta o comentario tras el código)
+$ utf8gen -c -i codigos.txt -o salida.txt (entrada y salida con ficheros)
 
 
 util-linux
