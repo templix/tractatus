@@ -66609,6 +66609,20 @@ $ ui -d -L -f /etc/hostname (propietario de un archivo (siguiendo enlaces simbó
 $ cut -d: -f1 /etc/passwd | ui -d - (usuarios desde la entrada estándar)
 
 
+usermetricsservice
+Servicio que exporta métricas anónimas sobre los usuarios. Todos los datos se almacenan localmente en /var/usermetrics/ y no se recopilan datos de forma centralizada mediante servicios web ni por otros medios, y no se envía información a través de Internet. Los únicos datos que pueden almacenarse son de carácter numérico; por ejemplo, el «número de correos electrónicos» o el «número de fotografías tomadas». Esta biblioteca no almacena información que permita identificar personalmente a los usuarios. El paquete ya incluye todo lo necesario para que D-Bus lo arranque automáticamente cuando una aplicación lo solicite. /usr/share/dbus-1/system-services/com.lomiri.UserMetrics.service le indica a D-Bus que, al recibir una petición para el nombre com.lomiri.UserMetrics, ejecute /usr/libexec/libusermetrics/usermetricsservice y .
+/etc/dbus-1/system.d/com.lomiri.UserMetrics.conf define las políticas de quién puede poseer y llamar a ese nombre en el bus del sistema. El servicio se inicia solo cuando una aplicación cliente, por ejemplo, el teléfono de Lomiri o cualquier app que use libusermetrics hace una llamada D-Bus a com.lomiri.UserMetrics.
+$ busctl --system list | grep -i usermetrics (verificar si el servicio está activo en el bus del sistema)
+# systemctl status dbus (consultar el estado del servicio D-Bus)
+El código fuente de la versión actual en Debian apunta a una base de datos en /var/lib/usermetrics/usermetrics6.db, no en /var/usermetrics/ como indica su descripción probablemente heredado de versiones antiguas. El directorio se creará cuando el servicio guarde la primera métrica.
+# sqlite3 /var/lib/usermetrics/usermetrics6.db '.tables' (consultar la base de datos SWLite)
+# sqlite3 /var/lib/usermetrics/usermetrics6.db '.schema usermetricsservice::dataset' (ver el esquema de una tabla)
+# sqlite3 /var/lib/usermetrics/usermetrics6.db '.schema usermetricsservice::userdata' (lo mismo de otra)
+# sqlite3 /var/lib/usermetrics/usermetrics6.db 'SELECT COUNT(*) FROM "usermetricsservice::dataset";' (contar filas)
+# sqlite3 /var/lib/usermetrics/usermetrics6.db 'SELECT COUNT(*) FROM "usermetricsservice::userdata";' (lo mismo)
+# sqlite3 /var/lib/usermetrics/usermetrics6.db 'SELECT * FROM "usermetricsservice::userdata";' (ver todo)
+
+
 usermod
 modifica propiedades de los usuarios [directorio base, el shell, grupos a los que pertenece, expiración, bloqueo/desbloqueo de la cuenta]
 # usermod -G grupo1,grupo2 usuario (añade usuario a grupos)
@@ -66635,16 +66649,9 @@ $ users | xargs -n1 echo | sort | uniq -c  (número de sesiones abierta por los 
 
 
 userv
-Permite ejecutar comandos o scripts con privilegios de otro usuario. Configurar un archivo de reglas para el usuario al que se va a delegar la ejecución que debe estar ubicado en ~/.userv/ del usuario destino:
-# nano /home/targetuser/.userv/reglas
-      command: /usr/bin/some-command
-      user: alloweduser
-      group: allowedgroup
-      options: allow_stderr_output
-Esto permite que el usuario alloweduser ejecute /usr/bin/some-command en nombre de targetuser.
-$ userv targetuser reglas (el usuario en cuyo nombre se ejecutará el comando y la regla definida en ~/.userv/)
-$ userv targetuser reglas arg1 arg2 (Si el comando de la regla admite argumentos se pueden pasar directamente)
-$ userv --dry-run targetuser reglas (probar la configuración sin ejecutar el comando)
+Permite que un programa invoque a otro cuando existe una confianza limitada entre ellos. Es una herramienta que se puede usar para evitar tener que otorgar privilegios de administrador a otros servicios del sistema y que permite a los usuarios que sus programas presten servicios a otros de forma más segura. Incluye uservd
+$ uservd -daemon
+$ ps aux | grep [us]ervd (comprobar si está activo)
 
 
 userv-dyndns
@@ -66662,6 +66669,10 @@ $ userv root dyndns --set alice.example.com --ip 203.0.113.42 (actualizar el reg
 $ userv root dyndns --delete alice.example.com (elimina el registro asociado con alice.example.com)
 $ userv root dyndns --set alice.example.com --ip 203.0.113.42 --ttl 600 (actualiza el registro con un TTL de 600 segundos)
 $ userv root dyndns --check-permissions (verificar si se tiene permisos)
+
+
+usrmerge
+Este paquete convertirá automáticamente el sistema al esquema de directorios fusionados /usr, en el que los directorios /{bin,sbin,lib}/ se enlazan simbólicamente a sus equivalentes en /usr/. No existe un método automático para restaurar la configuración anterior, por lo que no se puede revertir una vez instalado este paquete.
 
 
 utf8gen
