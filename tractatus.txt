@@ -66675,6 +66675,25 @@ usrmerge
 Este paquete convertirá automáticamente el sistema al esquema de directorios fusionados /usr, en el que los directorios /{bin,sbin,lib}/ se enlazan simbólicamente a sus equivalentes en /usr/. No existe un método automático para restaurar la configuración anterior, por lo que no se puede revertir una vez instalado este paquete.
 
 
+ustreamer
+servidor ligero y muy rápido para transmitir vídeo MJPG desde cualquier dispositivo V4L2 a la red. Todos los navegadores modernos ofrecen soporte nativo para este formato de vídeo, al igual que la mayoría de los reproductores de vídeo, como mplayer, VLC, etc. Incluye ustreamer-dump.
+$ ustreamer (Por defecto, utilizará la cámara en /dev/video0 y transmitirá en el puerto 8080. Acceder a la retransmisión en http://localhost:8080)
+$ ustreamer -d /dev/video1 -p 9090 (transmitir desde un dispositivo específico y a un puerto diferente)
+$ ustreamer -d /dev/video0 -r 640x480 -f 30 (especificar resolución y tasa de cuadros)
+$ ustreamer-dump http://localhost:8080 -o video_output.mjpeg (guardar la transmisión a un archivo además de transmitirla)
+
+
+usvg
+[Micro SVG]. Herramienta para simplificar archivos SVG. Convierte un archivo SVG de entrada en una representación extremadamente simple, que sigue siendo un SVG válido.
+$ usvg entrada.svg salida.svg (forma básica)
+$ usvg entrada.svg -c (archivo a stdout)
+$ cat entrada.svg | usvg - salida.svg (desde stdin a archivo)
+$ cat entrada.svg | usvg - -c (desde stdin a stdout)
+$ usvg --preserve-text documento.svg documento-limpio.svg (mantener el texto como texto, no convertirlo a paths)
+$ usvg --font-family "DejaVu Sans" --dpi 72 input.svg output.svg (especificar fuente y DPI)
+$ curl -s https://ejemplo.com/imagen.svg | usvg - resultado.svg (procesar desde stdin y guardar)
+
+
 utf8gen
 Lee caracteres hexadecimales [ascii], interpretados como puntos de código Unicode [escritos sin U+] y genera una salida con un formato UTF-8
 $ echo BB | utf8gen -c (muestra los bytes en octal y el caracter)
@@ -66684,6 +66703,36 @@ $ echo 1f600 | utf8gen -u '\\x%02X' (cambiar el formato de los bytes)
 $ printf '48\n6f\n6c\n61\n' | utf8gen -n -c (varias lineas)
 $ echo "e1 a con tilde" | utf8gen -c -r " %s" (una etiqueta o comentario tras el código)
 $ utf8gen -c -i codigos.txt -o salida.txt (entrada y salida con ficheros)
+
+
+utfcheck
+Verifica la validez de archivos UTF-8 y ASCII devolviendo un código de salida EXIT_SUCCESS si el archivo de texto tiene un formato correcto, y EXIT_FAILURE en caso contrario.
+$ utgcheck -i archivo.txt (forma básica y salida en pantalla)
+$ utfcheck -a -i archivo.txt -o salida.txt (chequear solo ascii, archivo de entrada y archivo salida)
+
+
+utfout
+Utilidad para generar salida en formato UTF-8 [Unicode].
+$ utfout -t "" -r 49 (escribe 50 bytes nulos directamente en la terminal)
+$ utfout -b 1s -t '' -r -1 (escribe un flujo continuo de bytes nulos directamente en la terminal  a razón de 1 por segundo)
+$ utfout -b 20cs "Hello, $USER.\n" (muestra un saludo lentamente)
+$ utfout -b 20cs -p % "%r|%r/%r-%r\%r" -r 3 (muestra un indicador de carga que se repite 4 veces)
+$ utfout "\{0..9}\n" (muestra todos los dígitos del cero al nueve, seguidos de un salto de línea)
+$ utfout -b 1ds "\{z..a}\n" (muestra lentamente las letras minúsculas del alfabeto en orden inverso)
+$ utfout '\u0041\u0042\u0043\n' (muestra las letras mayúsculas 'ABC' seguidas de un salto de línea)
+$ utfout '\o146\u006f\x6F\n' (muestra 'foo' seguido de un salto de línea)
+$ utfout '\n' -r $LINES (limpia la pantalla)
+$ utfout 'Linux\n' -t -r 1 -e -r 1 (escribe "Linux" en stdout, stderr y la terminal)
+$ utfout "\{\o101..\o132}\n" (muestra las letras mayúsculas del alfabeto usando notación octal)
+$ utfout -a . "Linux" -a '' "\n" (muestra 'L.i.n.u.x.' seguido de un salto de línea)
+$ utfout "\{A..z}\n" (muestra las letras del alfabeto en mayúsculas y minúsculas, incluyendo los caracteres intermedios)
+$ utfout "\{a..z}\{z..a}\n\{0..9}\{9..0}\n" (muestra el alfabeto en minúsculas seguido del alfabeto en minúsculas invertido y en la línea siguiente, muestra los dígitos del cero al nueve, y del nueve al cero)
+$ utfout "\{α..ω}\n" (muestra las letras griegas en minúsculas)
+$ utfout "\{Ѐ..ӿ}\n" (muestra caracteres cirílicos)
+$ utfout "\{\x21..\x7e}\n" (muestra todos los caracteres ASCII imprimibles usando un rango hexadecimal)
+$ utfout "\{\u2800..\u28FF}\n" (muestra todos los caracteres braille)
+$ utfout '\e[37;41mLINUX\e[0m\n' (muestra 'LINUX' en blanco sobre fondo rojo)
+$ utfout '\g\n' -r 9 (genera 10 caracteres aleatorios)
 
 
 util-linux
