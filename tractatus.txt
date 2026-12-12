@@ -66853,8 +66853,22 @@ $ uuid -v1 (generar uuid de la versión 1 de uuid)
 $ uuid -d 8ce17124-a813-11ee-a715-8fccac721c4c (decodificar un UUID determinado)
 
 
+uuid-runtime
+Su función principal es garantizar que se pueda generar identificadores de 128 bits que sean prácticamente imposibles de repetir, ya sea de forma aleatoria o basada en tiempo. Un UUID es un identificador único dentro del conjunto de todos los identificadores posibles, tanto en el espacio como en el tiempo. Este paquete contiene el programa uuidgen y el demonio uuidd. El demonio uuidd se utiliza para generar UUID especialmente aquellos basados en el tiempo de una manera segura y garantizando su unicidad, incluso cuando un gran número de hilos, ejecutándose en distintas CPU, intentan obtener UUID simultáneamente. Es utilizado tanto por la biblioteca libuuid como por el programa uuidgen.
+# systemctl status uuidd.service (comprobar si está activo)
+# systemctl enable --now uuidd (iniciarlo y habilitarlo para que arranque con el sistema)
+$ echo "Linux es un sistema genial" | uuidgen -t (crear un identificador)
+$ touch $(uuidgen).txt (crear un archivo con uuid)
+$ uuidgen | tr -d '-' (sin guiones)
+$ uuidgen | tr '[:lower:]' '[:upper:]' (en mayúsculas)
+
+
 uuidcdef
 Genera un nuevo identificador uuid. [ver uuidgen]
+$ uuidcdef -c (muestra el UUID como un inicializador para una estructura en C. Modo predeterminado)
+$ uuidcdef -r (exige el uso del algoritmo basado en números aleatorios para generar el UUID)
+$ uuidcdef -t (exige el uso del algoritmo basado en el tiempo para generar el UUID)
+$ uuidcdef -u (muestra el UUID con el formato de pintf)
 
 
 uuidd
@@ -66912,6 +66926,20 @@ $ uv build (genera los artefactos de distribución que se guardan en el director
 $ uv publish --token token (sube estos artefactos a PyPI)
 $ uv cache clean (limpiar caché)
 $ uv pip list (ver deps)
+
+
+uvccapture
+Capturar una imagen desde una cámara web USB, por defecto /dev/video0 a un intervalo determinado y guardarla en un archivo JPEG. por defecto snap.jpg; no se admiten otros formatos.
+$ uvccapture -o foto.jpg -x 1280 -y 720 -d /dev/video0 (especificando archivo de salida y resolución en pixels)
+
+
+uvcdynctrl
+Herramienta de línea de comandos para controlar dispositivos v4l2.
+$ uvcdynctrl -l (listar las cámaras disponibles)
+$ uvcdynctrl -c (listar los controles disponibles)
+$ uvcdynctrl -f (formatos de fotograma disponibles)
+$ uvcdynctrl -W control_dis (guardar el estado de los controles del dispositivo en un archivo)
+$ uvcdynctrl -L control_dis (cargar el estado de los controles del dispositivo desde un archivo)
 
 
 uz
