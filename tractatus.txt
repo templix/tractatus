@@ -66782,6 +66782,62 @@ Algunos atajos:
 	^ d (para la descarga o, si está parada, suprime el torrent)
 
 
+utrans
+Utilidades de bajo nivel para convertir unidades de systemd a equivalentes genéricos de Unix, pensados para entornos sin systemd como Devuan, sistemas con OpenRC, sysv-rc, runit, etc. Incluye utrans-deb.
+$ utrans /lib/systemd/system/ssh.service /tmp/salida (convertir un servicio simple usando backends por defecto)
+$ utrans -b =lsb -f overwrite /lib/systemd/system/rsyslog.service /tmp/salida (forzar sobrescritura y usar backend LSB)
+$ utrans /lib/systemd/system/logrotate.timer /tmp/salida (convertir un timer)
+$ utrans /lib/systemd/system/sshd.socket /tmp/salida (convertir un socket)
+$ utrans -b openrc,xinetd,cron /lib/systemd/system/alguna.unit /tmp/salida (varios backends a la vez)
+Nota.- Los archivos generados aparecen en subdirectorios del directorio de salida: init.d/, conf.d/, xinetd.d/, cron.d/...
+$ utrans-deb -b openrc,cron mi-paquete_1.2-3_amd64.deb (aplica utrans a todas las unidades systemd contenidas en uno o varios paquetes .deb)
+
+
+utrans-rc
+Genera una configuración genérica para sistemas Unix a partir de unidades de systemd. Mientras que utrans [ver] traduce una unidad de systemd [.service, .socket o .timer] a un directorio de salida, utrans-rc lo hace en lote y además instala los archivos generados en sus ubicaciones reales del sistema: /etc/init.d, /etc/cron.d, /etc/xinetd.d, etc, usando ucf [ver] y sudo. Es útil en sistemas sin systemd como Devuan, Debian con OpenRC, sysv-rc, runit... Además instala un disparador [trigger] de dpkg para detectar y gestionar automáticamente aquellas unidades que hayan sido instaladas o desinstaladas recientemente por otros paquetes.
+# utrans-rc -n (probar sin tocar nada [dry-run] sobre todo el sistema. Muestra qué archivos se generarían e instalarían)
+# utrans-rc -o /tmp/convertidos ~/mis-unidades/ (convertir un directorio de unidades y guardar la salida para revisarla)
+# utrans-rc (instalar las unidades convertidas del sistema)
+# utrans-rc -b openrc /etc/systemd/system/foobar.service (forzar un backend concreto, aquí solo OpenRC)
+# utrans-rc -u (solo regenerar lo ya convertido, tras actualizar unidades)
+# utrans-rc -n -u -b openrc -b cron /etc/systemd/system/ (actualizar con varios backends y sin instalar)
+
+
+uucp
+[Unix to Unix Copy Program]. Permite copiar archivos hacia o desde otro sistema, generalmente de tipo nix que también ejecute UUCP. Se utiliza para transferir correo, noticias y diversos tipos de archivos entre sistemas que no están conectados mediante redes más modernas. La comunicación puede realizarse a través de módems, conexiones serie directas o mediante una conexión IP. Incluye las herramientas uucp, uulog, uuname, uupick, uustat, uuto, uux, in.uucpd, uucico, uupoll, uurate, uusched y uuxqt.
+$ uucp informe.tar.gz servidor_remoto!~/informe.tar.gz (copia el archivo local al sistema remoto encolando la transferencia. El atajo "~" apunta al directorio público de UUCP del equipo remoto)
+$ uucp -r nodo_a!nodo_b!/var/log/syslog /tmp/syslog_remoto (del equipo remota al local. -r encola la petición sin lanzar "uucico" de inmediato)
+$ uupick -s origen (permite al usuario receptor revisar, mover o borrar los archivos enviados mediante uuto o uucp -t desde el directorio público de recepción)
+$ uux - destino!rmail ana@destino.uucp < mensaje.txt (envio de mensajes)
+$ uux "destino!uucp ~/datos.csv origen!~/importado.csv" (recibo)
+$ uustat (consulta el estado de los trabajos en cola)
+$ uustat --list (consulta el listado)
+$ uustat -k trabajo_id (cancelar un trabajo)
+$ uuname -l (muestra los nombres de los sistemas remotos configurados que conoce el nodo local, o el nombre UUCP del propio sistema)
+$ uulog -s servidor_remoto (consulta registros [logs] de actividad de UUCP, filtrando por sistema remoto)
+$ uulog -u juan (consulta registros de actividad de UUCP, filtrando por usuario)
+$ uupoll servidor_remoto (fuerza un sondeo [poll] manual hacia un sistema remoto para iniciar una sesión UUCP)
+$ uurate (informar de estadísticas o estimaciones de transferencia/rendimiento)
+$ uusched (invoca uucico para llamar a los sistemas remotos con trabajo pendiente)
+$ uucico -r1 -s servidor_remoto (demonio central de transferencia, actuando en modo maestro [-r1] llamando a otros equipos para negociar el protocolo, autenticar y transferir archivos o colas)
+$ uucico -r0 -s servidor_remoto (actuando en modo esclavo para recibir llamadas)
+$ uucico -l (que solicite usuario y contraseña)
+$ uucp stream tcp nowait root /usr/sbin/in.uucpd in.uucpd (gestionar conexiones UUCP entrantes por red y autenticar al usuario antes de ceder el control a uucico)
+$ uuxqt (demonio encargado de procesar y ejecutar las peticiones remotas enviadas mediante uux, tras comprobar permisos y disponibilidad de los archivos de datos necesarios)
+Nota.- En un funcionamiento normal, uucico suele invocar uuxqt automáticamente al terminar una sesión de transferencia.
+
+
+uudeview
+Se trata de un decodificador y codificador para archivos MIME compuestos por varias partes, codificados mediante los siguientes formatos: uuencode, xxencode, BASE64, yEncoding, quoted-printable y BinHex. Los examina ya sean buzones de correo, mensajes de news, ficheros de texto y busca datos binarios codificados y los reconstruye, incluso si están repartidos en varias partes. Incluye uuenview.
+$ uudeview correo.mbox (modo interactivo, examina un buzón y pregunta qué extraer)
+$ uudeview -i -p ~/adjuntos correo.mbox (decodificar todo sin preguntar, guardando en ~/adjuntos)
+$ uudeview -i parte1.txt parte2.txt parte3.txt (unir y decodificar un archivo repartido en varias partes)
+$ uudeview -i -q -p fotos +e .jpg.png mensajes/* (solo imágenes jpg y png, sin mensajes por pantalla)
+$ uudeview -i -a -p salida noticias.txt (sin pisar ficheros existentes [-a])
+$ uuenview -m 'root,juan@somewhere.com' uudeview.tgz (codifica uudeview.tgz y lo envía por correo a root y a juan)
+$ uuenview -m root -b -a file1 file2 < /dev/null (correo vacío con dos adjuntos en Base64 [-b], enviado a root)
+
+
 uuencode
 [sharutils]. Algoritmo utilizado para convertir datos binarios de 8 bits a formato de 7 bits. La codificación uuencoding se creó originalmente para enviar archivos binarios mediante el protocolo de correo electrónico uucp. Si no se especifica salida se muestra por pantalla (/dev/stdout)
 $ uuencode file1 file2 > file.uue ("file1": nombre del binario a codificar, "file2": Nombre que tendrá el binario una vez descodificado [puede ser el mismo que el binario original] y "file.uue" el nombre que se verá en el directorio.)
