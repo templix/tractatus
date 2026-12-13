@@ -67010,9 +67010,66 @@ En el PC:
 $ nc [IP_DE_LA_PI] 5000 | qvidcap -f
 
 
+v86d
+Demonio para ejecutar código x86 en un entorno emulado. v86d proporciona un componente de soporte [backend] para controladores del núcleo que necesitan ejecutar código de la BIOS x86. El código se ejecuta en un entorno controlado y los resultados se devuelven al núcleo a través de la interfaz netlink. El paquete suele traer un hook de initramfs para que v86d esté disponible en el arranque.
+# modprobe uvesafb mode_option=1024x768-32 mtrr=3 scroll=ywrap (cargar el módulo a mano)
+# dmesg | grep -i uvesafb (comprobar si funciona)
+$ cat /proc/fb
+$ ls -l /dev/fb0
+$ fbset (muestra resolución y profundidad actuales)
+Para hacerlo persistente:
+$ echo 'options uvesafb mode_option=1280x1024-32 mtrr=3 scroll=ywrap' | sudo tee /etc/modprobe.d/uvesafb.conf
+$ echo uvesafb | sudo tee -a /etc/initramfs-tools/modules
+$ sudo update-initramfs -u
+O por parámetro del núcleo [GRUB]:
+# nano /etc/default/grub
+Modificar la linea:
+GRUB_CMDLINE_LINUX_DEFAULT="quiet video=uvesafb:mode_option=1024x768-32,mtrr=3,scroll=ywrap"
+# update-grub (actualizar el cambio)
+# cat /sys/devices/platform/uvesafb.0/vbe_modes (comprobar si se ha creado el archivo)
+Nota.- Solo funciona con BIOS clásica en x86, no con UEFI y solo tiene sentido en hardware antiguo o raro.
+
+
+vacation
+La función envía un mensaje al remitente de un correo electrónico para informarle de que, en ese momento, no estás leyendo tus mensajes. Un ejemplo de mensaje:
+$ nano ~/.vacation.msg
+       Estimado remitente,
+       Estoy fuera de la oficina desde el lunes hasta el miercoles. No puedo leer mi correo durante este período.
+       Volveré el jueves y responderé tu mensaje con la mayor brevedad posible.
+       Saludos,
+$ vacation (activar la respuesta automática)
+$ vacation -d (desactivar la respuesta de ausencia)
+$ vacation -f (fuerza el envío de respuesta si el MTA lo bloquea)
+$ vacation -a (modo automático que contesta a todos los mesajes)
+
+
 vainfo
 Muestra información sobre el controlador VA API [Video Acceleration] instalado en el sistema.
 $ vainfo
+
+
+valgrind
+Marco de instrumentación para la creación de herramientas de análisis dinámico. Valgrind es un sistema para la depuración y el análisis de rendimiento [profiling] de programas en Linux. Gracias a su conjunto de herramientas, es posible detectar automáticamente numerosos errores relacionados con la gestión de memoria y el uso de hilos [threads]. Asimismo, permite realizar un análisis de rendimiento detallado para optimizar la velocidad de ejecución de los programas, y puede utilizarse como base para desarrollar nuevas herramientas. Incluye callgrind_annotate, callgrind_control, cg_annotate, cg_diff, cg_merge, ms_print, valgrind, valgrind-di-server, valgrind-listener, valgrind.bin y vgdb.
+$ valgrind --leak-check=full --show-leak-kinds=all ./mi_programa arg1 (detectar fugas de memoria y accesos inválidos con detalle)
+$ valgrind --tool=helgrind ./mi_programa_multihilo (analizar uso de hilos con Helgrind. --tool=memcheck por defecto)
+$ valgrind-di-server (servidor de información de depuración que sirve símbolos y datos desde una máquina remota cuando el binario analizado se ejecuta en otro equipo y no tiene los símbolos en local)
+$ valgrind --di-server=192.168.1.50:1500 ./mi_programa (en la máquina donde se ejecuta valgrind apuntando al servidor remoto)
+$ valgrind-listener 4444 (escucha en un puerto TCP 4444 los mensajes y registros que Valgrind envía a través de --log-socket)
+$ valgrind --log-socket=127.0.0.1:4444 ./mi_programa (en el otro equipo enviar los mensajes de valgrind al socket)
+$ valgrind --vgdb=yes --vgdb-error=0 ./mi_programa (detener al inicio con servidor GDB activo)
+$ gdb ./mi_programa (conectar GDB mediante vgdb y consultar fugas en vivo)
+$ valgrind --tool=callgrind ./mi_programa (generar perfil con Callgrind)
+$ callgrind_annotate --auto=yes callgrind.out.12345 (mostrar resumen ordenado por coste inclusivo con anotaciones de fuente)
+$ callgrind_control -l (listar procesos activos bajo Callgrind)
+$ callgrind_control -d 12345 (forzar el volcado inmediato de datos de perfilado del PID 12345)
+$ valgrind --tool=cachegrind ./mi_programa (analiza y presenta en formato legible los archivos generados por Cachegrind ...)
+$ cg_annotate cachegrind.out.12345 (... detallando fallos de caché de instrucciones
+$ cg_diff cachegrind.out.antes cachegrind.out.despues > diff_cache.txt (comparar dos archivos de salida de Cachegrind para ver las diferencias exactas de rendimiento y fallos de caché)
+$ cg_annotate diff_cache.txt
+$ cg_merge -o cachegrind.out.total cachegrind.out.1 cachegrind.out.2 (combina varios archivos de salida de Cachegrind en un único archivo acumulado)
+$ cg_annotate cachegrind.out.total
+$ valgrind --tool=massif ./mi_programa (medir el consumo de heap a lo largo de la ejecución)
+$ ms_print massif.out.12345 (visualizar el gráfico y las llamadas con mayor consumo)
 
 
 validlocale
@@ -67088,6 +67145,19 @@ Algunas de la variables globales:
 	$LANG (lenguaje por defecto y codificación de caracteres)
 	$LC_ALL (configuración regional)
 	$RANDOM (números aleatorios entre 0 y 32767)
+
+
+valkey-sentinel
+Base de datos clave-valor persistente con interfaz de red. El archivo de configuración en /etc/valkey/sentinel.conf.
+$ sudo valkey-sentinel /etc/valkey/sentinel.conf (iniciar el servicio Sentinel)
+$ sudo valkey-server /etc/valkey/sentinel.conf --sentinel (lo mismo)
+# systemctl status valkey-sentinel.service  (comprobar el estado del servicio)
+
+
+valkey-tools
+Cliente de línea de comandos y otras herramientas de la base de datos valkey. Incluye valkey-benchmark, valkey-check-aof, valkey-check-rdb y valkey-cli
+$ valkey-cli -p 26379 SENTINEL masters (ver estado de todos los maestros monitorizados)
+$ valkey-cli -p 26379 SENTINEL get-master-addr-by-name mymaster (preguntar quién es el maestro actual)
 
 
 vbetool
