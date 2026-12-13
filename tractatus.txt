@@ -63070,6 +63070,8 @@ Atajos:
 	Ctrl+b t (Muestra en el panel un reloj digital)
 	Ctrl+b s (Elegir sesión)
 	Ctrl+b [ (Entra en modo scroll con la teclas del cursor. Termina pulsando q)
+	Ctrl+b Ctrl flechas (agrandar el panel izquierda/derecha o arriba/abajo)
+	Ctrl+b Meta flechas (agrandar 5 caracteres el panel izquierda/derecha o arriba/abajo)
 1.-
 Muestra para colorear los paneles:
 Crear en el directorio personal el archivo oculto:
@@ -66979,6 +66981,12 @@ Atajos:
 	N (ir a la busqueda anterior)
 
 
+v4l-conf
+Herramienta para configurar un controlador de dispositivo Video4Linux, necesaria para que la superposición de vídeo [video overlay] funcione en fbtv [ver] y xawtv [ver]. Incluye v4l-info.
+$ v4l-info (muestra la información de un dispositivo v4l y vuelca los resultados en la salida estándar. El valor predeterminado es /dev/video0)
+$ v4l-conf -c /dev/video0
+
+
 v4l-utils
 Colección de utilidades de video4linux. Incluye los ejecutables cec-compliance, cec-ctl, cec-follower, cx18-ctl, decode_tm6000, ir-ctl, ivtv-ctl, media-ctl, rds-ctl, v4l2-compliance, v4l2-ctl, v4l2-sysfs-path y v4l2-dbg.
 $ v4l2-ctl --list-devices (listará todos los dispositivos de captura de video disponibles en el sistema)
@@ -67000,6 +67008,11 @@ En la Raspberry Pi:
 $ v4l2-ctl --device /dev/video0 --stream-mmap --stream-to=- | nc -l -p 5000
 En el PC:
 $ nc [IP_DE_LA_PI] 5000 | qvidcap -f
+
+
+vainfo
+Muestra información sobre el controlador VA API [Video Acceleration] instalado en el sistema.
+$ vainfo
 
 
 validlocale
