@@ -67238,9 +67238,25 @@ Una vez modificado:
 
 
 vbetool
-Herramienta para apagar y encender la pantalla de un portatil (backlight)
-# vbetool dpms off (Apaga la pantalla)
-# vbetool dpms on (Enciende la pantalla)
+Utilidad diseñada para interactuar directamente con la BIOS de vídeo [VBIOS] de la tarjeta gráfica mediante llamadas VESA BIOS Extensions [VBE], permitiéndo controlar la energía del monitor o reinicializar la pantalla cuando falla. Históricamente, fue una herramienta esencial para solucionar pantallas en negro al despertar el ordenador de la suspensión [suspend/resume], aunque en sistemas modernos con controladores KMS [Kernel Mode Setting] y Wayland suele estar en desuso o ser incompatible.
+# vbetool dpms off (apagar el monitor por completo. Para volver a ver la pantalla se tendrá que escribir "sudo vbetool dpms on" a ciegas o enviarlo mediante una conexión SSH)
+# vbetool dpms on (encender el monitor)
+# vbetool dpms standby (poner el monitor en modo standby)
+# vbetool dpms suspend (poner el monitor en modo suspend)
+# vbetool vbestate save > /tmp/vbestate.bin (guardar el estado actual en un archivo temporal antes de suspender)
+# vbetool vbestate restore < /tmp/vbestate.bin (restaurar el estado al reanudar el sistema)
+# vbetool post (con la pantalla congelada, corrupta o completamente en negro tras un fallo gráfico, forzar un POST [Power-On Self-Test] de la tarjeta de vídeo para arrancar desde cero)
+# vbetool vbemode get (ver el modo actual)
+# vbetool vbemode set 3 (cambiar al modo 3 [texto])
+
+
+vbindiff
+[Visual BINary DIFF]. Comparación visual de archivos binarios. Muestra archivos en formato hexadecimal y ASCII o EBCDIC. También permite visualizar dos archivos simultáneamente y resaltar las diferencias entre ellos.
+$ vbindiff file file1 (muestra los dos archivos y en la pantalla indica como moverse por el texto, buscar palabras, salir...)
+
+
+vboxmanage-bash-completion
+Soporte de autocompletado de opciones y parámetros en Bash para el comando VBoxManage de VirtualBox.
 
 
 vdir
