@@ -30992,6 +30992,21 @@ Este paquete contiene utilidades para analizar y configurar las capacidades de l
 # filecap
 
 
+libdrm-tests
+Esta biblioteca implementa la interfaz en el espacio de usuario para los servicios DRM del kernel. DRM [Direct Rendering Manager - gestor de renderizado directo], que constituye la parte del núcleo de la "Direct Rendering Infrastructure" [DRI, infraestructura de renderizado directo]. Actualmente, la DRI se utiliza en Linux para proporcionar controladores OpenGL acelerados por hardware. Incluye amdgpu_stress, drmdevice, modeprint, modetest, proptest y vbltest
+$ drmdevice (lista dispositivos DRM detectados: tarjetas gráficas integradas o dedicadas, rutas de nodo [/dev/dri/card0, /dev/dri/renderD128], identificadores bus PCI. detalles del controlador)
+$ modeprint i915 (consultar el controlador de Intel)
+$ modetest -M amdgpu (listar todos los conectores, resoluciones, planos y propiedades del controlador amd)
+$ modetest -M i915 (listar todos los conectores, resoluciones, planos y propiedades del controlador de Intel)
+$ modetest -c (ver qué conectores y modos maneja el controlador)
+$ modetest -M amdgpu -s 32:1920x1080 (enviar un patrón de barras de color al conector con ID 32 a 1920x1080)
+$ proptest(listar todas las propiedades disponibles y sus IDs)
+$ proptest 32 connector 2 1 (cambiar la propiedad 2 del conector 32 al valor 1)
+$ vbltest (medir la tasa de refresco en la pantalla principal [CRTC 0]. Terminal con Ctrl-C)
+$ vbltest -M i915 -c 1(medir en un segundo monitor [CRTC 1] usando un driver específico)
+$ amdgpu_stress (herramienta específica para tarjetas gráficas AMD diseñada para someter a la GPU a carga intensiva de memoria y renderizado)
+
+
 libfftw3
 [libfftw3-dev libfftw3-single3]. Biblioteca para el cálculo de Transformadas Rápidas de Fourier [FFT] en una o más dimensiones. Version moderna de sfftw2.
 $ gcc mi_programa.c -o mi_programa -lfftw3f -lm (compilar con single precision en FFTW3)
@@ -60833,6 +60848,8 @@ systemctl
 # systemctl --type=service --state=failed,exited (ver estado de dos servicios)
 # systemctl --user --type=service | grep -E 'pipewire|pulse|wireplumber' (comprobar si determinados servicios del usuario están activos)
 # systemctl --failed | head -n -6 | tail -n -1 (mostrar unidades fallidas en systemd)
+# systemctl cat varnish.service (muestra la configuración efectiva del servicio, incluidos posibles ajustes adicionales)
+# systemctl show varnish.service -p MainPID -p ExecStart
 1.-
 Para incorporar el arranque a grub2, modificar del archivo:
 # nano /etc/default/grub
@@ -67158,6 +67175,66 @@ valkey-tools
 Cliente de línea de comandos y otras herramientas de la base de datos valkey. Incluye valkey-benchmark, valkey-check-aof, valkey-check-rdb y valkey-cli
 $ valkey-cli -p 26379 SENTINEL masters (ver estado de todos los maestros monitorizados)
 $ valkey-cli -p 26379 SENTINEL get-master-addr-by-name mymaster (preguntar quién es el maestro actual)
+
+
+vamps
+Herramienta diseñada para reducir el tamaño de los vídeos de un DVD por ejemplo, para pasar un DVD de doble capa de 8,5 GB a uno estándar de 4,7 GB. Su ventaja frente a programas como ffmpeg es la velocidad, en lugar de decodificar y volver a codificar el vídeo desde cero, recalcula los factores de compresión directamente sobre el flujo de vídeo MPEG-2 original y elimina pistas de audio o subtítulos innecesarias.
+$ vamps -e 1.4 -a 1 -s 2 < pelicula_original.vob > pelicula_reducida.vob (reducir el vídeo con un factor de 1.4, conservando solo la primera pista de audio [Si no se usa, se eliminan todas las pistas de audio] y la segunda de subtítulos, si se omite, se descartan todos los subtítulos.)
+$ play_title /dev/dvd 1 | vamps -e 1.5 -a 1 -s 1 > titulo1_comprimido.vob (extrae el título 1 del DVD y lo pasa directamente a vamps para reducirlo)
+$ vamps -e 1.0 -a 1 -s 1 < original.vob > solo_espanol.vob (eliminar solo audios y subtítulos sin recomprimir el vídeo)
+1.-
+Unir varios .vob de un mismo título y ajustar la compresión global, por ejemplo, un factor global de 1.35:
+primero saber cuántos bytes ocupan en total los archivos VOB:
+$ TAMANO=$(cat VTS_01_1.VOB VTS_01_2.VOB VTS_01_3.VOB | wc -c)
+Pasar el flujo completo a vamps indicando ese tamaño con -S
+$ cat VTS_01_1.VOB VTS_01_2.VOB VTS_01_3.VOB | vamps -E 1.35 -S $TAMANO -a 1 > pelicula_final.vob
+
+
+varlink-go
+Utilidad para generar interfaces Varlink. Varlink es un formato de descripción de la interfaz y un protocolo que pretende hacer que los servicios sean accesibles tanto para humanos como por máquinas de la forma más sencilla. Incluye varlink-go-certification. varlink-go-interface-generator y varlink-go-type-generator
+$ varlink-go-interface-generator archivo.varlink (uso básico)
+1.-
+Proceso para crear un archivo .gp
+Crear un archivo:
+$ nano org.example.ping.varlink
+# Ejemplo simple de servicio
+interface org.example.ping
+# Devuelve la misma cadena
+method Ping(ping: string) -> (pong: string)
+# Error de ejemplo
+error InvalidParameter (parameter: string)
+$ varlink-go-interface-generator org.example.ping.varlink (genera el código Go)
+Se crea el archivo orgexampleping.go [el nombre del paquete se genera quitando los puntos del nombre de la interfaz].
+
+
+varnish
+Acelerador web de alto rendimiento que almacena páginas web en la memoria, evitando que los servidores web tengan que generar la misma página una y otra vez. Incluye varnishadm, varnishhist, varnishlog, varnishncsa, varnishstat, varnishtest y varnishtop
+# systemctl status varnish.service (comprrobar el estado del servicio)
+# systemctl status varnish.service --full (consultar el estado detallado)
+# varnishadm (entrar en la interfaz)
+# varnishadm vcl.list (consultar qué VCL está cargada)
+# varnishadm backend.list (comprobar si el backend predeterminado está marcado como correcto)
+# varnishhist (mostrar histogramas de las peticiones y sus tiempos)
+# varnishlog (consultar los registros detallados de las transacciones HTTP)
+# varnishncsa (mostrar registros con formato similar al de Apache/NCSA)
+# varnishstat (mostrar estadísticas, contadores, aciertos de caché, etc)
+# varnishtop (clasificar y mostrar las operaciones más frecuentes)
+# varnishtest (ejecutar pruebas automatizadas de Varnish)
+# journalctl -u varnish.service -b --no-pager -n 100 (consultar journalctl)
+# varnishstat -1 -f MAIN.cache_hit -f MAIN.cache_miss -f MAIN.client_req (consultar los contadores de aciertos y fallos de caché)
+1.-
+Comprobar funcionamiento
+En una terminal lanzar y dejarla abierta:
+# varnishlog
+En otra terminal, realizar una petición HTTP a Varnish:
+$ curl -I http://127.0.0.1:6081/
+En la primera terminal se verán los logs
+2.-
+Para modificar parámetros como puerto o lo que sea:
+# nano /etc/varnish/default.vcl
+Una vez modificado:
+# varnishd -C -f /etc/varnish/default.vcl >/dev/null (validar la configuración)
+# systemctl reload varnish (recargar Varnish)
 
 
 vbetool
