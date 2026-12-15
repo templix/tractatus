@@ -5736,7 +5736,6 @@ $ cat /proc/version        (version del nucleo y compilador empleado)
 $ cat < /sys/class/net/eth1/address (Muestra la dirección MAC)
 $ cat /etc/services | grep http (Visualizar puertos por los que corre http)
 $ cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 10 | sed 1q (generar una contraseña de 10 caracteres)
-$ cat listado.txt / | sed -e :a -e 's/^.\{1,20\}$/&_/;ta'  (coloca los nombres del listado uno detrás de otro y completa hasta 20 caracteres [1,10] con un guión bajo [&_])
 $ cat /proc/$(ps -o ppid= -p $$ | tr -d ' ')/comm (muestra el nombre de la terrminal que está corriendo: lsterminal, tilda, kitty...)
 
 
@@ -67237,6 +67236,41 @@ Una vez modificado:
 # systemctl reload varnish (recargar Varnish)
 
 
+vbackup
+Utilidad modular de copias de seguridad. Puede trabajar con archivos locales, gestionar montajes NFS o realizar copias de seguridad mediante scp hacia una ubicación remota. También admite cifrado mediante certificados X.509.
+$ vbackup --list (enumera todos los módulos disponibles, su versión y una breve descripción)
+# vbackup --help tar (revisar el módulo tar)
+# vbackup --rc --init seguretat (crear una estrategia llamada "remota" para copias hacia otro equipo)
+# vbackup --rc --add seguretat 50-datos-0.tar (crear el archivo de configuración del módulo. Creará /etc/vbackup/rc.seguretat.d/50-datos-0.tar)
+El comando anterior realiza preguntas y el archivo ha de quedar más o menos de la siguiente forma:
+$ sudo sed '/^#/d;/^$/d' /etc/vbackup/rc.seguretat.d/50-datos.tar
+       DIRS=""
+       DIRFILE="/home/USER/backups_dirs.txt"
+       EXCLUDE="*.iso"
+       EXCLUDEFILE=""
+       DESTDIR="fs"
+       ROOTFN="root"
+Crear un archivo con un directorio por linea y ruta absoluta que serán de los que se hará el backup:
+$ nano ~/backups_dirs.txt
+       /home/USER/Documentos
+       /home/USER/Imagenes
+       /home/USER/Videos
+# vbackup --rc --add seguretat 10-nfs.nfsmount (crear otro archivo de configuración de otro módulo)
+# vbackup --rc --list seguretat (ver los módulos de la estrategia "seguretat")
+# vbackup --check seguretat 0 (verificar la configuración)
+# vbackup seguretat 0 (iniciar el backup. Creará el directorio /home/USER/seguretat/261215-0)
+# vbackup seguretat 1 (el siguiente backup [incremental])
+# vbackup --restore seguretat 0 (restaurar)
+# rm -rf /etc/vbackup/rc.seguretat.d/261215-0/ (borrar el backup)
+# rm -rf /var/lib/vbackup/state/tar/seguretat.* (limpiar backups)
+1.-
+Comprobar si un backup funciona
+$ mkdir -p /tmp/restore_test
+$ tar -xzf /home/tux/seguretat/261215-0/fs/0.home.tux.Documents.261215.tar.gz -C /tmp/restore_test
+$ ls /tmp/restore_test
+Nota.- El módulo tar utiliza el formato listed-incremental de GNU tar. Este mecanismo depende de archivos .snar para registrar el estado.
+
+
 vbetool
 Utilidad diseñada para interactuar directamente con la BIOS de vídeo [VBIOS] de la tarjeta gráfica mediante llamadas VESA BIOS Extensions [VBE], permitiéndo controlar la energía del monitor o reinicializar la pantalla cuando falla. Históricamente, fue una herramienta esencial para solucionar pantallas en negro al despertar el ordenador de la suspensión [suspend/resume], aunque en sistemas modernos con controladores KMS [Kernel Mode Setting] y Wayland suele estar en desuso o ser incompatible.
 # vbetool dpms off (apagar el monitor por completo. Para volver a ver la pantalla se tendrá que escribir "sudo vbetool dpms on" a ciegas o enviarlo mediante una conexión SSH)
@@ -67257,6 +67291,11 @@ $ vbindiff file file1 (muestra los dos archivos y en la pantalla indica como mov
 
 vboxmanage-bash-completion
 Soporte de autocompletado de opciones y parámetros en Bash para el comando VBoxManage de VirtualBox.
+
+
+vbrfix
+Corrige archivos MP3 que contienen información VBR (tasa de bits variable) incorrecta.
+$ vbrfix -ri1 -ri2 -skiplame -lameinfo -always -makevbr -log entrada.mp3 salida.mp3 (elimina la etiqueta ID3v1 y ID3v2, no modifica y conserva la información LAME, genera un archivo nuevo y lo convierte a VBR y guarda un archivo de registro [vbrfix.log])
 
 
 vdir
