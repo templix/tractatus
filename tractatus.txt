@@ -2707,8 +2707,8 @@ $ automake --add-missing
 
 
 automater
-(python3-httplib2 python2.6-argparse)
-Obtener información de ips y urls inclusive si estan bloqueadas en algún blocklist. Copiar el script en python de: <https://github.com/1aN0rmus/TekDefense-Automater.git>
+[python3-httplib2 python2.6-argparse]. Obtener información de ips y urls inclusive si estan bloqueadas en algún blocklist. Copiar el script en python de:
+$ git clone https://github.com/1aN0rmus/TekDefense-Automater.git
 $ python automater.py IP (De una ip)
 $ python automater.py ips.txt (De un listado de ips, una por linea)
 $ python automater.py 44A6A7D4A039F7CC2DB6E85601F6D8C1 (De un hash)
@@ -67298,6 +67298,26 @@ Corrige archivos MP3 que contienen información VBR (tasa de bits variable) inco
 $ vbrfix -ri1 -ri2 -skiplame -lameinfo -always -makevbr -log entrada.mp3 salida.mp3 (elimina la etiqueta ID3v1 y ID3v2, no modifica y conserva la información LAME, genera un archivo nuevo y lo convierte a VBR y guarda un archivo de registro [vbrfix.log])
 
 
+vcdimager
+Herramienta que sirve para fabricar imágenes de VideoCD [VCD y SVCD] y para sacar el contenido de las que ya existen. Ese formato sobrevivió en el DVD de los 2000 y que ahora se considera obsoleto. Incluye los ejecutables cdxa2mpeg, vcd-info, vcdimager, vcdxbuild, vcdxgen, vcdxminfo y vcdxrip.
+$ ffmpeg -i peli.mp4 -target pal-vcd peli.mpg (comprobar si el vídeo VCD cumple el estándar: MPEG-1, 352x288 PAL / 352x240 NTSC)
+$ vcdimager -t vcd2 -c peli.cue -b peli.bin peli.mpg (un VCD 2.0 con un solo vídeo)
+$ vcdimager -t vcd2 --iso-volume-label="MIS_VIDEOS" -p -c disco.cue -b disco.bin uno.mpg dos.mpg tres.mpg (varios vídeos con varias pistas, con etiqueta de volumen y progreso)
+$ vcdimager -t svcd -c svcd.cue -b svcd.bin peli_svcd.mpg (un SVCD mostrando el progreso)
+$ cdrdao write --device /dev/sr0 peli.cue (grabarlo)
+$ vcdxgen -t vcd2 -o mivcd.xml uno.mpg dos.mpg (crear descripción XML a partir de los MPEG, luego editar mivcd.xml y definir los vídeos y la sección donde van las listas y selecciones)
+$ vcdxbuild -c mivcd.cue -b mivcd.bin mivcd.xml (toma el XML y produce la imagen con todas sus funcionalidades)
+$ vcd-info --bin-file mivcd.bin (muestra información de un VCD, ya sea una imagen o un disco real)
+$ vcd-info --cue-file mivcd.cue (lo mismo, partiendo del cue)
+$ vcd-info -i /dev/sr0 (lo mismo desde la unidad óptica)
+$ vcd-info --bin-file mivcd.bin --show-entries --show-tracks (muestra entradas y pistas)
+$ vcdxminfo --bin-file mivcd.bin > descripcion.xml (vuelca la información del VCD en formato XML)
+$ vcdxminfo -i /dev/sr0 (lo mismo)
+$ vcdxrip --bin-file ../mivcd.bin (extrae pistas MPEG, segmentos y el XML de descripción desde imagen)
+$ vcdxrip -i /dev/sr0 (lo mismo desde el disco)
+$ cdxa2mpeg AVSEQ01.DAT video.mpg (convierte los .DAT de un VCD copiados tal cual, con cabecera RIFF/CDXA a MPEG normal)
+
+
 vdir
 Equivalente a ls -l.
 
@@ -67308,6 +67328,11 @@ $ vdirsyncer --caldav https://example.com/calendars/USER --carddav https://examp
 $ vdirsyncer --caldav https://example.com/calendars/user --carddav https://example.com/addressbooks/user --local-folder /path/to/local/folder --log-level DEBUG --sync-interval 3600 --max-sync-threads 4 (incluye opciones adicionales como el nivel de log, intervalo de sincronización y número máximo de hilos para la sincronización)
 $ vdirsyncer --caldav https://example.com/calendars/user --local-folder /path/to/local/folder --sync-type iCal (sincroniza solo el calendario sin incluir la libreta de direcciones)
 $ vdirsyncer --carddav https://example.com/addressbooks/user --local-folder /path/to/local/folder --sync-type vCard (sincronización de solo libreta de direcciones)
+
+
+vera
+[Virtual Entity of Relevant Acronyms]. Diccionario exhaustivo de siglas relacionadas con la informática que cuenta con más de 11 800 entradas.
+$ cat /usr/share/info/vera.info | grep -A 2 BASH
 
 
 verse
@@ -67399,7 +67424,8 @@ $ viewres -vertical
 
 
 vifm
-Plugin de Vim que permite el uso de un selector de archivos en el propio Vim. Descarga: https://github.com/vifm
+Gestor de archivos que ofrece una experiencia de uso similar a la de vi. Cuenta con combinaciones de teclas y modos equivalentes a los de dicho editor. Incluye las herramientas vifm, vifm-convert-dircolors, vifm-pause y vifm-screen-split
+$ vifm (abre el gestor. :q para salir)
 
 
 vigpg
