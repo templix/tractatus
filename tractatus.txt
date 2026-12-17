@@ -67838,6 +67838,16 @@ Script de shell que detecta si un programa se está ejecutando en una máquina v
 $ virt-what
 
 
+vis
+Editor moderno, sin lastre de código heredado, sencillo pero eficiente, al estilo de Vim.
+$ vis script.sh (abre el script. Salir con :q)
+
+
+visidata
+Herramienta multipropósito para la terminal, diseñada para explorar, limpiar, reestructurar y analizar datos tabulares. Actualmente, admite fuentes como TSV, CSV, texto de ancho fijo, JSON, SQLite, HTTP, HTML, .xls y .xlsx.
+$ visidata archivo.css (abre el css con la interfaz del comando)
+
+
 visitors
 Muestra estadisticas del sitio web local.
 # visitors -A /var/log/apache2/access.log -o html > report (Activar todas las opciones [-A] que guarde la salida en formato html [-o] y que base el informe en el archivo /var/log/apache2/access.log)
@@ -67850,9 +67860,26 @@ Editor que permite modificar el fichero /etc/sudoers en modo seguro. La diferenc
 # visudo -f archivo (Especificando un archivo alternativo al por defecto de /etc/sudoers)
 
 
+vit
+Interfaz de terminal a pantalla completa minimalista para Taskwarrior, con atajos de teclado al estilo de Vim.
+$ vit (pregunta si crear el archivo ~/.vit/config.ini y empieza la interfaz)
+
+
 viu
 Muestra imágenes en la terminal.
 $ viu Images/gnu.png
+
+
+vivid
+Generador para la variable de entorno LS_COLORS, la cual controla la salida coloreada de herramientas como ls, tree, fd, bfs, dust y muchas otras.
+$ vivid themes (muestra todos los temas disponibles)
+$ vivid preview dracula (muestra como se verá el tema dracula)
+$ vivid -m 8-bit preview molokai (lo muestra como se vera en 8-bits. Por defecto 24-bits)
+$ vivid generate dracula (generar una expresión LS_COLORS)
+Cuando se haya escogido un tema, colocar en .bashrc la linea:
+       export LS_COLORS="$(vivid generate dracula)"
+Y si se quiere de 8-bits modificarla con la siguiente:
+       export LS_COLORS="$(vivid -m 8-bit generate molokai)"
 
 
 vlc
