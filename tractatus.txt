@@ -26945,8 +26945,8 @@ $ ico -colors red -sleep 0.5 -bg yellow (poligono solo con aristas rojo y fondo 
 
 iconv
 Modificar la codificación de un archivo. Para saber la codificación de un archivo $ file --mime-encoding archivo.txt
-$ iconv -l   (Muestra todas las opciones posibles)
-$ iconv -f ISO85591 -t UTF8 viejo.txt -o nuevo.txt (Pasar viejo.txt de codificación ISO-8559-1 a UTF-8 en el nuevo.txt)
+$ iconv -l   (muestra todas las opciones posibles)
+$ iconv -f ISO-8859-1 -t UTF8 viejo.txt -o nuevo.txt (pasar viejo.txt de codificación ISO-8559-1 a UTF-8 en el nuevo.txt)
 
 
 icoutils
@@ -67358,6 +67358,69 @@ prog bash-it = {
 Nota.- Al ser un programa antiguo, no acepta https, solo http y ftp.
 
 
+vcsh
+Herramienta para gestionar varios repositorios Git cuyos archivos se encuentran en el mismo directorio, normalmente $HOME sin que interfieran entre sí. Al ejecutar los comandos, ha de seleccionarse el repositorio correspondiente para que las operaciones de Git afecten solo a él.
+El proceso es el siguiente:
+$ vcsh init gitconfig (crear el repositorio)
+$ vcsh gitconfig add .gitconfig (añadir el archivo ~/.gitconfig al repositorio pero continua estando en ~/.gitconfig)
+$ vcsh gitconfig commit -m "Añadir configuración de Git" (realizar el commit)
+Si se edita el archivo, se registran los cambios así:
+$ vcsh gitconfig status
+$ vcsh gitconfig add .gitconfig
+$ vcsh gitconfig commit -m "Actualizar configuración de Git"
+Añadir un nuevo repositorio independiente:
+$ vcsh init shell (crear el nuevo repositorio)
+$ vcsh shell add .bashrc .profile (añadir los archivos que correspondan al repositorio)
+$ vcsh shell commit -m "Añadir configuración del shell" (realizar el commit)
+Los archivos .gitconfig, .bashrc y .profile siguen en $HOME, pero `.gitconfig` pertenece al repositorio `gitconfig`, mientras que los archivos .bashrc y .profile pertenecen al repositorio shell.
+$ vcsh gitconfig status (consultar el estado de cada uno por separado)
+$ vcsh shell status
+Pueden lanzarse todos los comandos de git [ver] colocados despues del nombre del repositorio:
+$ vcsh gitconfig diff
+$ vcsh shell branch
+Permite tener varios repositorios en el mismo árbol de archivos sin que sus metadatos o su seguimiento de cambios se mezclen.
+
+
+vcstool
+Herramienta diseñada para trabajar de forma cómoda con múltiples repositorios de control de versiones a la vez. Permite ejecutar comandos por lotes en varios repositorios VCS distintos. En lugar de ejecutar el mismo comando en cada repo manualmente, vcs lo hace de forma recursiva y en paralelo. Actualmente, es compatible con Git, Mercurial [Hg], Subversion [SVN] o Bazaar [Bzr].
+$ vcs status --hide-empty (mostrar los repositorios que tienen cambios)
+$ vcs status src/paquete1 src/paquete2 (trabajar solo en ciertas rutas)
+$ vcs pull (actualizar todos los repositorios)
+$ vcs import --input https://ejemplo.com/repos.yaml (importar desde una URL)
+$ vcs import --force --input https://ejemplo.com/repos.yaml (importar desde una URL forzando la reclonación)
+$ vcs log --limit 3 (ver el log de los últimos commits)
+$ vcs custom --git --args status -sb (ejecutar un comando personalizado solo en repositorios Git)
+$ vcs custom --git --args log --oneline -n 5 (lo mismo)
+$ vcs validate < my.repos (valida un fichero .repos)
+$ vcs export --exact (guarda el hash exacto del commit en lugar de la rama)
+$ vcs export > workspace.repos (exportar la configuración actual de los repos)
+El fichero generado tiene este aspecto:
+$ nano workspace.repos
+repositories:
+  mi_paquete:
+    type: git
+    url: https://github.com/usuario/mi_paquete.git
+    version: main
+  otro_paquete:
+    type: git
+    url: git@github.com:otro/repo.git
+    version: 1.2.3
+$ mkdir mi_workspace && cd mi_workspace (clonar/restaurar un conjunto de repositorios)
+$ vcs import < workspace.repos
+
+
+vdesk
+Gestiona los escritorios virtuales, liberando de ello al gestor de ventanas y proporciona una interfaz sencilla para acceder a dichos escritorios. Está diseñado para su uso en gestores de ventanas ligeros que no incluyen esta funcionalidad de forma nativa.
+$ xwininfo -children -root (para conocer el window-id de las aplicaciones de cada escritorio)
+$ vdesk 3 0x03400007 (pasar la aplicación el el window-id especificado al escritorio virtual 3)
+$ vdesk 4 (pasar al escritorio virtual 4)
+$ vdesk 1 (volver al principal)
+1.-
+Consultar el ID de la ventana al hacer clic sobre ella y pasárselo a vdesk:
+$ WIN_ID=$(xwininfo | awk '/Window id:/ {print $4}')
+$ vdesk 2 "$WIN_ID"
+
+
 vdir
 Equivalente a ls -l.
 
@@ -67480,7 +67543,9 @@ Editor que permite modificar el fichero /etc/group en modo seguro. La diferencia
 
 
 vilistextum
-Convertir textos html a ascii
+Conversor de HTML a texto o ASCII, pequeño y rápido, diseñado específicamente para obtener el mejor resultado posible a partir de código HTML incorrecto. Es bastante tolerante a errores y maneja bien el HTML mal formado o con peculiaridades. Además, permite optimizar el contenido para la lectura en libros electrónicos, reducir múltiples líneas en blanco y convertir los enlaces en notas a pie de página.
+$ git clone https://github.com/bhaak/vilistextum.git (clonar del repositorio de github ya que el de debian no está compilado con soporte para multibyte [-x -u -y])
+$ vilistextum -c -y utf-8 archivo.html salida.txt (convertir el html a txt con codificación utf-8)
 $ vilistextum -m -n archivo.html archivo.txt (sin mostrar caracteres estraños ni imagenes)
 
 
