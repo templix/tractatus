@@ -49141,6 +49141,23 @@ $ rst2pdf documento.rst -o documento.pdf (convertir archivo ret a PDF)
 $ rst2html documento.rst documento.html (generará un archivo documento.html de un rst que se puede abrir en un navegador)
 
 
+python3-nvchecker
+[new version checker]. Biblioteca de Python para comprobar si se ha publicado una nueva versión de un determinado software. Incluye los ejecutables nvchecker, nvchecker-ini2toml, nvchecker-notify, nvcmp y nvtake. Crear el archivo de configuración para el ejemplo solo con el comando bash-it:
+$ nano ~/.config/nvchecker/config.toml
+       [__config__]
+       oldver = "oldver.json"
+       newver = "newver.json"
+       [bash-it]
+       source = "github"
+       github = "Bash-it/bash-it"
+       use_max_tag = true
+Nota.- "use_max_tag = true" indica que busque en los tags de GitHub en lugar de en Releases.
+$ echo '{}' > .config/nvchecker/oldver.json (inicializar el archivo de versiones antiguas)
+$ nvchecker -c .config/nvchecker/config.toml (comprobar versiones en internet, si encuentra de nuevas genera newver.json)
+$ nvcmp -c .config/nvchecker/config.toml (ver qué ha cambiado)
+$ nvtake -c .config/nvchecker/config.toml bash-it (aceptar la versión y marcarla como actual en oldver.json)
+
+
 pyupgrade
 Herramienta para actualizar automáticamente la sintaxis de Python 3 a versiones más recientes
 $ pyupgrade --exit-zero-even-if-changed (sin salida incluso si se ha modificado)
@@ -67316,6 +67333,29 @@ $ vcdxminfo -i /dev/sr0 (lo mismo)
 $ vcdxrip --bin-file ../mivcd.bin (extrae pistas MPEG, segmentos y el XML de descripción desde imagen)
 $ vcdxrip -i /dev/sr0 (lo mismo desde el disco)
 $ cdxa2mpeg AVSEQ01.DAT video.mpg (convierte los .DAT de un VCD copiados tal cual, con cabecera RIFF/CDXA a MPEG normal)
+
+
+vcheck
+Utilidad para comprobar y descargar la versión más reciente de un programa. Se trata de una herramienta que permite buscar las versiones más recientes de programas en ubicaciones HTTP y FTP, a partir de una lista de URL y expresiones regulares al estilo Perl, con la opción de descargarlos automáticamente.
+$ vcheck (revisa todos los programas de la lista y aplica las reglas de descarga definidas en el archivo)
+$ vcheck -v -d (modo veboso y forzar la descarga de todo lo nuevo)
+$ vcheck -n (busca actualizaciones pero no descarga ningún archivo ni actualiza la base de datos de versiones registradas)
+$ vcheck -m bash-it (comprobar un programa específico)
+$ vcheck -d bash-it (descargar el programa)
+$ vcheck -l (enumera los programas y sus últimas versiones conocidas que han sido descargadas)
+$ vcheck --syntax 2>/dev/null (comprobar sintaxis del archivo de configuración ~/.vcheck
+1.-
+Crear el archivo de configuración. Su estructura se divide en una sección global [config] y un bloque prog por cada programa a monitorizar. Un ejemplo:
+$ nano ~/.vcheck
+config = {
+  dldefaultno
+}
+prog bash-it = {
+  regex   = releases/tag/v?(__VER__)
+  url     = http://github.com/Bash-it/bash-it/tags
+  version = 2.7
+}
+Nota.- Al ser un programa antiguo, no acepta https, solo http y ftp.
 
 
 vdir
