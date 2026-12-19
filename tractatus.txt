@@ -42420,6 +42420,12 @@ $ printf "subjectAltName=DNS:localhost,IP:127.0.0.1" > san.ext (primer paso para
 $ openssl x509 -req -in server.csr -CA rootCA.pem -CAkey rootCA-key.pem -CAcreateserial -out server.pem -days 90 -extfile san.ext (firmar con la CA)
 
 
+openstack-debian-images
+Herramienta para crear imágenes destinadas a utilizarse con el conjunto de software de nube IaaS OpenStack. Emplea únicamente herramientas disponibles dentro de Debian.
+# build-openstack-debian-image --release bookworm (crear el archivo debian-bookworm-12-2026.12.19-15.07-amd64.raw)
+# qemu-system-x86_64 -drive file=debian-bookworm-12-2026.12.19-15.07-amd64.raw,format=raw -m 1024 (arrancar la imagen con qemu)
+
+
 opensysusers
 utiliza los archivos del directorio sysusers.d para crear usuarios y grupos del sistema, y​para añadir usuarios a grupos, durante la instalación del paquete o el arranque. Esta herramienta solo puede utilizarse para asignar usuarios y grupos del sistema; no es útil para crear usuarios y grupos no pertenecientes al sistema es decir, no sirve para cuentas humanas porque escribe directamente en /etc/passwd y /etc/group, sin soporte para NIS, LDAP o directorios home. Los usuarios humanos tienen UID ≥ 1000, directorio home, shell interactiva y gestión con useradd. Los usuarios sistema tienen UID < 1000, sin home, shell /bin/false o /usr/sbin/nologin y solo existen para que un servicio tenga identidad y permisos.
 Un ejemplo orientativo: Crear usuario para nginx
@@ -67900,6 +67906,50 @@ $ vlock -a (bloquear todas las consolas. Si se está en una virtual bloquea toda
 Para desbloquearla, pulsar “enter” y la contraseña del usuario que la ha bloqueado.
 
 
+vmdb2
+[qemu-utils]. Herramienta para crear imágenes de disco para máquinas virtuales y hardware real, incluyendo particionado, un cargador de arranque y una instalación de Debian. Una muestra de archivo de configuración .vmdb para la creación de una imagen del sistema operativo debian:
+$ nano debian-bios.vmdb
+steps:
+  - mkimg: "{{ output }}"
+    size: 5G
+  - mklabel: msdos
+    device: "{{ output }}"
+  - mkpart: primary
+    device: "{{ output }}"
+    start: 1M
+    end: 100%
+    tag: rootfs
+  - kpartx: "{{ output }}"
+  - mkfs: ext4
+    partition: rootfs
+    label: rootfs
+  - mount: rootfs
+  - debootstrap: bookworm
+    mirror: http://deb.debian.org/debian
+    components:
+      - main
+      - contrib
+    target: rootfs
+  - apt: install
+    packages:
+      - linux-image-amd64
+      - grub2-common
+      - grub-pc-bin
+    tag: rootfs
+  - grub: bios
+    tag: rootfs
+$ sudo vmdb2 debian-bios.vmdb --output deb.img --log log_img 2> salida.txt (generar la imagen y guardar errores en salida.txt y logs en log_img)
+Proceso para montar la imagen:
+$ sudo losetup -f --show deb.img
+$ sudo kpartx -av /dev/loop1
+$ sudo mount /dev/mapper/loop1p1 /mnt
+Desmontar:
+$ sudo umount /mnt
+$ sudo kpartx -d /dev/loop0
+$ sudo losetup -d /dev/loop0
+$ sudo qemu-system-x86_64 -drive file=deb.img,format=raw -m 1024 -nographic (comprobar la imagen)
+
+
 vmkfstools
 Modificar por duplicidad [msg.disk.duplicateUUID:Virtual disks] o asignar por ausencia [disk does not have a UUID] un nuevo UUID a un disco VMDK.
 # vmkfstools -J getuuid virtual01.vmdk (Asignar nuevo UUID)
@@ -67974,8 +68024,11 @@ $ vnstati -h -c 15 -o vnstat2.png (por horas [h] y actualizando si han pasado 15
 
 
 vobcopy
-Ripear dvds.
-$ vobcopy -i /dev/dvdrom -o /home/usuario/musica
+[libdvd-pkg]. Herramienta para copiar archivos VOB de un DVD al disco duro. Copia los archivos .vob de un DVD al disco duro y los combina en uno o varios archivos, utilizando un nombre extraído del propio DVD. Verifica que haya suficiente espacio libre en la unidad de destino y compara el tamaño de los archivos copiados con el tamaño original en el DVD, por si hubiera surgido algún problema. También permite realizar una copia completa del contenido de la película en el DVD, así como copiar archivos específicos seleccionados.
+$ vobcopy -I -i /dev/sr0 (infоrmación del DVD)
+$ vobcopy -n 3 -i /dev/sr0 -o ~/Videos/extras_dvd (copiar el título específico 3 cuyo número lo mostró el comando anterior)
+$ vobcopy -m -i /dev/sr0 -o ~/Videos/copia_dvd (сrear una carреta соn el nombrе del DVD dentro dе ~/Videos/copia_dvd соn tοdos lοѕ аrсhivos .vob,︎ .ifo y .bup desencriptados)
+$ vobcopy -l -i /dev/sr0 -o ~/Videos (fusiοnаrá tοdоs los .vob del título principal en un solo archivo .vob de gran tamaño en la carpeta de Videos)
 
 
 vol_id
