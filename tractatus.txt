@@ -68232,6 +68232,57 @@ $ w_scan_cpp -ft -c ES --output-mplayer > ~/channels.conf (los canales en format
 $ mplayer "dvb://NombreDelCanal" (reproducir un canal específico con mplayer)
 
 
+w2do
+Gestor de tareas escrito en Perl. Valores de fecha posibles para -d: anytime [en cualquier momento], today [hoy], yesterday [ayer], tomorrow [mañana], month [mes], year [año] o fecha exacta en formato YYYY-MM-DD.
+$ w2do -a "Terminar informe" -g trabajo -d today -p 1 (añadir tarea al grupo "trabajo" para hoy y con la máxima prioridad [De 1 a 5, la más baja])
+$ w2do -a "Comprar leche" (añadir una tarea con valores por defecto: grupo: general, fecha: anytime, prioridad: 3)
+$ w2do -a "Llamar al dentista" -g personal -d 2026-12-25 -p 2 (añadir una tarea al grupo "general" y especificando la fecha)
+$ w2do (lista todas las tareas y sus ID)
+$ w2do -l -C (lo mismo y con colores)
+$ w2do -g trabajo (solo el grupo "trabajo")
+$ w2do -d today (solo las de hoy)
+$ w2do -p 1 (solo prioridad 1, la más alta)
+$ w2do -u (solo las no terminadas)
+$ w2do -f (solo las terminadas)
+$ w2do -c 3 -t "Nuevo motivo de la tarea" (cambiar el motivo de la tarea ID número 3)
+$ w2do -c 1 -d today -t "motivo de la tarea" -p 4 (cambiar la tarea para hoy, el motivo y la prioridad [4] de la que tiene el ID 1)
+$ w2do -c 3 -f (marcar como terminada la tarea ID 3)
+$ w2do -c 3 -u (marcar como no terminada la tarea ID 3)
+$ w2do -c 2 -g personal (cambiar de grupo la tarea ID 2)
+$ w2do -r 5 (eliminar la tarea con ID 5)
+$ w2do --remove-group trabajo (eliminar todo el grupo "trabajo")
+$ w2do --purge-all (eliminar solo las tareas terminadas)
+$ w2do --remove-old (eliminar las que ya pasaron de fecha)
+$ w2do --stats (stadísticas detalladas)
+$ w2do --groups (lista de grupos existentes)
+$ w2do --undo (deshacer la última acción)
+$ w2do -s ~/tareas-proyecto.txt -a "Revisar código" (usar otro archivo de tareas. El archivo lo crea el comando mismo)
+$ w2do -s ~/tareas-proyecto.txt (ver las tareas de la otra lista de tareas)
+$ w2html > tareas.html (exportar a .html)
+$ w2text > tareas.txt (exportar a .txt)
+Si se quiere aumentar el ancho de la linea a 90 espacios, que por defecto son 75, para que la descripción de la tarea tenga más espacio:
+$ nano ~/.bashrc
+       export W2DO_WIDTH='90'
+
+
+w3c-linkchecker
+Herramienta para verificar que los enlaces de una página web sigan siendo válidos comprobando que no haya links definidos dos veces y que todos los enlaces sean accesibles.
+$ checklink -H -r -s -b --exclude '^https?://(?!localhost)' http://localhost/viajes/ http://localhost/apuntes/ http://localhost/varios/ > /tmp/checklink.html && xdg-open /tmp/checklink.html
+$ checklink -H -r -s -b https://web.com > /tmp/web.html && xdg-open /tmp/web.html (verificar los enlaces de una URL)
+-H --> La salida en html.
+-r --> Entra en todas las subpáginas dentro de cada una de las 3 carpetas: viajes, apuntes y varios .
+-s --> Muestra un resumen limpio al final del proceso.
+-b --> Oculta todas las redirecciones [301, 302, etc.] y muestra únicamente los enlaces rotos [404, 403, 500, links inexistentes, etc.].
+--exclude '^https?://(?!localhost)' --> Ignora cualquier enlace que empiece por http:// o https:// y no vaya seguido de localhost para evitar salir a internet a comprobar páginas externas.
+/tmp/checklink.html --> Archivo donde se guardará.
+xdg-open --> Y abrirlo con el navegador predeterminado.
+1.-
+Para que el comando funcione en localhost.
+# nano /etc/w3c/checklink.conf
+y modificar la linea para dejarla:
+  	Allow_Private_IPs = 1
+
+
 w3m
 Navegador
 $ w3m -v URL (Para visualizar las url con imágenes en las tty)
@@ -68253,6 +68304,11 @@ Algunos atajos:
     v (Alterna entre vista normal y codigo fuente)
     R (Recargar	la página)
     s (Abrir historial reciente)
+
+
+wafw00f
+Herramienta que identifica y caracteriza productos de tipo cortafuegos de aplicaciones web [Web Application Firewall - WAF]. Envía una solicitud HTTP "normal" y analiza la respuesta; esto permite identificar diversas soluciones WAF, si lo anterior no da resultado, envía una serie de solicitudes HTTP, potencialmente maliciosas y emplea una lógica sencilla para deducir de qué WAF se trata y si esto tampoco tiene éxito, analiza las respuestas obtenidas anteriormente y utiliza otro algoritmo sencillo para determinar si un WAF o una solución de seguridad está respondiendo activamente a los ataques. Un WAF protege aplicaciones web filtrando, supervisando y bloqueando cualquier tráfico HTTP/S malicioso dirigido a la aplicación web, e impide que salgan de ella datos no autorizados.
+$ wafa00f -a -r -f txt -o salida.txt -l URL (no detener el análisis tras encontrar el primero, no seguir las redirecciones, guardar salida en formato texto y enumerar todos los WAF que es capaz de detectar y la URL objetivo)
 
 
 wait
