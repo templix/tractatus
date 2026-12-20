@@ -68106,6 +68106,47 @@ $ vterm-ctrl title linux (poner título a la terminal)
 $ vterm-ctrl reset (limpiar la terminal)
 
 
+vtgamma
+[libgraphics-colorobject-perl]. Permite ajustar la corrección gamma de los colores que se muestran en la consola TTY. Su utilidad principal es mejorar la visibilidad de determinados colores, especialmente el azul oscuro, que en algunos monitores puede resultar demasiado apagado y difícil de distinguir sobre un fondo negro. Por ejemplo, si se trabaja en una consola TTY, accesible mediante Ctrl + Alt + F2, F3, etc. y se utiliza texto azul oscuro, se puede conseguir que ese azul sea más luminoso y legible sin necesidad de cambiar el color de toda la interfaz.
+$ vtgamma 1.2 (aplica una corrección gamma de 1.2 a los tres canales de color. Predeterminado 1.0)
+$ vtgamma 1.0 1.0 1.5 (solo modificar el azul, rojo y verde sin corrección)
+$ vtgamma 1.0 1.0 2.0 (aplica una corrección más intensa al canal azul)
+$ vtgamma 1.2 1.2 1.0 (modifica los canales rojo y verde, pero deja el azul sin cambios)
+$ vtgamma vga (selecciona la paleta VGA predeterminada)
+$ vtgamma gruvbox (sedelecciona Gruvbox)
+$ vtgamma monokai (selecciona Monokai)
+$ vtgamma gruvbox 1.2 (combinar selección de paleta y corrección gamma)
+$ vtgamma -r vga (negro sobre fondo blanco)
+$ vtgamma vga (para volver a la normalidad)
+$ vtgamma -e 1.3 (genera las secuencias de escape correspondientes a una corrección gamma de 1.3)
+$ vtgamma -p 1.7 1.7 1.7 (aplica la corrección de manera permanente hasta reiniciar el equipo)
+1.-
+Hacer que el ajuste escogido se mantenga en los reinicios
+$ nano ~/.bashrc
+Añadir la línea:
+       PROMPT_COMMAND='vtgamma 1.2 1.2 1.5'
+
+
+vtgrab
+Utilidad para monitorizar la pantalla de otra máquina. Solo funciona para consolas de texto. Incluye las herramientas rvc, rvcd y twiglet
+Archivo de configuración
+# nano /etc/vtgrab.conf
+username monitor
+password XXXXX
+# rvcd (arrancar el demonio. Escucha en 0.0.0.0:9999)
+# rvcd -n (ejecutarse en primer plano, no como demonio, para probar)
+# rvcd -p 4567 (personalizar el puerto de escucha)
+# rvcd -m 0600 (restrinje el socket /dev/rvc a root)
+# rvc -u monitor:XXXXX 192.168.1.10 (el cliente se conecta a la consola especificando usuario y contraseña)
+# rvc 192.168.1.10 (lo pide por pantalla)
+# rvc -u monitor 192.168.1.10:4567 (lo mismo pero por un puerto específico)
+Atajos interactivos una vez conectado: Ctrl-L alterna el ajuste automático de línea; Ctrl-@ entra en modo control y cuando se vuelve a pulsar Ctrl-@ sale del modo control. En modo control, Ctrl-D alterna información de depuración, Ctrl-S/Ctrl-Q suspenden/reanudan la conexión y Ctrl-X desconecta.
+# twiglet (muestra en la terminal lo que hay en la consola local)
+# twiglet -n /dev/vcsa2 (vuelca la consola 2 sin limpiar la pantalla)
+# ssh servidor twiglet (vigilar remotamente una máquina SIN rvcd, con solo acceso ssh y se verá lo que hay en su consola)
+Nota.- Si la máquina remota está en el escritorio gráfico, vtgrab no podrá mostrárla.
+
+
 vtmc
 Realiza una presentación de alta calidad. Descarga: <https://github.com/jclulow/vtmc>
 $ vtmc show DIR (mostrar las diapositicas del directorio DIR)
@@ -68165,8 +68206,25 @@ Ver que estan haciendo los usuarios conectados (ESER) y desde qué teminal (TTY)
 # w
 
 
+w-scan
+Busca canales DVB-S/S2, DVB-T, DVB-C y ATSC, y genera un archivo channels.conf que puede ser utilizado directamente por el programa Linux Video Disc Recorder [VDR]. También permite exportar los canales en un formato compatible con las herramientas czap/tzap, incluidas en linuxtv-dvb-zap, así como con aplicaciones como xine, totem, kaffeine o me-tv.
+$ ls /lib/firmware | grep dvb
+$ w_scan -c? (lista de código de paises, especificarlo es argumento obligatorio para la búsqueda de canales ATSC, por cable o terrestres)
+$ w_scan -s? (lista de canales por satelite)
+$ w_scan -f t -c ES -t 3 > canales.conf (TDT en España, formato VDR y tiempo de espera lento [3] para la sintonización [1 rápido, el predeterminado y 2 medio])
+-f a = ATSC
+-f c = DVB-C,
+-f s = DVB-S/S2
+-f t = DVB-T y ISDB-T. Por defecto
+$ w_scan -f t -c ES -E 0 -X > channels.conf (solo canales en abierto [-E 0] y generar salida zap/czap/xine en lugar de un archivo channels.conf de VDR [-X])
+$ w_scan -f c -c ES > canales-cable.conf (sintonización de canales por cable)
+$ w_scan -f s -s S19E2 > astra.conf (por satélite)
+$ w_scan -a 1 -f t -c ES > canales.conf (con un segundo adaptador DVB)
+$ w_scan -f t -c ES > canales.conf 2> scan.log (guardando el progreso en un log)
+
+
 w-scan-cpp
-Herramienta utilizada para escanear y detectar canales de televisión digital basado en VDR [Video Disk Recorder] y sucesor de w_scan.
+Herramienta utilizada para escanear y detectar canales de televisión digital basado en VDR [Video Disk Recorder] y sucesor de w_scan con los comandoos parecidos.
 $ w_scan_cpp -c? (lista completa de códigos de país)
 $ w_scan_cpp -ft -c ES > channels.conf (escaneo de televisión digital terrestre [DVB-T/T2] en España. -fc [DVB-C - cable digital] y -fs [DVB-S/S2 satélite digital])
 $ w_scan_cpp -ft -c ES --output-VLC > canales.xspf (generar una lista de canales en formato compatible con VLC [XSPF])
