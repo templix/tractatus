@@ -58195,7 +58195,7 @@ $ sox archivo.mp3 (Obtener información)
 $ sox archivo.mp3 rapido.wav speed 2.0 (Crear un audio a doble velocidad)
 $ sox file.mp3 file2.mp3 trim 0 5 (corta los primeros 5 segundos de file.mp3 y los guarda en file2.mp3)
 $ sox file.mp3 file.wav (pasar de mp3a wav)
-$ sox 2.wav 3.wav speed 0.5 (3.wav irá a la mitad de velocitad que 2.wav)
+$ sox 2.wav 3.wav speed 0.5 (3.wav irá a la mitad de velocidad que 2.wav)
 
 
 spacedream
@@ -68463,6 +68463,24 @@ Lista de algunos comandos útiles:
 	tags - Mostrar lista de todas las etiquetas.
 
 
+wav2cdr
+convierte archivos de sonido WAV a un formato adecuado para CD-ROM y permite realizar algunas funciones extras.
+$ wav2cdr archivo.mp3 archivo.cdr
+$ wav2cdr --silencecuts archivo.wav (mostrar los silencios entre pistas)
+$ wav2cdr --start 30 --end 90 archivo.wav fragmento.cdr (seleccionar un fragmento)
+
+
+wavcli
+[wavbreaker]. Herramienta para tomar un archivo WAV y dividirlo en varios archivos WAV. Realiza un corte preciso en el punto adecuado para permitir la grabación de los archivos en un CD de audio sin silencios entre las pistas.
+$ wavcli info archivo.wav (muestra información)
+$ wavcli analyze archivo.wav (Abrir, analizar y previsualizar un archivo de audio)
+$ wavcli gen (genera varios ejemplos de archivos wev)
+$ wavcli list cortes.cue (Comprobar que wavcli lee bien las marcas)
+$ mkdir pistas_divididas (crear una carpeta de destino)
+$ wavcli split archivo.wav cortes.cue pistas_divididas/ (ejecutar el corte)
+$ wavcli merge pistas_divididas/* juntas.wav (juntar los cortes)
+
+
 wave
 Terminal de código abierto que integra vistas previas de archivos, edición de archivos, inteligencia artificial, navegación web y organización del espacio de trabajo.
 $ waveterm
@@ -68497,6 +68515,29 @@ $ wsh web open google.com (abrir una página web)
 wavemon
 Permite observar los niveles de señal y ruido, paquetes estadísticas, configuración del dispositivo y parámetros de red de su hardware de red inalámbrica.
 $ wavemon (abre el monitoreo)
+
+
+waveterm
+Terminal de código abierto, nativa para IA y diseñada para flujos de trabajo fluidos.
+$ waveterm (abrir la terminal)
+En su interior el comando principal es wsh:
+wsh view . (equivalente a un ls)
+wsh viev archivo.txt (ver un archivo del presente directorio)
+wsh view -m archivo.txt (ver un texto con panel ampliado)
+wsh view -m gnu.png (ver una imagen con panel ampliado)
+wsh edit -m bin/versio.sh (abrir un script con panel ampliado)
+wsh web open https://github.com (abrir una web dentro del panel)
+wsh run -m -- htop (abrir un comando en un nuevo bloque maximizado)
+wsh ai -m "como se usa el comando ip en linux" (realizar una consulta a la ai)
+wsh ssh user@servidor (conexión ssh)
+Algunos atajos
+Alt+T --> nueva pestaña
+Alt+Shift+A --> mostrar/ocultar el panel de IA
+Ctrl-Shift-0 --> ir al panel 0
+Ctrl-Shift-1 --> ir al pamel 1
+ALT-flecha arriba-W --> cerrar un panel
+Alt-W --> cerrar un bloque
+Ctrl+Q --> cerrar la terminal
 
 
 wc
