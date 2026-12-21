@@ -68319,9 +68319,11 @@ $ wait %2  (Indicando el número de proceso)
 
 
 wait-for-it
-Script de bash que esperará la disponibilidad de un host y un puerto TCP.
-$ wait-for-it www.google.com:80 --echo "google está activo"
-$ wait-for-it -t 1 www.google.com:80 --echo "google está activo" (activo después de 1 segundo)
+Script escrito íntegramente en Bash que espera a que un host y un puerto TCP estén disponibles.
+$ wait-for-it localhost:22 -t 5 (espera 5 segundos a que esté disponible y se cierra)
+$ wait-for-it localhost:22 -t 0 (espera sin límite de tiempo)
+$ wait-for-it URL:80 -s -- ip a (ejecutar el subcomando solo si la prueba tiene éxito)
+$ wait-for-it www.google.com:80 -t 1 -s  -- echo "google está activo"
 
 
 wajig
@@ -68397,8 +68399,8 @@ Nota.- el parámetro "v" puede ser: 0: quiet (default), 1: imprimir cada url y 2
 
 
 wapua
-Navegador que muestra el código WML de la páginas visitadas.
-$ wapua lapipaplena.org
+Navegador web diseñado para visualizar páginas WAP [Wireless Application Protocol] escritas en WML [Wireless Markup Language versiones 1.1 y 1.2]. Navegar por WAP era la manera con la que los teléfonos moviles antiguos accedian a contenidos de internet como noticias, correo, el tiempo o juegos cuando las pantallas eran pequeñas, la memoria limitada i las conexiones lentas. Es un estandar obsoleto sustituido por la web movil estandar con HTML, HTTP y conexiones rápidas.
+$ wapua google.es
 
 
 wash
