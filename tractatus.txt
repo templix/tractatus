@@ -68606,6 +68606,11 @@ opciones:
 -L (la longitud de la línea más larga del texto)
 
 
+wcalc
+Calculadora muy potente. Incluye funciones estándar como sin, asin y sinh, operando tanto en radianes como en grados, numerosas constantes predefinidas; pi, e, c, etc, soporte para el uso de variables y variables "activas", historial de comandos, entrada y salida en formatos hexadecimal, octal y binario, conversión de unidades, comentarios integrados y un campo de entrada de expresiones ampliable. Evalúa las expresiones siguiendo el orden estándar de las operaciones.
+$ wcalc (entrar en la interfaz)
+
+
 wcatalan
 Paquete que proporciona el fichero /usr/share/dict/catala que contiene una lista alfabética de palabras catalanas.
 
@@ -68620,6 +68625,11 @@ wdctl
 
 wcd
 Programa para cambiar de directorios rápidamente. Solo se precisa escribir una parte de un nombre de directorio y wcd saltarán a él. De manera predeterminada, wcd busca un directorio con un nombre que comienza con lo que se ha escrito. El uso de comodines también es totalmente compatible.
+$ wcd.exec -g (explorador interactivo de la estructura de directorios)
+$ wcd.exec *os (muestra los directorios que acaban en "os")
+$ wcd.exec *deo* (muestra los directorios que contienen "deo" en cualquier parte del nombre)
+$ wcd.exec [a-c]* (muestra cualquier nombre de directorio que comience por "a", "b" o "c")
+$ wcd.exec 1t*/M* (mostrar directorios que comiencen por "1t" y en el subdirectorio por "M")
 
 
 wdel
@@ -68630,6 +68640,14 @@ wdiff
 Compara dos archivos, encontrando qué palabras se han eliminado o agregado al primero para crear el segundo. wdiff es particularmente útil cuando dos textos difieren solo por unas pocas palabras y se han rellenado párrafos.
 $ wdiff texto.txt texto2.txt (forma básica)
 $ wdiff -3 texto.txt texto2.txt (sólo mostrando la diferencias)
+
+
+wdq
+Utilidad para el Wikidata Query Service [https://query.wikidata.org/] un servicio público de consultas SPARQL de Wikidata que permite buscar, filtrar, visualizar y descargar datos estructurados sin tener que abrir el navegador.
+$ wdq search -g es "Olot" (buscar un ítem indicando idioma)
+$ wdq psearch -g es "población" (buscar una propiedad)
+$ wdq -n '?c wdt:P361 wd:Q544' (validar y expandir la consulta sin ejecutarla)
+$ wdq --format csv 'SELECT ?item ?itemLabel WHERE { ?item wdt:P31 wd:Q515; wdt:P17 wd:Q29. SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". } } LIMIT 50' > municipios.csv (buscar 50 poblaciones y guardar las URL en un fichero)
 
 
 weather
