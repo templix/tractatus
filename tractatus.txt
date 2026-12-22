@@ -68540,6 +68540,61 @@ Alt-W --> cerrar un bloque
 Ctrl+Q --> cerrar la terminal
 
 
+wavpack
+Formato de compresión de audio que ofrece compresión sin pérdida, compresión con pérdida de alta calidad y un modo de compresión híbrido que permite tener a la vez un archivo “con pérdida” pequeño y la información necesaria para reconstruir el original perfecto. Incluye wvgain, wvtag y wvunpack.
+$ wavpack -q archivo.wav (crea archivo.wv con calidad idéntica al original en modo silencioso)
+$ wavpack -h archivo.wav (archivo.wv sin pérdida con alta comprensión [la máxima comprensión -hh])
+$ wvunpack archivo.wv (descomprimir un .wv a .wav)
+$ wvunpack archivo.wv -o salida.wav (con salida especificda)
+$ wavpack -hh -m *.wav (convertir un CD ripeado a WavPack sin pérdida calculando y almacenando la firma MD5 de los datos de audio sin procesar para verificar integridad)
+$ wvunpack -ss archivo.wv (ver información del archivo)
+$ wavpack -b320 archivo.wav (compresión lossy simple definiendo el bitrate objetivo)
+$ wavpack -b4 archivo.wav (compresión lossy usando bits por muestra. ~4 bits por muestra por canal; cuanto mayor el valor, mejor calidad y más tamaño)
+$ wavpack -b320 -h -c archivo.wav (crea un archivo híbrido por pantalla, especificar el tamaño de bloque en muestras, de alta calida [h] y con archivo de corrección .wvc [c])
+$ wavpack -b320 -h -cc archivo.wav (forzar la creación de un archivo de corrección)
+Nota.- Si archivo.wv y archivo.wvc están juntos, WavPack y reproductores que lo soporten usarán ambos para obtener audio sin pérdida. Si no está el .wvc, el resultado será la versión con pérdida.
+
+
+wavtool-pl
+Utilidad diseñada originalmente como reemplazo de código abierto de wavtool.exe, el motor de ensamblaje de voz del sintetizador UTAU y editores como Cadencii que añade fragmentos de audio uno tras otro aplicando envolventes de volumen y solapamientos [crossfades]. Por ello, exige pasarle una cadena estricta de 15 parámetros posicionales. Según la página del manual de wavtool-pl, la estructura obligatoria es la siguiente:
+$ wavtool-pl {outfile} {infile} {offset} {length} {p1} {p2} {p3} {v1} {v2} {v3} {v4} {ovr} {p4} {p5} {v5}
+Significado de los parámetros
+outfile --> Archivo WAV de destino. Si no existe, se crea; si ya existe, el nuevo audio se añade al final.
+infile --> Archivo WAV de origen que se va a añadir.
+offset --> Desplazamiento inicial en milisegundos desde donde se empezará a leer infile.
+length --> Duración total en milisegundos del fragmento que se va a extraer.
+ovr --> Tiempo de solapamiento en milisegundos. Si es mayor que 0, el nuevo fragmento se mezcla suavemente encima del final del audio que ya estaba en outfile.
+p1 – p5 --> Puntos de control de la envolvente ADSR: Ataque, Decaimiento, Sostenimiento, Relajación. Los parámetros p definen puntos en el tiempo [ms].
+v1 – v5 --> los v definen el porcentaje de volumen de 0 a 100 o superior en cada punto.
+$ wavtool-pl resultado.wav parte1.wav 0 1000 0 0 0 100 100 100 100 0 0 0 100 (unir dos archivos [parte1.wav] en un archivo resultado.wav manteniendo su volumen original al 100%. Añade los primeros 1000 ms [1 segundo] de parte1.wav desde el inicio [offset 0])
+$ wavtool-pl resultado.wav parte2.wav 0 1500 0 0 0 100 100 100 100 0 0 0 100 (parte2.wav. Añade 1500 ms de parte2.wav justo detrás del anterior [overlap = 0])
+$ wavtool-pl voz_final.wav silaba_ka.wav 50 800 80 100 80 0 100 100 0 80 0 0 0 (recortar un fragmento saltándo los primeros 50 ms de silencio inicial, y mezclar 80 ms sobre el final del archivo anterior suavizando la entrada y la salida [offset=50, length=800, p1=80, p2=100, p3=80, v1=0, v2=100, v3=100, v4=0, ovr=80]
+
+
+waybar
+Barra para Wayland altamente personalizable, diseñada para Sway y compositores basados en Wlroots. Incluye applets que muestran información sobre Sway [espacios de trabajo, modo de asignación de teclas, nombre de la ventana activa], hora local, estado de la batería, red, PulseAudio, memoria, carga promedio de la CPU y scripts personalizados.
+
+
+waymore
+Herramienta diseñada para extraer información completa a partir de archivos en línea de diversas fuentes, incluidas Wayback Machine, Common Crawl, Alien Vault OTX, URLScan y VirusTotal. El archivo de configuración en ~/.config/waymore/config.yml
+$ waymore -i gnu.org -mode U (obtener las URL de todas las fuentes para gnu.org y se guardan en el archivo ~/.config/waymore/results/gnu.org/waymore.txt)
+$ waymore -i gnu.org -f -xcc -xav -xus -xvt -l 200 -from 2024 (Obtener todas las URL de Wayback para gnu.org y guarda las primeras 200 respuestas encontradas a partir del año 2024)
+$ waymore -i gnu.org --check-only (comprobar cuántas solicitudes se realizarán y cuánto tiempo podría tardar waymore al analizar un dominio específico)
+
+
+wbox
+Herramienta de pruebas HTTP y servidor HTTP que no requiere configuración. Puede utilizarse para llevar a cabo diversas tareas, entre ellas: Medir el tiempo necesario para generar contenido en la aplicación web, someter a servidores y aplicaciones web a pruebas de estrés, probar la configuración de dominios virtuales, verificar que las redirecciones funcionen correctamente y emitan el código HTTP adecuado, comprobar si la compresión HTTP está activa y si, efectivamente, acelera la entrega de páginas y utilizarla como servidor HTTP sin necesidad de configuración para compartir archivos.
+$ wbox servermode webroot ~/Docs (servir el directorio ~/Docs, por defecto en localhost:8081)
+$ wbox http://localhost clients 4 (genera 4 procesos concurrentes para enviar solicitudes, por defecto al puesto 80)
+$ wbox http://localhost:3000 clients 10 (general 10 procesos concurentes para enviar solicitudes al puesto 3000)
+$ wbox http://localhost:3000 clients 10 wait 0 (lo mismo eliminando el intervalo de 1 segundo entre solicitudes)
+$ wbox http://localhost:3000 timesplit 1 (descompone el tiempo de solicitud HTTP en segmentos: tiempo de conexión, de espera de la primera respuesta, tiempo de descarga del cuerpo, etc)
+$ wbox http://localhost:3000 close (Forzar la desconexión después de recibir solo unos pocos bytes para probar velocidad de respuesta sin importar el contenido)
+$ wbox 127.0.0.1 host ejemplo.com (permite probar la configuración de dominios virtuales antes de que se propague el DNS)
+$ wbox http://localhost:3000 cookie sesion abc123 referer http://localhost:3000/login (prueba de interfaces que requieren autenticación o verificación de fuente)
+$ wbox http://localhost:3000 dump timesplit 1 > /tmp/respuesta.txt (redirigir salida a un archivo, obteniendo el cuerpo completo de la respuesta y la distribución temporal de cada segmento)
+
+
 wc
 Cuenta caracteres, lineas, palabras...
 $ wc /etc/hosts /etc/fstab (Muestra lineas, palabras y caracteres de los dos archivos)
