@@ -68650,6 +68650,13 @@ $ wdq -n '?c wdt:P361 wd:Q544' (validar y expandir la consulta sin ejecutarla)
 $ wdq --format csv 'SELECT ?item ?itemLabel WHERE { ?item wdt:P31 wd:Q515; wdt:P17 wd:Q29. SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". } } LIMIT 50' > municipios.csv (buscar 50 poblaciones y guardar las URL en un fichero)
 
 
+wdq2wav
+Utilidad para convertir datos registrados por equipos de adquisición de datos de DATAQ Instruments [WinDAQ, extensión .wdq] en archivos de audio estándar .wav. Los registradores de datos [data loggers] de DATAQ suelen grabar múltiples señales analógicas simultáneamente (por ejemplo, voltaje, temperatura, presión o vibraciones). A veces, uno de esos canales se utiliza para conectar un micrófono y grabar notas de voz o comunicaciones de radio mientras se toman las mediciones. Como el archivo .wdq es un formato binario propietario con todos los canales mezclados, wdq2wav aísla uno de esos canales y lo transforma en un audio reproducible en cualquier ordenador.
+$ wdq2wav sesion.wdq 3 voz.wav
+$ wdq2wav -n -p -v sesion.wdq 1 dummy.wav (no guardar archivo, reproduce el audio y modo detallado para averiguar canal de voz)
+$ wdq2wav -z sesion.wdq 2 voz_amplificada.wav (escalar la señal al máximo volumen posible sin distorsión)
+
+
 weather
 [weather-util]. Estado del tiempo. Buscar el código de la ciudad en:
 http://www.nws.noaa.gov/tg/siteloc.shtml
