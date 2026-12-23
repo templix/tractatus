@@ -68657,6 +68657,13 @@ $ wdq2wav -n -p -v sesion.wdq 1 dummy.wav (no guardar archivo, reproduce el audi
 $ wdq2wav -z sesion.wdq 2 voz_amplificada.wav (escalar la señal al máximo volumen posible sin distorsión)
 
 
+weasyprint
+Generador de archivos PDF a partir de HTML.
+$ weasyprint entrada.html salida.pdf (forma básica)
+$ weasyprint -i archivo.html (información del html)
+$ weasyprint --custom-metadata --optimize-images entrada.html salida.pdf (incluir etiquetas meta HTML en los metadatos del PDF y optimiza el tamaño de las imágenes incrustadas)
+
+
 weather
 [weather-util]. Estado del tiempo. Buscar el código de la ciudad en:
 http://www.nws.noaa.gov/tg/siteloc.shtml
@@ -68690,6 +68697,14 @@ Y añadir:
 webcheck
 Revisa una URL, siguiendo sus enlaces y genera un informe index.html en el presente directorio.
 # webcheck URL
+
+
+webdeploy
+Utilidad ligera pensada para publicar archivos por FTP manteniendo la jerarquía de carpetas y evitando resubir lo que no ha cambiado.
+$ webdeploy --server=ftp.example.com --user=user@example.com --port=1234 --no-tls (subir archivos mediante una conexión FTP sin cifrar [--no-tls] a ftp.example.com, puerto 1234, con el usuario user@example.com)
+$ webdeploy --config config.conf --ftp-dry-run (comprobar qué archivos es necesario subir por haber cambiado utilizando la configuración del archivo config.conf)
+$ webdeploy --dry-run (ver qué archivos se subirían sin subirlos y  sin conextarse al servidor)
+$ webdeploy --ftp-dry-run (sí inicia sesión en el servidor FTP, compara fechas/tamaños y dice archivos locales nuevos o que han cambiado, pero sin transferir nada)
 
 
 webdruid
@@ -68801,8 +68816,32 @@ Comandos básicos (Comunes para aplicaciones relacionadas con chat irc):
 	/log on/off (Activa o desactiva la grabación de la conversación actual)
 
 
+wego
+muestra el pronóstico del tiempo para un periodo de 1 a 7 días mediante un atractivo formato de arte ASCII en la terminal. Presenta el rango de temperatura, tanto la registrada como la sensación térmica, la velocidad y dirección del viento, la visibilidad, así como la cantidad y probabilidad de precipitaciones. Para consultar los datos, es necesario contar con una clave de API, ya sea de OpenWeatherMap o de World Weather Online. Ejemplo de archivo de configuración en el caso de usar OpenWeatherMap:
+$ sed '/^#/d;/^$/d' ~/.wegorc
+      aat-coords=false
+      aat-monochrome=false
+      backend=openweathermap
+      days=3
+      frontend=ascii-art-table
+      jsn-no-indent=false
+      location=42.182,2.489
+      md-coords=false
+      owm-api-key=35fa6...b5767
+      owm-debug=false
+      owm-lang=es
+      units=metric
+$ wego (ejecutar la aplicación para saber los datos atmosféricos con los datos entrados en la configuración)
+
+
+welcome2l
+Programa que puede ejecutarse al iniciar sesión para mostrar un atractivo logotipo ANSI que aunque funciona en pantallas de mayor tamaño, el programa solo genera pantallas ANSI de 80 columnas.
+$ welcome2l (forma básica)
+$ welcome2L -msg "Debian GNU Linux" (mostrando un mensaje)
+
+
 wetboobs
-[weboob (Ver)]. Previsión del tiempo. Precisa activar el módulo weather (Ver weboob).
+Previsión del tiempo. Precisa activar el módulo weather.
 $ wetboobs (Entra en el prompt)
 wetboobs> cities girona (Muestra todas las opciones geograficas de "girona")
 wetboobs> current 1 (Muestra la previsión para el dia actual de la opción 1 del listado anterior)
