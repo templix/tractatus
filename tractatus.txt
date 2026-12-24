@@ -692,8 +692,42 @@ $ sudo nano /etc/aide/aide.conf
        !/dev
 
 
+aircrack-ng
+Programa para el descifrado de redes inalámbricas WEP y WPA/WPA2-PSK, así como en la preparación, limpieza y análisis de capturas de paquetes y capaz de recuperar claves WEP de 40, 104, 256 o 512 bits una vez que se han recopilado suficientes paquetes cifrados. Asimismo, permite atacar redes WPA1/2 mediante métodos avanzados o, simplemente, mediante fuerza bruta. Incluye los ejecutables airdecap-ng, airdecloak-ng, airolib-ng, besside-ng-crawler, buddy-ng, dcrack, ivstools, kstats, makeivs-ng, packetforge-ng y wpaclean.
+# aircrack-ng captura_wep.cap (descifrar una clave WEP)
+# aircrack-ng -w diccionario.txt -b 00:11:22:33:44:55 captura_wpa.cap (atacar un handshake WPA/WPA2, indicando el archivo de contraseñas [-w] y el BSSID del punto de acceso [-b])
+# airdecap-ng -e "NombreRed" -p "ClaveSecreta123" captura_cifrada.cap ((descifrar tráfico WPA2 conociendo la contraseña y el ESSID)
+# airdecloak-ng -i captura_con_ruido.cap --bssid 00:11:22:33:44:55 -o captura_limpia.cap ((filtrar paquetes falsos [cloaking] de un BSSID concreto)
+# wpaclean salida_limpia.cap entrada_pesada.cap (limpia archivos de captura grandes dejando únicamente los paquetes esenciales)
+# besside-ng-crawler /ruta/carpeta_capturas/ handshakes_extraidos.cap (escanea de forma recursiva un directorio buscando archivos de captura .cap o .pcap y extrae de ellos únicamente los handshakes WPA válidos hacia un único archivo destino)
+# ivstools --convert captura.cap salida.ivs (extraer los vectores de inicialización [IVs] de un archivo .cap completo para guardarlos en un archivo .ivs)
+# packetforge-ng -0 -a 00:11:22:33:44:55 -h AA:BB:CC:DD:EE:FF -k 255.255.255.255 -l 255.255.255.255 -y fragmento.xor -w paquete_arp.cap (crear paquetes cifrados personalizados (como solicitudes ARP, UDP o ICMP) utilizando un archivo PRGA para luego reinyectarlos en la red y generar tráfico)
+# makeivs-ng -b 00:11:22:33:44:55 -k 1234567890 -n 100000 -w prueba.ivs (genera 100.000 IVs para la clave hexadecimal 1234567890)
+# kstats captura_wep.ivs 12:34:56:78:90 (muestra estadísticas detalladas de los votos del algoritmo KoreK sobre un archivo de captura con IVs)
+# buddy-ng (ejecutar en una maquina remota un servidor auxiliar necesario para ejecutar el ataque easside-ng que permite comunicarse con un punto de acceso WEP sin conocer la clave)
+1.-
+Crear y gestionar una base de datos SQLite con tablas precalculadas de claves maestras [PMK] asociadas a un ESSID y un diccionario, acelerando enormemente el crackeo WPA/WPA2.
+Ejemplo de importar diccionario, nombre de red y calcular PMKs
+# airolib-ng base_datos.db --import essid essid.txt
+# airolib-ng base_datos.db --import passwd diccionario.txt
+# airolib-ng base_datos.db --batch
+# aircrack-ng -r base_datos.db captura.cap).
+2.-
+Herramienta cliente/servidor escrita en Python que permite distribuir el trabajo de descifrado de contraseñas WPA/WPA2 entre varios equipos en red.
+# dcrack.py server (iniciar el servidor y conectar un nodo trabajador)
+# dcrack.py client 192.168.1.50 (en el equipo cliente que aporta CPU/GPU)
+
+
+airgraph-ng
+Herramienta que permite crear un gráfico a partir de un archivo de texto generado por airodump mediante su opción -w. El gráfico muestra las relaciones entre los clientes y los puntos de acceso. Incluye el ejecutable airodump-join
+$ airgraph-ng -i dump-01.csv -o dump.png -g CAPR (archivo CSV de Airodump-ng, png de salida y tipo de gráfico CAPR [Relación cliente-AP])
+$ airgraph-ng -i dump-01.csv -o dump.png -g CPG (lo mismo con tipo de gráfico CPG [Gráfico de sonda común])
+$ airgraph-ng -f capture.cap
+
+
 airmon
 [aircrack-ng]. Utilidad que coloca la tarjeta de red en modo monitor.
+# airmon-ng check kill (desactivar todos los procesos activos antes de poner la tarjeta en modo monitor)
 # airmon-ng start wlan0 (iniciar el modo monitor)
 # airmon-ng stop wlan0 (finalizarlo)
 # airmon-ng start wlan0 5 (especificando un canal)
@@ -68840,6 +68874,10 @@ $ welcome2l (forma básica)
 $ welcome2L -msg "Debian GNU Linux" (mostrando un mensaje)
 
 
+west
+Permite gestionar múltiples repositorios Git bajo un mismo directorio mediante un único archivo, denominado archivo de manifiesto de West. Es utilizada principalmente por el proyecto Zephyr RTOS un sistema operativo en tiempo real [RTOS] de código abierto, alojado bajo la Linux Foundation y con licencia Apache 2.0, diseñado para microcontroladores y dispositivos embebidos conectados con recursos limitados.
+
+
 wetboobs
 Previsión del tiempo. Precisa activar el módulo weather.
 $ wetboobs (Entra en el prompt)
@@ -68871,6 +68909,17 @@ $ wezterm ls-fonts --list-system (ver listado de fuentes disponibles)
 $ wezterm ssh USER@servidor (SSH con pestañas automáticas)
 $ wezterm show-keys (ver listado de atajos de teclado)
 $ wezterm serial --device /dev/ttyUSB0 (ejecutar un serial para dispositivos serie)
+
+
+wfuzz
+Herramienta diseñada para realizar ataques de fuerza bruta contra aplicaciones web. Puede utilizarse para descubrir recursos no enlazados, como directorios, servlets, scripts, etc, realizar ataques de fuerza bruta sobre parámetros GET y POST para comprobar distintos tipos de inyecciones [SQL, XSS, LDAP, etc.], atacar parámetros de formularios [usuario/contraseña], realizar fuzzing, entre otras funciones. Diccionarios en /usr/share/wfuzz/wordlist/{general,Injections,others,stress,vulns,webservices}
+$ wfuzz -c -z file,users.txt -z file,pass.txt --sc 200 http://www.site.com/log.asp?user=FUZZ&pass=FUZ2Z
+$ wfuzz -c -z range,1-10 --hc=BBB http://www.site.com/FUZZ{something not there}
+$ wfuzz --script=robots -z list,robots.txt http://www.webscantest.com/FUZZ
+$ wfuzz -c -w /usr/share/wfuzz/wordlist/general/http_methods.txt --hh 0 'https://app.example.test/search?FUZZ=test'
+$ wfuzz -c -w /usr/share/wfuzz/wordlist/general/common.txt --hc 404 https://app.example.test/FUZZ
+$ wfuzz -c -t 5 -s 0.5 -w /usr/share/wfuzz/wordlist/general/http_methods.txt --hc 404 -f wfuzz-results.json,json https://app.example.test/FUZZ
+$ wfuzz -w /usr/share/wfuzz/wordlist/general/spanish.txt -f output.txt --hc 404 --follow http://example.com/FUZZ
 
 
 wget
