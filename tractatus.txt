@@ -68960,14 +68960,40 @@ Los argumentos:
 	--html-extension (Guarda todos los documentos en formato HTML)
 
 
-whatis
-Mostrar una breve descripción de un comando.
-$ whatis ifconfig
+whalebuilder
+Herramienta para crear paquetes de Debian en un entorno mínimo. Está inspirado en pbuilder, pero utiliza Docker para gestionar el entorno de construcción. Con partes de una imagen base, se crea otra solo con las dependencias de compilación, se compila el paquete y se copia el resultado fuera de Docker. Además, compila como usuario sin privilegios y con la red desactivada, y  avisa si el proceso ha tocado archivos fuera del directorio de compilación.
+$ whalebuilder create --debootstrap -r sid base:sid (crear la imagen base para crear el entorno docker)
+$ apt-get source --download-only hello (conseguir un paquete fuente)
+$ dpkg-buildpackage -S -us -uc -d (con un código propio...)
+$ whalebuilder build base:sid ../mipaquete_1.0-1.dsc (... generar el .dsc desde el directorio del proyecto)
+$ whalebuilder update base:sid (actualizar la imagen base)
+$ whalebuilder build --pull whalebuilder/debian:sid foo_0.1-1.dsc (usar una imagen pública ya hecha, bajando la última versón)
+$ whalebuilder build --no-install-depends whalebuilder_build/foo:0.1-1 foo_0.1-1.dsc (reutilizar la imagen con las dependencias ya instaladas)
+$ whalebuilder build --deb libfoo_1.0-1_amd64.deb base:sid bar_1.0-1.dsc (añadir un .deb local que no está en los repositorios)
+$ docker ps -a (si falla la compilación, el contenedor no se borra y puede hacerse la autopsia)
+$ docker commit <id_contenedor> autopsia
+$ docker run --rm -it autopsia bash
 
 
 what-patch
 Detectar qué sistema de parches utiliza un paquete Debian. what-patch debe ejecutarse desde el directorio raíz del paquete fuente de Debian.
 # what-patch -v
+
+
+whatis
+Mostrar una breve descripción de un comando.
+$ whatis ifconfig
+
+
+whatmaps
+busca objetos compartidos proporcionados por paquetes actualizados, enumera los procesos en ejecución que los asignan y puede integrarse con APT para reiniciar los servicios según sea necesario después de las actualizaciones de seguridad. Identifica qué procesos están usando librerías compartidas de paquetes actualizados, lista todos los procesos que necesitarían ser reiniciados, reinicia automáticamente los servicios necesarios y generar comandos de reinicio para usar en scripts.
+$ whatmaps libssl1.3 (verificar servicios usando librerías del paquete libssl1.3 después de una actualización)
+$ whatmaps --restart --print-cmds=/tmp/restart_commands.txt package-name1 package-name2 (genera los comandos de reinicio de los servicios afectados pero no los ejecuta)
+$ whatmaps --verbose --restart libssl1.3 (actualizar una librería actualizada y en modo verboso)
+$ apt update && apt upgrade -y && whatmaps --restart \$(dpkg --get-selections | grep '^libssl' | awk '{print $1}') (actualización automática con apt)
+$ whatmaps --verbose package-name | awk '{print $1}' (ver solo los PID de procesos)
+$ whatmaps --restart libssl1.3 libxml2 curl (buscar en varios paquetes al mismo tiempo)
+$ whatmaps --restart $(dpkg --get-selections | grep '^libssl' | awk '{print $1}') (después de actualizar paquetes con librerias compartidas asegurar que todos los servicios usando esas librerías se reinicien)
 
 
 whatportis
@@ -69021,7 +69047,9 @@ Nota.- La abreviatura de los meses ha de ser en inglés: jan, feb, mar, apr, may
 
 
 whereami
-Es un conjunto de scripts útiles y un sistema de coordinación para reubicar automáticamente su computadora dentro del entorno de red.
+Es un conjunto de scripts útiles y un sistema de coordinación para reubicar automáticamente su computadora dentro del entorno de red. El interfaz de red ha de especificarse, modificando la linea, en el archivo:
+# nano /etc/whereami/detect.conf
+       testmii enp1s0 lan
 # whereami (forma básica informando las coordenadas)
 # whereami -f human (ubicación más entendible)
 # whereami -r (todavía más especifica)
@@ -69045,6 +69073,33 @@ $ which.debianutils liferea
 which-pkg-broke
 Encontrar qué paquete podría haber roto otro. En algunas distros  puede aparecer como which-pkg-broke-build
 $ which-pkg-broke firefox
+
+
+whichman
+Utilidades de búsqueda tolerantes a fallos. Incluye las herramientas ftff que realiza búsquedas en el árbol de directorios y ftwhich que localiza archivos que se encuentran en alguno de los directorios incluidos en la variable PATH, empleando para ello un algoritmo de búsqueda tolerante a fallos.
+$ whichman netwhat (se ha escrito mal el comando a buscar [netstat] y con man no se encuentra pero con whichman si. Con la salida buscar el comando con man)
+$ ftwhich gcc (encontrar diferentes ejecutables con nombres similares)
+$ ftwhich -2 gcd (permite una diferencia de dos caracteres. -1 solo de un caracter)
+$ ftwhich -0 gcc (coincidencia exacta)
+$ ftwhich -p python (además de los nombres encontrados, muestra la distancia calculada para cada coincidencia)
+$ ftwhich -0 '*clock*'(busca ejecutables cuyos nombres contengan clock)
+$ ftff network (buscar archivos dentro de un directorio y todos sus subdirectorios, admitiendo errores en el nombre)
+
+
+whiff
+Utilidad para localizar el primer ejecutable a partir de una serie de alternativas. Recibe varios nombres de comandos y devuelve el primero de ellos que existe y es ejecutable.
+$ whiff nvim vim vi nano (saber cuál de estos editores está disponible en el sistema. Con el primero que encuentra finaliza la busqueda)
+1.-
+Usarlo en un script
+#!/usr/bin/env bash
+# Busca el primer editor disponible y lo asigna a una variable
+EDITOR_CMD=$(whiff nvim vim vi nano)
+# 2. Comprobación robusta: si la variable está vacía, falló la búsqueda
+if [ -z "$EDITOR_CMD" ]; then
+    echo "Error: No se encontró ningún editor de texto en el sistema." >&2
+    exit 1
+fi
+echo "Usando el editor: $EDITOR_CMD"
 
 
 while
@@ -69134,8 +69189,35 @@ Leer un archivo pasado como parámetro, descartar las lineas en blanco y colorea
 	done < $1
 
 
+whipper
+Herramienta para extraer audio de CD. Prioriza la precisión sobre la velocidad, permite verificar las extracciones mediante la base de datos AccurateRip, puede realizar diversas pruebas y carga metadatos para los archivos resultantes.
+$ whipper drive list (lista las unidades)
+$ whipper drive analyze (analiza el comportamiento de caché de la unidad)
+$ whipper offset find -o NÚMERO (busca el offset de lectura de tu unidad)
+$ whipper offset find (prueba una larga lista de offsets ordenados por popularidad)
+$ whipper cd info (ver información del CD insertado)
+$ whipper cd rip (extraer el CD con las opciones por defecto)
+$ whipper cd -d /dev/sr0 rip (indicar el dispositivo)
+$ whipper cd rip --offset 6 (indicar el offset directamente)
+$ whipper cd rip -O ~/Música (indicando directorio de salida)
+$ whipper cd rip -p (con varias coincidencias en MusicBrainz pregunta cuál usar)
+$ whipper cd rip -R <RELEASE_ID> (indica el ID de la edición)
+$ whipper cd rip -c ES (filtra por país)
+$ whipper cd rip -k (seguir con las demás pistas aunque alguna falle)
+$ whipper cd rip -x (sobrelectura para unidades que lo soportan)
+
+
 whiptail
 Muestra ventanas en consola. Parecido a dialog con menos opciones.
+$ whiptail --yesno "usas linux" 8 16
+$ whiptail --msgbox "Linux es un sistema genial" 8 30
+
+
+whohas
+Consultar los repositorios de paquetes de diversas distribuciones. Útil para usuarios comunes que deseen saber qué distribución ofrece determinados paquetes, así como qué versión de un paquete específico se emplea en cada distribución o en cada versión de una distribución concreta. Si una distro cambia el formato de su índice web o de sus repositorios, esa fuente puede devolver resultados incompletos o fallar hasta que se actualice el cliente.
+$ whohas neovim (buscar un paquete en todas las distribuciones soportadas)
+$ whohas -d debian,ubuntu,arch ffmpeg (limitar la consulta a distribuciones concretas)
+$ whohas -d debian,fedora ripgrep | sort (ordenar resultados)
 
 
 wireguard
