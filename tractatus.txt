@@ -49053,6 +49053,17 @@ Añadir una emisora:
 $ pyradio (Arrancar la aplicación)
 
 
+pyrit
+Herramienta para automatizar tareas de pruebas de penetración o evaluación de seguridad que ayuda a detectar tanto problemas de seguridad o comportamiento como vulnerabilidades de seguridad para la recuperación de datos confidenciales y la ejecución de código. Es una herramienta creada por Microsoft por lo que no está en los repositorios. Incluye los ejecutables pyrit_backend, pyrit_scan y pyrit_shell.
+$ pipx install pyrit (instalar en el sistema)
+$ pyrit_scan start-server (activar el servicio en http://localhost:8000. Logs en /tmp/user/1000/pyrit_backend.log)
+$ pyrit_scan stop-server (parar el servicio)
+$ pyrit_scan run airt.scam --target openai_chat
+$ pyrit_scan list-initializers (enumera todos los inicializadores disponibles)
+$ pyrit_scan list-targets (enumera todos los objetivos disponibles)
+$ pyrit_scan scenario-history (listar las ejecuciones de escenarios recientes)
+
+
 pyroman
 Herramienta de firewall escrita en Python para redes complejas, aunque también puede gestionar configuraciones sencillas de un solo host y un solo enlace.
 Ejemplo de configuración para "un solo host"
@@ -69213,81 +69224,12 @@ $ whiptail --yesno "usas linux" 8 16
 $ whiptail --msgbox "Linux es un sistema genial" 8 30
 
 
-whohas
-Consultar los repositorios de paquetes de diversas distribuciones. Útil para usuarios comunes que deseen saber qué distribución ofrece determinados paquetes, así como qué versión de un paquete específico se emplea en cada distribución o en cada versión de una distribución concreta. Si una distro cambia el formato de su índice web o de sus repositorios, esa fuente puede devolver resultados incompletos o fallar hasta que se actualice el cliente.
-$ whohas neovim (buscar un paquete en todas las distribuciones soportadas)
-$ whohas -d debian,ubuntu,arch ffmpeg (limitar la consulta a distribuciones concretas)
-$ whohas -d debian,fedora ripgrep | sort (ordenar resultados)
-
-
-wireguard
-[wireguard-tools]. Es una VPN innovadora que se ejecuta dentro del kernel de Linux y utiliza criptografía de última generación [el protocolo "Noise"]. La criptografía de última generación significa que no negocia cifrados [nada de elegir entre AES-128 o AES-256, RSA-2048 o RSA-4096, etc.]. Usa un conjunto fijo y moderno: Curve25519 para intercambio de claves, ChaCha20-Poly1305 para cifrado autenticado y BLAKE2s para hashing. Noise no es un protocolo único sino un framework para construir protocolos de intercambio de claves. Define "patrones de handshake" combinables como piezas de Lego criptográfico. Las claves públicas estáticas de ambas partes ya se conocen de antemano por eso en WireGuard se tiene que intercambiar public.key manualmente o por otro canal antes de conectar. No hay autoridad certificadora, no hay TLS-style CA: la confianza es que ambas partes conocen sus claves públicas respectivas. Incluye los ejecutables wg y wg-quick.
-$ mkdir wireguard (crear el directorio y entrar en él)
-$ wg genkey | tee private.key | wg pubkey > public.key (generar una clave privada y otra publica)
-$ sudo ip link add dev wg0 type wireguard (crear una interfaz)
-$ sudo wg show wg0 (ver solo una interfaz)
-$ sudo wg show (ver todas las interfaces si tenemos varias)
-$ sudo wg set wg0 private-key private.key (asignar clave privada)
-$ sudo wg-quick down wg0 (cierra el tunel)
-$ sudo wg-quick up wg0 (levanta el tunel, asigna IP, aplica rutas y PostUp)
-$ ip -4 a (comprobar que esté activo el servidor)
-$ ip r (comprobar las rutas que ha creado en el servidor y en el cliente)
-$ ping 10.0.0.1 -c 1 (realizar ping al servidor)
-$ traceroute 192.168.18.17 (comprobar que el tráfico va por el tunel)
-$ sudo systemctl enable --now wg-quick@wg0 (arranque automático al inicio del sistema)
-1.-
-Archivo de configuración con una sola máquina solo para pruebas.
-# nano /etc/wireguard/wg0.conf
-       [Interface]
-       PrivateKey = <La_clave_privada>
-       Address = 10.0.0.1/24
-       ListenPort = 51820
-       # Habilita forwarding + NAT al levantar/bajar la interfaz
-       PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-       PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
-       #
-       [Peer]
-       PublicKey = <La_clave_publica>
-       AllowedIPs = 10.0.0.2/32
-$ chmod 600 /etc/wireguard/wg0.conf (proteger el archivo de configuración)
-2.-
-Archivo de configuración con dos máquinas aunque una sea virtual. En la que actua como servidor:
-# nano /etc/wireguard/wg0.conf
-       [Interface]
-       PrivateKey = <clave_privada_del_SERVIDOR>
-       ListenPort = 51820
-       #
-       [Peer]
-       PublicKey = <clave_pública_del_CLIENTE>
-       AllowedIPs = 10.0.0.2/32
-Y en el cliente:
-# nano /etc/wireguard/wg0.conf
-[Interface]
-PrivateKey = <clave_privada_del_CLIENTE>
-Address = 10.0.0.2/24
-#
-[Peer]
-PublicKey = <clave_pública_del_SERVIDOR>
-Endpoint = x.x.x.x:51820
-AllowedIPs = 0.0.0.0/0
-
-
-wireshark
-Capturar paquetes y visualizarlos por pantalla. Ver tshark
-
-
 who
 [whowatch]. Muestra información sobre los usuarios que están conectados al equipo.
 $ who -b (Tiempo desde el último arranque del sistema)
 $ who -d (Procesos truncados)
 $ who -r (Informa del runlevel activo)
 $ who am i (usuario, número de terminal y fecha de entrada en dicha terminal)
-
-
-whodepends
-Comprueba qué paquetes dependen de un paquete dado y da los nombres y direcciones de correo electrónico de todos sus mantenedores
-$ whodepends firefox
-$ whodepends nano
 
 
 who-permits-upload
@@ -69308,6 +69250,19 @@ Muestra el usuario con el que estamos. Misma salida que id -un [ver]
 $ whoami
 
 
+whodepends
+Comprueba qué paquetes dependen de un paquete dado y da los nombres y direcciones de correo electrónico de todos sus mantenedores
+$ whodepends firefox
+$ whodepends nano
+
+
+whohas
+Consultar los repositorios de paquetes de diversas distribuciones. Útil para usuarios comunes que deseen saber qué distribución ofrece determinados paquetes, así como qué versión de un paquete específico se emplea en cada distribución o en cada versión de una distribución concreta. Si una distro cambia el formato de su índice web o de sus repositorios, esa fuente puede devolver resultados incompletos o fallar hasta que se actualice el cliente.
+$ whohas neovim (buscar un paquete en todas las distribuciones soportadas)
+$ whohas -d debian,ubuntu,arch ffmpeg (limitar la consulta a distribuciones concretas)
+$ whohas -d debian,fedora ripgrep | sort (ordenar resultados)
+
+
 whois
 Conocer los datos del registro de un dominio. Especificar sin las www
 $ whois todo-linux.com
@@ -69325,8 +69280,14 @@ $ wicd-gtk -a
 
 
 wifite
-[aircrack-ng reaver]. Crackear redes wpa2 con el "Wi-fi protected setup" activo.
-# wifite (Inicia el proceso)
+Herramienta destinada a auditar redes inalámbricas cifradas con WEP, WPA y WPS. Para su fncionamiento precisa tener instaladas las herramientas aircrack-ng [ver], hcxdumptool [ver], cowpatty [ver], pyrit [ver], macchanger [ver], reaver [ver] y tshark [ver] para llevar a cabo la auditoría.
+# wifite.py -wps -wep -c 5 -pps 500 (filtrar redes WPS y WEP, escanear el canal inalambrico 5 [por defecto el 6] y 500 paquetes por segundo a inyectar, por defecto 600)
+# wifite (escanea todas las frecuencias disponibles y permite elegir manualmente la red objetivo)
+# wifite --wps --wps-only (filtrar redes WPS)
+# wifite -5 (incluir en el escaneo los canales de 5 GHz adenás de los 2.4 GHz)
+# wifite --no-crack (capturar handshakes sin intentar descifrarlos)
+# wifite --no-mac ((por seguridad, Wifite suele aleatorizar la dirección MAC de la tarjeta antes de atacar, para pruebas en un entorno controlado evitar cambiar la dirección MAC)
+# wifite -i wlan1 -p 10 --kill --pmkid (especificar tarjeta, escanea durante un tiempo fijo y ataca automáticamente a todos los objetivos encontrados, cierra procesos conflictivos como NetworkManager que interfieren con el modo monitor y fuerza el intento de captura de PMKID sin necesidad de esperar a que un cliente se conecte.)
 
 
 wikipedia2text
@@ -69435,6 +69396,58 @@ Frontend basado en ncurses para recordatorios, cálculo de fechas, fases lunares
 $ wird
 
 
+wireguard
+[wireguard-tools]. Es una VPN innovadora que se ejecuta dentro del kernel de Linux y utiliza criptografía de última generación [el protocolo "Noise"]. La criptografía de última generación significa que no negocia cifrados [nada de elegir entre AES-128 o AES-256, RSA-2048 o RSA-4096, etc.]. Usa un conjunto fijo y moderno: Curve25519 para intercambio de claves, ChaCha20-Poly1305 para cifrado autenticado y BLAKE2s para hashing. Noise no es un protocolo único sino un framework para construir protocolos de intercambio de claves. Define "patrones de handshake" combinables como piezas de Lego criptográfico. Las claves públicas estáticas de ambas partes ya se conocen de antemano por eso en WireGuard se tiene que intercambiar public.key manualmente o por otro canal antes de conectar. No hay autoridad certificadora, no hay TLS-style CA: la confianza es que ambas partes conocen sus claves públicas respectivas. Incluye los ejecutables wg y wg-quick.
+$ mkdir wireguard (crear el directorio y entrar en él)
+$ wg genkey | tee private.key | wg pubkey > public.key (generar una clave privada y otra publica)
+$ sudo ip link add dev wg0 type wireguard (crear una interfaz)
+$ sudo wg show wg0 (ver solo una interfaz)
+$ sudo wg show (ver todas las interfaces si tenemos varias)
+$ sudo wg set wg0 private-key private.key (asignar clave privada)
+$ sudo wg-quick down wg0 (cierra el tunel)
+$ sudo wg-quick up wg0 (levanta el tunel, asigna IP, aplica rutas y PostUp)
+$ ip -4 a (comprobar que esté activo el servidor)
+$ ip r (comprobar las rutas que ha creado en el servidor y en el cliente)
+$ ping 10.0.0.1 -c 1 (realizar ping al servidor)
+$ traceroute 192.168.18.17 (comprobar que el tráfico va por el tunel)
+$ sudo systemctl enable --now wg-quick@wg0 (arranque automático al inicio del sistema)
+1.-
+Archivo de configuración con una sola máquina solo para pruebas.
+# nano /etc/wireguard/wg0.conf
+       [Interface]
+       PrivateKey = <La_clave_privada>
+       Address = 10.0.0.1/24
+       ListenPort = 51820
+       # Habilita forwarding + NAT al levantar/bajar la interfaz
+       PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+       PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+       #
+       [Peer]
+       PublicKey = <La_clave_publica>
+       AllowedIPs = 10.0.0.2/32
+$ chmod 600 /etc/wireguard/wg0.conf (proteger el archivo de configuración)
+2.-
+Archivo de configuración con dos máquinas aunque una sea virtual. En la que actua como servidor:
+# nano /etc/wireguard/wg0.conf
+       [Interface]
+       PrivateKey = <clave_privada_del_SERVIDOR>
+       ListenPort = 51820
+       #
+       [Peer]
+       PublicKey = <clave_pública_del_CLIENTE>
+       AllowedIPs = 10.0.0.2/32
+Y en el cliente:
+# nano /etc/wireguard/wg0.conf
+[Interface]
+PrivateKey = <clave_privada_del_CLIENTE>
+Address = 10.0.0.2/24
+#
+[Peer]
+PublicKey = <clave_pública_del_SERVIDOR>
+Endpoint = x.x.x.x:51820
+AllowedIPs = 0.0.0.0/0
+
+
 wiremix
 Mezclador de audio para el servidor de audio PipeWire que permite ajustar volúmenes, enrutar el audio entre diferentes dispositivos y aplicaciones, y configurar ajustes de los dispositivos de audio. Descargar de https://github.com/tsowell/wiremix.
 $ wiremix (iniciar la aplicación)
@@ -69445,6 +69458,10 @@ c --> Abre un menú desplegable para enrutar el audio a un destino diferente.
 m --> Silenciar/activar el sonido.
 d --> Establecer un dispositivo de entrada o salida como predeterminado.
 q --> Salir de la aplicación.
+
+
+wireshark
+Capturar paquetes y visualizarlos por pantalla. Ver tshark
 
 
 wkhtmltopdf
