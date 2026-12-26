@@ -69290,6 +69290,22 @@ Herramienta destinada a auditar redes inalámbricas cifradas con WEP, WPA y WPS.
 # wifite -i wlan1 -p 10 --kill --pmkid (especificar tarjeta, escanea durante un tiempo fijo y ataca automáticamente a todos los objetivos encontrados, cierra procesos conflictivos como NetworkManager que interfieren con el modo monitor y fuerza el intento de captura de PMKID sin necesidad de esperar a que un cliente se conecte.)
 
 
+wig
+Herramienta para recopilar información sobre aplicaciones web, capaz de identificar numerosos sistemas de gestión de contenidos [CMS] y otras aplicaciones administrativas.
+$ wig -q -t 4 --proxy localhost:8080 URL (que no solicite interacción del usuario durante la ejecución, utilizar 4 hilos y enrutar a través de un proxy)
+$ wig -v -l urls.txt -w resultados (modo verboso, archivo con las urls a una por linea y los resultados en un archivo en json)
+$ wig -a -d -N URL (no detenerse tras detectar el primer CMS, desactivar la búsqueda de subdominios y no cargar respuestas almacenadas en caché ni guardar caché)
+
+
+wiipdf
+Herramienta que permite presentar archivos PDF mediante xpdf y el mando de Wii. Tras introducir el identificador Bluetooth del mando, este se conecta y permite utilizar los botones A y B para avanzar o retroceder una diapositiva en la presentación.
+
+
+wike
+Acceso a todo el contenido de la wikipedia en línea a través de una aplicación nativa, con una visualización de los artículos más sencilla y libre de distracciones.
+$ wike -u https://es.wikipedia.org/wiki/Wikipedia:Portada (abrir la página de portada)
+
+
 wikipedia2text
 Consultar en la wikipedia y ver la consulta por terminal o por el navegador.
 $ wikipedia2text -b chromium -l es emacs (ver la consulta con chromium y en español)
@@ -69303,6 +69319,11 @@ Buscador en la wikipedia por teminal.
 $ wikit -l es mostaza (Buscar mostaza en la wikipedia en castellano)
 $ wikit -b linux (abrir el articulo de la definición en el navegador)
 $ wikit -d linux (abrir en el navegador la página de parecidos)
+
+
+window-size
+Obtener la altura y la anchura de la terminal.
+$ window-size
 
 
 windows
