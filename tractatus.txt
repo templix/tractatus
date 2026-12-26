@@ -49062,6 +49062,7 @@ $ pyrit_scan run airt.scam --target openai_chat
 $ pyrit_scan list-initializers (enumera todos los inicializadores disponibles)
 $ pyrit_scan list-targets (enumera todos los objetivos disponibles)
 $ pyrit_scan scenario-history (listar las ejecuciones de escenarios recientes)
+$ pyrit_shell (entrar en la interfaz de pyrit)
 
 
 pyroman
@@ -69297,6 +69298,22 @@ $ wig -v -l urls.txt -w resultados (modo verboso, archivo con las urls a una por
 $ wig -a -d -N URL (no detenerse tras detectar el primer CMS, desactivar la búsqueda de subdominios y no cargar respuestas almacenadas en caché ni guardar caché)
 
 
+wigeon
+Detecta anomalías y quimeras en secuencias de ARNr 16S casi de longitud completa. Examina la conservación de la secuencia entre una secuencia de consulta y una secuencia de referencia fiable, ambas en formato de alineamiento NAST. Basándose en la identidad de secuencia entre la consulta y la referencia, se establece un nivel esperado de variación en el alineamiento. Si la variación observada supera el cuantia del 95 % de la distribución de variaciones hallada entre secuencias no anómalas, la secuencia se marca como una anomalía.
+$ wigeon --query_NAST mis_secuencias.nast (usa la base de datos de referencia incluida)
+$ wigeon --query_NAST mis_secuencias.nast --num_top_hits 5 (comparar con más de una referencia)
+$ wigeon --query_NAST mis_secuencias.nast --db_NAST mi_referencia.nast --db_FASTA mi_referencia.fasta (usar bases de datos personalizadas)
+$ wigeon --query_NAST mis_secuencias.nast --plot --DEBUG (con gráficos de depuración)
+
+
+wiggle
+Aplicación diseñado para aplicar parches que la herramienta patch [ver] no puede procesar debido a la existencia de cambios conflictivos en el archivo original, por ejemplo porque el archivo original cambió desde que se creó el parche. Wiggle siempre intentará aplicar todos los cambios contenidos en el parche al archivo original. Si no logra encontrar una forma de aplicar el parche de manera limpia, lo insertará en el original de forma similar a una operación de "fusión" [merge] y notificará la presencia de un conflicto que no ha podido resolverse.
+$ wiggle --replace file file.rej (toma los cambios contenidos en file.rej que la herramienta "patch" no pudo aplicar y los fusiona en el archivo "file")
+$ wiggle -dp1 file file.rej (realiza una comparación palabra por palabra entre el archivo "file" y la versión previa del parche contenido en file.rej, mostrando las diferencias)
+$ wiggle --browse --patch update.patch (analiza el archivo update.patch en busca de parches y presenta una lista de los archivos modificados)
+$ wiggle archivo.patch archivo.c (forma básica)
+
+
 wiipdf
 Herramienta que permite presentar archivos PDF mediante xpdf y el mando de Wii. Tras introducir el identificador Bluetooth del mando, este se conecta y permite utilizar los botones A y B para avanzar o retroceder una diapositiva en la presentación.
 
@@ -69304,6 +69321,36 @@ Herramienta que permite presentar archivos PDF mediante xpdf y el mando de Wii. 
 wike
 Acceso a todo el contenido de la wikipedia en línea a través de una aplicación nativa, con una visualización de los artículos más sencilla y libre de distracciones.
 $ wike -u https://es.wikipedia.org/wiki/Wikipedia:Portada (abrir la página de portada)
+
+
+wiki2beamer
+Herramienta que permite crear presentaciones en LaTeX Beamer a partir de archivos de texto con una sintaxis similar a la de una wiki. Un ejemplo básico:
+$ nano charla.txt
+[autotemplate]
+title=Introducción a wiki2beamer
+author=Equipo Técnico
+theme=Madrid
+[autotemplate]>
+==== Estructura de la charla ====
+* Ventajas del formato wiki:
+  * Menos llaves y comandos repetitivos
+  * Cambios legibles en `diff`
+*# Escribir en `.txt`
+*# Generar `.tex` con `wiki2beamer`
+*# Compilar a PDF
+==== Énfasis y bloques ====
+Texto normal, '''negrita''', ''cursiva'', @comando@ y !importante!.
+<[columns]
+<[column][0.5\textwidth]
+* Columna izquierda
+[column]>
+<[column][0.5\textwidth]
+<[block][Nota]
+Revisa siempre el cierre de entornos.
+[block]>
+[column]>
+[columns]>
+$ wiki2beamer charla.txt > charla.tex
 
 
 wikipedia2text
