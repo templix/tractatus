@@ -69619,6 +69619,41 @@ wmctrl -r "Terminal" -t 1
 wmctrl -r "Terminal" -e 0,100,100,900,600
 
 
+wmcube
+Objeto 3D en rotación que muestra la carga actual de la CPU. Siempre se muestra arriba a la izquierda de la pantalla.
+$ wmcube -B -b -f (con color azul, con un color más brillante y usar fuentes suavizadas)
+$ wmcube -R -o /usr/share/wmcube/ball.wmc -p (con color rojo, usar determinada figura y no mostrar la carga de la CPU)
+1.-
+Si lo queremos en la parte a abajo a la derecha de la pantalla:
+Cambiar las coordenadas con Devilspie2
+$ nano ~/.config/devilspie2/wmcube.lua
+if (get_application_name() == "wmcube") then
+    set_window_position(1856, 1016); -- abajo a la derecha
+    pin_window();            -- En todos los escritorios
+    make_always_on_top();    -- Siempre visible encima de otras ventanas
+    set_skip_tasklist(true); -- Oculto de la barra de tareas
+    set_skip_pager(true);    -- Oculto del selector de escritorios
+end
+Crear un lanzador para devilspie2
+$ nano ~/.config/autostart/devilspie2.desktop
+[Desktop Entry]
+Type=Application
+Name=Devilspie2
+Exec=devilspie2
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Crear el lanzador para wmcube (~/.config/autostart/wmcube.desktop):
+$ nano ~/.config/autostart/wmcube.desktop
+[Desktop Entry]
+Type=Application
+Name=wmCube
+Exec=wmcube -B
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+
+
 wmdate
 Pequeña ventana que se abre en el escritorio que puestra ucomo una hoja de calendario en inglés.
 $ wmdate
@@ -69626,7 +69661,8 @@ $ wmdate
 
 wmdiskmon
 Pequeña ventana que se abre en el escritorio que muestra el uso del disco.
-$ wmdiskmon
+$ wmdiskmon -w -bl -n -s -p /dev/nvme0n1p2 (ejecutar en modo ventana, activar retroiluminación, mostrar el dispositivo en lugar del punto de montaje y mostrar solo un dispositivo)
+$ wmdiskmon -w -bl -lc rgb:FF/A0/00 -i 10 -s -p /dev/nvme0n1p1 -p /dev/nvme0n1p2 (en color ambar, que se actulice cada 10 segundos y que supervise dos particiones)
 
 
 wmfire
