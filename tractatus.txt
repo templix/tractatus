@@ -69665,9 +69665,40 @@ $ wmdiskmon -w -bl -n -s -p /dev/nvme0n1p2 (ejecutar en modo ventana, activar re
 $ wmdiskmon -w -bl -lc rgb:FF/A0/00 -i 10 -s -p /dev/nvme0n1p1 -p /dev/nvme0n1p2 (en color ambar, que se actulice cada 10 segundos y que supervise dos particiones)
 
 
+wmdrawer
+Una «dockapp» para Window Maker que ofrece un cajón para iniciar aplicaciones. En el archivo de configuración han de modificarse las aplicaciones y, si corresponde, el directorio de pixmaps.
+$ cp /usr/share/doc/wmdrawer/examples/wmdrawerrc.example ~/.wmdrawerrc
+$ nano .wmdrawerrc
+...
+[images_paths]
+/usr/share/pixmaps
+#/usr/local/share/pixmaps/
+/usr/share/pixmaps/other/
+# A first column with 5 buttons
+# Each button must be defined with this syntax:
+# (tooltip)  (image)  (command)
+[column]
+(X Terminal)      (XTerm.png) (xterm -bg black -fg wheat)
+(Terminator)      (terminator.png)        (terminator)
+(chromium)  (chromiun.png)          (chromium)
+(Xsane)           (xsane.png)       (xsane)
+(gmrun)     (gmrun.png) (gmrun)
+# A second column with 5 buttons
+[column]
+(Abiword)            (Abiword.png)      (abiword)
+(Emacs)            (Emacs.png)  (emacs)
+(Gimp)    (GIMP.png)            (gimp)
+(Firefox)           (Mozilla.png) (firefox)
+(Vlc)            (Music.png)        (vlc)
+
+
 wmfire
 Pequeña ventana que se abre en el escritorio que muestra el uso actual de la CPU como un fuego bonito y ardiente.
 $ wmfire
+
+
+wmforecast
+Dockapp meteorológica para EEUU. El archivo de configuración en ~/Defaults/wmforecast .config/wmforecast/
 
 
 wmforkplot
@@ -69687,7 +69718,22 @@ $ wmfsm
 
 wmgtemp
 Pequeña ventana que se abre en el escritorio y muestra gráficamente las temperaturas de CPU y SYS de las placas base compatibles con lm_sensors. Para hacer que wmgtemp funcione precisa configurar lm_sensors.
-$ wmgtemp
+$ wmgtemp -S /etc/sensors3.conf (especificando el archivo de lm_sensors
+Ejemplo de archivo de configuración:
+$ nano ~/.wmgtemprc
+       cale:celcius
+       graph:line
+       high:50
+       warn:45
+       update:1
+       min:25
+       max:35
+       execat:80
+       exec:shutdown -h 10
+       swap:n
+       quiet:y
+       feature1:temp1
+       feature2:temp2
 
 
 wmhdplot
