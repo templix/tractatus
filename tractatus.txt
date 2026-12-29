@@ -69798,8 +69798,28 @@ $ wmshutdown
 
 
 wmsun
-Muestra una pequeña ventana con el sol y las horas de salida y puesta.
+Muestra una pequeña ventana con el sol y las horas de salida y puesta. wmsun utiliza el punto de salida/puesta del sol de la astronomía geométrica, que es cuando el centro del sol cruza el horizonte mientras que la mayoria de los comandos como ansiweather o las API como OpenWeatherMap y los calendarios de escritorio utilizan el punto de salida/puesta del sol con refracción atmosférica, que es más cercano a lo que se observa a simple vista y que es cuando el borde superior del disco solar desaparece en el horizonte.
 $ wmsun -12 -lat 42.182 -lon 2.489 -date 20261228 (indicando el formato del reloj de 12 horas, coordenadas geográficas y fecha 2026/12/28)
+
+
+wmsysmon
+Abre una pequeña ventana que muestra información del sistema relativa a la actividad de interrupciones, el uso de memoria, el uso de espacio de intercambio y las operaciones de entrada/salida.
+$ wmsysmon
+
+
+wmtemp
+Pequeña ventana que muestra de forma continua la temperatura de la CPU y del chasis mediante lm_sensors.
+$ wmtemp
+
+
+wmtime
+Pequeña ventana que muestra un reloj.
+$ wmtime -digital -n (en digital, por defecto analógico y sin mostrar los segunos)
+
+
+wmtop
+Pequeña ventana que muestra los 3 procesos que más memoria o CPU consumen.
+$ wmtop -m -U (mostrar el uso de memoria en lugar del uso de la CPU y solo los procesos del usuario)
 
 
 wnpp-alert
