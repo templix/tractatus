@@ -12565,9 +12565,10 @@ $ disown -r (Desliga los que esten en marcha [running])
 
 
 display
-[imagemagick]. Visualizar imagenes en las X.
+[imagemagick]. Visualizar aplicaciones o imágenes en las X. Los escritorios virtuales o dos o tres monitores conectados al pc, no cambian el número de DISPLAY, por lo que todos comparten exactamente el mismo 0.0. Solo se vería 1.0 si se abriera una segunda sesión de usuario paralela.
 $ display imagen.jpg
 $ DISPLAY=:0.0 gedit  (lanzado desde una tty, abre gedit en las X. Si solo tenemos una sesión X corriendo, puede suprimirse el “.0”)
+$ DISPLAY=:0.0 killall gedit (cerrar gedit en las X lanzado tambien desde uns tty)
 $ gxmessage “Cierra el firefox” -display :0 (Lanzado desde una tty mostrará el mensaje en las X)
 
 
@@ -69822,6 +69823,16 @@ Pequeña ventana que muestra los 3 procesos que más memoria o CPU consumen.
 $ wmtop -m -U (mostrar el uso de memoria en lugar del uso de la CPU y solo los procesos del usuario)
 
 
+wmweather
+[wmweather+]. Monitor en una mini-ventana que muestra las condiciones meteorológicas actuales. La información meteorológica se obtiene del Servicio Meteorológico Nacional de la NOAA, a través de http://www.noaa.gov/.
+$ wmweather+ -s LEGE (especificando código OACI del aeropuerto de Girona, coordenadas lat 41.900 y lon 2.750)
+
+
+wmwork
+Monitor en una pequeña ventana de 64x64 píxeles que ayuda a llevar el control del tiempo. El archivo ~/.wmwork/worklog contiene la configuración de los proyectos y los resúmenes de registro. Cada línea tiene el formato identificador:marca_de_tiempo[:comentario]. Se ignoran las líneas vacías y aquellas que comienzan con el carácter #. Solo los tres primeros caracteres del identificador son relevantes, sin distinguir entre mayúsculas y minúsculas. Cuando wmwork sobrescribe ~/.wmwork/worklog, recorta los identificadores de esta manera.
+$ wmwork -d -f --display=:0.0 (muestra el tiempo en formato ddd.hh:mm en lugar de hhh:mm:ss, sobrescribe los archivos de bloqueo y usa el display 0.0)
+
+
 wnpp-alert
 Comprobar si hay paquetes instalados en adopción o huérfanos. Descarga las listas de paquetes que han quedado huérfanos (O), están en adopción (RFA), o que el responsable ha pedido ayuda (RFH) de las páginas web de WNPP y los muestra en una lista.
 $ wnpp-alert
@@ -69853,6 +69864,13 @@ $ readom dev=/dev/sr0 -c2scan (verificar la lectura del disco sin guardar y dete
 $ readom dev=/dev/sr0 f=- | wodim -v dev=/dev/sr1 - (clonar un disco directamente a otro)
 
 
+woff2
+Biblioteca para convertir tipos de letra del formato TTF al formato WOFF 2.0. También permite realizar la descompresión de WOFF 2.0 a TTF. El formato WOFF 2.0 utiliza el algoritmo de compresión Brotli para comprimir tipos de letra, haciéndolos adecuados para su uso en reglas @font-face de CSS. Este paquete contiene las utilidades woff2_compress, woff2_decompress y woff2_info.
+$ woff2_compress MiFuente.ttf (convierte una fuente TTF a WOFF2. Normalmente crea un archivo .woff2 con el mismo nombre base)
+$ woff2_decompress MiFuente.woff2 (convierte una fuente WOFF2 a TTF)
+$ woff2_info MiFuente.woff2 (muestra información como datos de identificación y características de la tipografía)
+
+
 wondershaper
 Limitar el ancho de banda de la conexion de una red. Prioriza telnet y ssh sobre tráfico web, y este sobre las descargas de datos. Para limitar aplicaciones ver trickle.
 # wondershaper eth0 (Muestra el estado de la red eth0)
@@ -69860,8 +69878,16 @@ Limitar el ancho de banda de la conexion de una red. Prioriza telnet y ssh sobre
 # wondershaper clear eth0  (Elimina los ajustes realizados en la red especificada)
 
 
-wordgrinder
-Procesador de textos sencillo para escribir borradores. Es un paquete provisional. Ctrl-q para salir
+wordgrinder-ncurses
+Procesador de textos sencillo compatible con Unicode. Está pensado para escribir y estructurar texto con un mínimo de formato, no para editar cualquier .txt arbitrario.
+$ wordgrinder (abre el procesador. Pulsando "Esc" se abre el menú. Abrir un archivo es "importar" y guardar en "exportar". Ctrl-q par cerrar el procesador)
+$ wordgrinder mi_borrador.wg (abrir un documento nativo .wg)
+$ wordgrinder --convert notas.txt notas.wg (importar un .txt y guardarlo como .wg)
+$ wordgrinder --convert mi_borrador.wg mi_borrador.txt (convertir un .wg a texto plano)
+$ wordgrinder --convert mi_borrador.wg mi_borrador.html (convertir a .html)
+$ wordgrinder --convert mi_borrador.wg mi_borrador.md (convertir a markdown)
+$ wordgrinder --convert mi_borrador.wg mi_borrador.odt (convertir a .odt)
+$ wordgrinder --lua script.lua (ejecutar un script Lua en lugar de arrancar el editor normal)
 
 
 wordplay
@@ -70374,11 +70400,18 @@ $ xh -d url -o archivo (descargar y guardar en un archivo)
 
 
 xhost
-Se utiliza para agregar o eliminar usuarios o nombres de host a la lista permitida para hacer conexiones a al servidor X.
+Se utiliza para agregar o eliminar usuarios o nombres de host a la lista permitida para hacer conexiones al servidor X.
 $ xhost
 $ xhost + (permitir que cualquier usuario se conecte al servidor X)
 $ xhost + 32.125.3.12 (Permiter el acceso al servidor X a una ip)
 $ xhost - 32.125.3.12 (Anular el permiso)
+1.-
+Solución a error gtk cannot open display 0
+$ xhost + (permitirá ejecutar aplicaciones con interfaz gráfica desde la terminal, temporalmente)
+Para hacerlo permanente:
+$ nano ~/.bashrc
+Y añadir la linea:
+     xhost + && clear
 
 
 xidle
