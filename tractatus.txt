@@ -69933,10 +69933,72 @@ Herramienta para convertir documentos de WordPerfect, versiones MAC WP1.x, MAC W
 $ wp2latex -s -cp-codepage UTF8 input_file output_file (sin salida excepto "error" y codificación especificada)
 
 
+wp2x
+Convierte archivos de WordPerfect 5.0 y 5.1 a otros lenguajes que utilizan texto plano, tales como TeX, LaTeX, troff, GML y HTML. Su objetivo es lograr una conversión legible, no una conversión perfecta.
+$ wp2x -s html archivo.wp > archivo.html (suprimir salida menos los errores, sin redirección se envía a la salida estándar y sin archivo de configuración, se le añade el sufijo .cfg)
+
+
+wpasupplicant
+es un demonio en el espacio de usuario que gestiona la conexión y la autenticación en redes inalámbricas y cableadas, protegidas principalmente mediante los protocolos WPA/WPA2/WPA3. Este software se encarga de la negociación de claves con el punto de acceso (autenticador WPA) y controla la asociación con redes IEEE 802.11i. Incluye los ejecutables wpa_passphrase, wpa_action, wpa_cli y wpa_supplicant
+# systemctl status wpa_supplicant.service (comprobar el estado del servicio)
+$ wpa_action eth1 stop (detener)
+$ wpa_action eth1 reload (recargar)
+Nota.- En sistemas que utilizan NetworkManager, wpa_action generalmente no es necesario; si el sistema depende de ifupdown para gestionar redes inalámbricas, wpa_action es la pieza clave para la conmutación automática de configuración de red.
+# wpa_cli -i wlp2s0 status (ver el estado de WPA/EAPOL/EAP)
+# wpa_cli list_networks (listar redes configuradas)
+# wpa_cli scan (escanear y ver resultados)
+# wpa_cli reconfigure (forzar recarga del archivo de configuración)
+# wpa_supplicant -c wpa1.conf -i wlan0 -D nl80211 -N -c wpa2.conf -i ath0 -D wext (iniciar wpa_supplicant para dos interfaces)
+
+
+wpd2epub
+Convertir archivos de WordPerfect en documentos EPUB.
+$ wpd2epub archivo.pw salida.epub (forma básica)
+$ wpd2epub --password PASS arhivo.pw salida.epub (establecer una contraseña para abrir el archivo de salida)
+
+
+wpd2odt
+Convertir archivos de WordPerfect en documentos OpenDocument.
+$ wpd2odt --stdout archivo.pw (imprimir el resultado como XML plano por pantalla)
+$ wpd2odt --password PASS archivo.pw salida.odt (establecer una contraseña para abrir el archivo de salida y guardarla en el archivo especificado)
+
+
+wpg2odg
+convertir archivos gráficos de WordPerfect en documentos de dibujo OpenDocument.
+$ wpg2odg --stdout archivo.wp (imprimir el resultado como XML plano por pantalla)
+$ wpg2odg archivo.wp salida.odg (guardar la salida en le archivo especificado)
+
+
+wps2epub
+Convertir archivos de documentos de texto de Works en documentos EPUB
+$ wps2epub --list-encodings (mostrar las codificaciones disponibles)
+$ wps2epub archivo.docx salida.wpub (forma básica)
+$ wps2epub --encoding CP1252 --password PASS archivo.docs salida.epub (especificando codificación y contraseña para abrir salida.epub)
+
+
+Sobre el comando "" ¿podrías explicar y poner ejemplos de uso? Según la descripción en debian ""
+wps2odt
+Convertir archivos de documentos de texto de Works en documentos OpenDocument.
+$ wps2odt --list-encodings (mostrar las codificaciones disponibles)
+$ wps2odt --encoding CP1252 --password PASS archivo.docs salida.odt (especificando codificación y contraseña para abrir salida.odt)
+$ wps2odt --stdout archivo.docs (imprimir el resultado como XML plano por pantalla)
+
+
 wput
 Subir ficheros a un servidor ftp.
 $ wput file ftp://USER:PASS@192.168.1.10/home/usuario/dir/
 $ wput *.txt ftp://USER:PASS@host.com/home/usuario/ (subir todos los .txt del directorio local al host remoto)
+
+
+wraplinux
+Utilidad que empaqueta un kernel Linux x86 y opcionalmente uno o más archivos initrd/initramfs en un único archivo en formato ELF o NBI. Esto es necesario para ciertos protocolos de arranque especialmente de red, como los usados por Etherboot/Netboot/gPXE, y también puede servir para obtener un formato más uniforme o compatible con cargadores como GRUB vía Multiboot.
+$ wraplinux -o kernel.elf /boot/vmlinuz (empaquetar solo el kernel en formato ELF, salida por defecto)
+$ wraplinux -p 'root=/dev/sda1 ro quiet' -i /boot/initrd.img -o boot.elf /boot/vmlinuz (especificando parámetros de arranque, archivo initrd, salida y el kernel)
+$ wraplinux -i /boot/initrd1.img -i /boot/initrd2.img -o multi.elf /boot/vmlinuz (empaquetar con varios initrds, útil en algunos escenarios de netboot o live systems)
+$ wraplinux -N -o kernel.nbi /boot/vmlinuz (en formato NBI para Etherboot y Netboot clásicos)
+$ wraplinux -N -i /boot/initrd.img -o kernel.nbi /boot/vmlinuz (con initrd)
+$ wraplinux -M -p 'console=ttyS0,115200' -i /boot/initrd.img -o multiboot.elf /boot/vmlinuz (ELF con cabecera Multiboot, recomendado para GRUB)
+$ wraplinux -M -l -o high.elf /boot/vmlinuz (forzar carga alta aunque ya es por defecto con Multiboot)
 
 
 write
