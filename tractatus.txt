@@ -69892,39 +69892,51 @@ $ wordgrinder --lua script.lua (ejecutar un script Lua en lugar de arrancar el e
 
 wordplay
 Buscador de anagramas o sea buscar una palabra o frase hecha al transponer las letras de otra palabra o frase. El idioma empleado es el inglés. Cada letra del anagrama debe aparecer con la misma frecuencia que en la cadena original.
-$ wordplay university (Anagrama de la cadena "university")
-$ wordplay university -lx (lista las palabras que se pueden deletrear usando las letras "university")
-$ wordplay university -n3m8 (Anagrama de la cadena "university" usando palabras de más de 3 letras y menos de 8)
-$ wordplay university -ld3m10 -f /usr/share/dict/words (Imprimir anagramas que contengan hasta 3 palabras, sin considerar ninguna palabra de más de 10 caracteres y utilizando el archivo "/usr/share/dict/words" en lugar de "words721.txt" que es el por defecto)
-$ wordplay university -slx (Imprime la lista de palabras de la cadena "university". La salida consistirá sólo en las palabras [s])
+$ wordplay persiangulf (genera anagramas a partir de la cadena persiangulf)
+$ wordplay anagramming -lx (ninguna letra puede utilizarse más veces de las que aparece en la palabra anagramming)
+$ wordplay tomservocrow -n3m8 (no utiliza palabras con una longitud inferior a 3 caracteres ni superior a 8)
+$ wordplay persiangulf -ld3m10 -f /usr/share/dict/words (compuestos por hasta 3 palabras, excluyendo las que superen 10 caracteres. Utiliza /usr/share/dict/words en lugar de words721.txt)
+$ wordplay soylentgreen -n3w stolen -f w2 (que incluyan la palabra "stolen", utilizando el archivo «w2» como diccionario. Descarta las palabras con longitud inferior a 3 caracteres)
+$ wordplay university -slx (la salida contiene únicamente las palabras)
+$ wordplay trymeout -s (sin incluir números de línea ni encabezados)
+$ wordplay trymeout -v (incluyendo también palabras del diccionario que no contienen vocales)
 
 
-wormhole
-[magic-wormhole]. Envio de archivos o directorios entre computadoras usando un código de un solo uso. la máquina emisora genera y muestra el código, que debe ser escrito en la máquina receptora. El ejemplo que sigue es sacado de la pàgina del proyecto <https://github.com/warner/magic-wormhole>
+worklog
+Programa que ayuda a llevar un seguimiento del tiempo dedicado a los proyectos. Requiere archivo "projects".
+$ worklog
+
+
+wormhole-rs
+Envio de archivos o directorios entre computadoras usando un código de un solo uso. la máquina emisora genera y muestra el código, que debe ser escrito en la máquina receptora.
 En la máquina emisora:
-	$ wormhole send README.md
-	Sending 7924 byte file named 'README.md'
-	On the other computer, please run: wormhole receive
-	Wormhole code is: 7-crossover-clockwork
+$ wormhole send README.md
+  	   Sending 7924 byte file named 'README.md'
+	   On the other computer, please run: wormhole receive
+	   Wormhole code is: 7-crossover-clockwork
 En la máquina receptora:
-	$ wormhole receive
-	Enter receive wormhole code: 7-crossover-clockwork
-	Receiving file (7924 bytes) into: README.md
-	ok? (y/n): y
-	Receiving (->tcp:10.0.1.43:58986)..
-	100%|===========================| 7.92K/7.92K [00:00<00:00, 120KB/s]
-	Received file written to README.md
+$ wormhole receive
+  	   Enter receive wormhole code: 7-crossover-clockwork
+	   Receiving file (7924 bytes) into: README.md
+	   ok? (y/n): y
+	   Receiving (->tcp:10.0.1.43:58986)..
+	   100%|===========================| 7.92K/7.92K [00:00<00:00, 120KB/s]
+	   Received file written to README.md
 
 
-worms
-Muestra gusanos en la terminal.
-$ worms -d 200 -n 4 -l 4 (lento [-d] por defecto 0. 200 máximo, mostrando 4 gusanos [-n] Por defecto 3 y con longitud de 4 caracteres [-l]. Por defecto 16.
+wormhole-william
+implementación en Go de magic-wormhole [ver]. Permite realizar transferencias de archivos seguras, cifradas de extremo a extremo, entre computadoras. Los puntos finales se conectan utilizando el mismo código de wormhole-rs1 [ver].
+
+
+wp2latex
+Herramienta para convertir documentos de WordPerfect, versiones MAC WP1.x, MAC WP2, 3, 4.x, así como PC WP4.x, WP5.x, WP6.x... hasta la 11.x, al sistema de composición tipográfica LaTeX. También permite convertir otros formatos, tales como AbiWord, DocBook, HTML y T602. La versión actual es capaz de convertir una gran variedad de elementos, por ejemplo: encabezados, tablas, ecuaciones, texto alineado, centrado, a la derecha o a la izquierda, numerosos caracteres especiales como griegos, matemáticos, cirílicos, con acentos y, por supuesto, texto convencional.
+$ wp2latex -s -cp-codepage UTF8 input_file output_file (sin salida excepto "error" y codificación especificada)
 
 
 wput
 Subir ficheros a un servidor ftp.
 $ wput file ftp://USER:PASS@192.168.1.10/home/usuario/dir/
-$ wput *.txt ftp://USER:PASS@host.com/home/usuario/ (Subir todos los .txt del directorio local al host remoto)
+$ wput *.txt ftp://USER:PASS@host.com/home/usuario/ (subir todos los .txt del directorio local al host remoto)
 
 
 write
