@@ -70026,6 +70026,56 @@ Enviar mensajes a la terminal de usuarios conectados remotamente a nuestra máqu
 $ write usuario /dev/pts/15  (Iniciar el promt para la comunicación con el usuario de la terminal número 15. Este a su vez, para responder, debe lanzar write hacia la consola del otro usuario)
 
 
+wrk
+Herramienta que genera tráfico HTTP contra una URL y mide el rendimiento del servidor: peticiones por segundo, latencia y transferencia de datos. Usa varios hilos, cada uno con su propio bucle de eventos [epoll/kqueue]. Las conexiones deben ser al menos iguales al número de hilos. Como regla práctica, usar hilos ≤ núcleos de CPU.
+$ wrk -t12 -c400 -d30s http://127.0.0.1:8080/index.html (la prueba dura 30 segundos, con 12 hilos y 400 conexiones abiertas)
+$ wrk -t4 -c100 -d10s --latency http://localhost:8080/ (con distribución de latencia)
+$ wrk -t2 -c10 -d5s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18080/api/me (con cabecera de autenticación)
+1.-
+Un ejemplo de salida:
+   	Running 30s test @ http://127.0.0.1:8080/index.html
+	12 threads and 400 connections
+	Thread Stats   Avg      Stdev     Max   +/- Stdev
+	  Latency   635.91us    0.89ms   12.92ms   93.69%
+	  Req/Sec    56.20k     8.07k    62.00k    86.54%
+	22464657 requests in 30.00s, 17.76GB read
+	Requests/sec: 748868.53
+	Transfer/sec:    606.33MB
+Latency --> tiempo de respuesta medio, desviación y máximo por hilo.
+Req/Sec --> peticiones por segundo de cada hilo.
+Requests/sec y Transfer/sec --> rendimiento total y datos transferidos por segundo.
+
+
+wsdd2
+[Web Services on Devices]. Sirve para que un equipo Linux con Samba aparezca en el apartado "Red" del Explorador de Windows. Windows 10 y 11 ya no usan por defecto el antiguo descubrimiento por NetBIOS/SMB1, así que un servidor Samba puede funcionar perfectamente y aun así no verse.
+# systemctl status wsdd2.service (comprobar estado del srvicio. Para hacer pruebas mejor pararlo)
+# wsdd2 -W -L (ver que ocurre en primer planoo. Ctrl+c para salir)
+# wsdd2 -i enp3s0 -4 (solo en una interfaz y solo IPv4)
+# wsdd2 -w (solo descubrimiento WSD, sin LLMNR)
+# wsdd2 -l (solo resolución de nombres LLMNR)
+# wsdd2 -N PINGUINO -H pinguino -G CASA (anunciarse con otro nombre y grupo de trabajo)
+# wsdd2 -b "vendor:Debian,model:Servidor casero,serial:42,sku:TUX" (personalizar la ficha que muestra Windows en las propiedades)
+
+
+wsl
+Conjunto ligero de scripts en shell desarrollada originalmente por Dell para administrar servidores de forma remota mediante el protocolo WS-Management [WSMAN] sobre objetos CIM. Permite interactuar con controladores de gestión base (BMC) como Dell iDRAC, HP iLO o sistemas con OpenWSMAN usando curl o wget y utilidades XML, sin necesidad de instalar librerías pesadas.  Incluye los ejecutables viwsl, wsl, wslcred, wslecn, wslenum, wslget, wslid, wslinvoke, wslput y wxmlgetvalue. A diferencia del subsistema de Windows para Linux, esta herramienta envía mensajes SOAP por HTTP/HTTPS para consultar o modificar el estado del hardware. Al ejecutar un primer comando de prueba, la herramienta solicita la dirección IP, el usuario y la contraseña del servidor remoto. Guarda estas variables de sesión en el directorio actual para no tener que introducir las credenciales en cada comando posterior.
+$ wsl (muestra la ayuda general y los subcomandos disponibles)
+$ wsl xcert (extrae el certificado SSL del servidor remoto)
+$ wsl xclean (limpia los archivos temporales y de sesión: .wslrun, response.xml, log.txt)
+$ wslid check (comprueba conexión e inicializa el archivo .wslrun con IP y credenciales)
+$ wslenum CIM_NumericSensor (lista todas las instancias de los sensores numéricos del sistema)
+$ wslenum DCIM_SystemView (lista la información de inventario de hardware en servidores Dell)
+$ wslget CIM_Processor DeviceID="CPU.Socket.1" (obtiene los detalles de un procesador específico indicando su selector)
+$ wslput DCIM_BIOSEnumeration AttributeName="MemTest" PossibleValues="Enabled" (modifica un atributo específico de configuración pasando clave=valor)
+$ wslinvoke CIM_ComputerSystem RequestStateChange RequestedState="11" Name="srv-01" (invoca el método RequestStateChange sobre un sistema informático)
+$ wslecn (lista las clases CIM disponibles bajo el espacio de nombres por defecto)
+$ wslcred encrypt credenciales.gpg (cifra las credenciales en un archivo seguro)
+$ wslcred decrypt credenciales.gpg (verifica/descifra el archivo generado)
+$ wxmlgetvalue response.xml CurrentReading (extrae el valor de una propiedad específica del último XML de respuesta)
+$ viwsl (inicia el modo interactivo en terminal)
+Nota.- Al ejecutar cualquiera de estos scripts sin argumentos o añadiendo help, cada uno imprime su sintaxis exacta y las variables de entorno que acepta.
+
+
 wspanish
 El paquete contiene una lista alfabética de algunas palabras en español. No pretender ser una lista de palabras completa y muchas palabras No están completamente expandidas. Se almacena en el directorio /usr/share/dict/
 
