@@ -70001,6 +70001,26 @@ $ wraplinux -M -p 'console=ttyS0,115200' -i /boot/initrd.img -o multiboot.elf /b
 $ wraplinux -M -l -o high.elf /boot/vmlinuz (forzar carga alta aunque ya es por defecto con Multiboot)
 
 
+wrapperfactory.app
+Herramienta de configuración cuya función es crear envoltorios de GNUstep para programas normales de Linux/X11 como Firefox, LibreOffice o GIMP para que se comporten y se integren mejor en el escritorio GNUstep, especialmente junto a GWorkspace. En GNUstep, una aplicación suele presentarse como un directorio con extensión .app que contiene su ejecutable, recursos y metadatos. WrapperFactory genera esa estructura alrededor de un binario o script externo, permitiendo lanzar aplicaciones no nativas desde el entorno GNUstep, asignar un icono propio a la aplicación, registrar tipos de archivo o extensiones y roles, por ejemplo, editor o visor con iconos específicos para cada formato en GWorkspace y mantener una integración visual y de flujo de trabajo más coherente con el resto del escritorio.
+$ openapp WrapperFactory.app (en GNUstep los bundles .app se suelen lanzar con openapp o ejecutando el binario interno del paquete)
+1.-
+Proceso para envolver un navegador externo
+- Abrir WrapperFactory.app.
+- Crear un nuevo envoltorio llamado Firefox.app.
+- Apuntar el ejecutable/lanzador a /usr/bin/firefox.
+- Asigna un icono de aplicación y guárdalo en la carpeta de aplicaciones de GNUstep, por ejemplo, en ~/GNUstep/Applications/.
+Nota.- No reescribe GTK, Qt o Electron a widgets nativos de GNUstep; solo aporta el envoltorio, metadatos e integración de lanzador/archivos.
+
+
+wrapsrv
+Añade soporte para conectar con un servicio de red basándose en consultas de registros DNS SRV a comandos que no admiten dichos registros. Consulta los registros DNS SRV de un servicio y ejecuta otro comando, rellenando el host y el puerto que haya elegido el SRV. Así, programas que solo aceptan "host" y "puerto" pueden aprovechar los SRV.
+$ wrapsrv _ssh._tcp.example.com ssh -p %p usuario@%h (conectar por SSH a un servicio publicado como SRV)
+$ wrapsrv _imaps._tcp.example.com nc -v %h %p (probar una conexión TCP con netcat)
+$ wrapsrv _xmpp-client._tcp.example.com openssl s_client -connect %h:%p (abrir una sesión TLS con openssl)
+$ wrapsrv _http._tcp.example.com curl http://%h:%p/ (consulta HTTP con curl)
+
+
 write
 Enviar mensajes a la terminal de usuarios conectados remotamente a nuestra máquina.
 $ write usuario /dev/pts/15  (Iniciar el promt para la comunicación con el usuario de la terminal número 15. Este a su vez, para responder, debe lanzar write hacia la consola del otro usuario)
