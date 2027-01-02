@@ -70143,6 +70143,18 @@ Aplicación de planificación personal para cálculos de fechas, fases lunares, 
 $ wyrd
 
 
+wzip
+Herramienta que prepara datos numéricos para que un compresor tradicional como gzip o bzip2 logre ratios de compresión altísimos. Ejemplo práctico de todo el proceso:
+$ awk 'BEGIN { srand(); for(i=0; i<1024; i++) print sin(i/50) + (rand()-0.5)*0.1 }' > datos.asc (crear archivo de prueba con 1024 números que simulan una onda senoidal con ruido aleatorio)
+$ head datos.asc (comprobar la lista son números con varios decimales)
+Pasar los 1024 puntos (num) y un factor de escala de 0.5 (sf) y encadenar la salida a gzip:
+$ cat datos.asc | wzip -c 1024 0.5 | gzip -9 > datos_comprimidos.gz (convertir los números de texto a enteros de 24 bits sin ruido y gzip los comprime)
+"num" es la cantidad de números, a uno por linea, del archivo de entrada y "sf" es el umbral de tolerancia al ruido. 0.001 elimina poco ruido y se comprime menos, 10.0 elimina mucho ruido y se comprime más. Estos número son obligatorios tanto para la comprensión como la descomprensión,por tanto para achivos que han de guardarse mucho tiempo es un buen truco poner los números en el nombre del archivo: datos_n1024_sf0.5.i24.gz.
+$ gzip -d -c datos_comprimidos.gz | wzip -d 1024 0.5 > datos_recuperados.asc (recuperar los datos, usaando exactamente los mismos valores de num y sf)
+$ cat datos.asc | wzip -dn 1024 0.2 > datos_limpios.asc (no comprimir el archivo, solo realizar una limpieza suave)
+$ cat datos.asc | wzip -hdn 1024 0.2 > datos_muy_limpios.asc (no comprimir pero realizar una limpieza dura)
+
+
 x11-utils
 Variedad de utilidades X que se incluyen con el sistema X Window y son appres, editres, listres [ver], viewres [ver], xdpyinfo [ver], xdriinfo, xev [ver], xfd, xfontsel, xkill [ver], xlsatoms, xlsclients [ver], xlsfonts, xmessage, xprop [ver], xvinfo y xwininfo [ver].
 $ xvinfo (información del adaptador de extensión X-Video)
@@ -70153,6 +70165,25 @@ $ xfontsel (herramienta para explorar y seleccionar fuentes X)
 $ appres XTerm (lista X base de datos de recursos de la aplicación)
 $ xdriinfo (consultar información de configuración de los controladores DRI)
 $ xfd -fa DejaVu (muestra todos los glifos en una fuente X determinada)
+
+
+x11-xkb-utils
+Conjuto de herramientas para gestionar, compilar y depurar la configuración del teclado en el servidor gráfico X11 a través de la extensión XKB [X Keyboard Extension]. Incluye setxkbmap, xkbbell, xkbcomp, xkbevd, xkbprint, xkbvleds y xkbwatch.
+$ xinput list (lista dispositivos para obtener el ID. Ver)
+$ xinput list-props 9 (consultar propiedades usando el número de ID, por ejemplo id=9)
+$ setxkbmap -query (ver la configuración actual del teclado)
+$ setxkbmap es (cambiar el idioma a español)
+$ setxkbmap -layout "es,us" -option "grp:alt_shift_toggle" (configurar dos idiomas y alternar entre ellos con Alt + Shift)
+$ setxkbmap -option ctrl:nocaps (convertir la tecla Bloq Mayús en un Control adicional)
+$ xkbcomp $DISPLAY mi_teclado.xkb (exportar mapa de teclado actual a un archivo de texto editable)
+$ xkbcomp mi_teclado.xkb $DISPLAY (cargar un archivo de configuración personalizado en la sesión actual)
+$ xkbbell (genera un evento de timbre para un script o para probar si el sistema de notificaciones sonoras de X11 responde)
+$ xkbbell -volume 80 (emitir una campana con un volumen específico. De -100 a 100)
+$ xkbevd -bg (demonio que escucha eventos específicos de XKB)
+$ xkbprint $DISPLAY teclado.ps (genera un diagrama visual imprimible, en formato PostScript .ps de la distribución actual del teclado)
+$ xkbprint $DISPLAY - | ps2pdf - teclado.pdf (convertirlo a PDF. Requiere ghostscript)
+$ xkbvleds & (lanzar el visor de LEDs en pantalla en una pequeña ventana gráfica)
+$ xkbwatch & (monitoriza en tiempo real los modificadores internos de XKB [Shift, Lock, Control, Mod1-Mod5] y su estado [pulsado, bloqueado, fijado] en una ventana gráfica)
 
 
 x11vnc
@@ -70579,6 +70610,8 @@ Permite iniciar un servidor X. El script startx [ver] es un front-end para xinit
 xinput
 Muestra las id de los dispositivos de entrada.
 $ xinput
+$ xinput list (lista dispositivos para obtener el ID)
+$ xinput list-props 12 (consultar propiedades usando el número de ID, por ejemplo id=12)
 $ xinput disable id (desactivar un dispositivo)
 $ xinput enable id (activarlo)
 
@@ -71525,7 +71558,8 @@ Busca expresiones regulares sobre archivos comprimidos (Ver egrep)
 
 
 zellij
-Es un espacio de trabajo para la terminal que permite dividirla en diferentes paneles y pestañas e incluye un motor de diseño que permite a los usuarios definir un mapa de paneles en un archivo yaml y cargarlo cuando se inicia la aplicación. También dispone de plugins como extensiones. Descarda de https://github.com/zellij-org/zellij
+Es un espacio de trabajo para la terminal que permite dividirla en diferentes paneles y pestañas e incluye un motor de diseño que permite a los usuarios definir un mapa de paneles en un archivo yaml y cargarlo cuando se inicia la aplicación. También dispone de plugins como extensiones. En la mayoría de los casos, Zellij creará el archivo ~/.config/zellij/config.kdl automáticamente al ejecutarse por primera vez.
+$ zellij (entrar en la aplicación al lanzarse desde un emulador de terminal)
 
 
 zenity
